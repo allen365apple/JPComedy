@@ -1,3 +1,6 @@
+// 最後更新：2026-12-02 01:16（台北時間）
+// 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
+// 修改摘要：驗證新增藝人頁與詞庫快照。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile } from 'node:fs/promises';
@@ -11,7 +14,7 @@ test('fast catalog retains searchable fields and complete profiles remain recove
   await prepareFastData(dir, source);
   const raw = await readFile(path.join(dir, 'catalog.json'), 'utf8');
   const catalog = JSON.parse(raw);
-  assert.equal(catalog.groups.length, 271);
+  assert.equal(catalog.groups.length, 272);
   assert.ok(Buffer.byteLength(raw) < Buffer.byteLength(JSON.stringify(source)) * 0.3);
   for (const group of catalog.groups) {
     const original = source.groups.find(g => g.id === group.id);

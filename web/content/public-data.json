@@ -10,7 +10,7 @@
     "meta": {
       "checkedAt": "2026-10-02",
       "siteName": "日式搞笑大補帖",
-      "count": 271,
+      "count": 272,
       "sourcePostCount": 92,
       "glossarySha256": "674edee5f58b1e9284ca0be7cf01a29f39ecf5b38434aea9107be79a20c6229e",
       "glossarySource": "JPComedy 共用漫才詞庫公開快照",
@@ -38660,6 +38660,100 @@
           "title": "《Werner的漫才》（ヴェルナーのお漫才）",
           "detail": "組合自己的官方YouTube頻道；連結由事務所或官方演出資料確認。"
         }
+      },
+      {
+        "id": "over-spec",
+        "jp": "おーばーすぺっく",
+        "formed": "2025-09-27",
+        "agency": "吉本興業",
+        "reading": "おーばーすぺっく",
+        "format": "雙人漫才",
+        "aliases": ["over-spec", "オーバースペック"],
+        "tags": [
+          "大阪劇場",
+          "NSC 大阪第 48 期"
+        ],
+        "headline": "出身 NSC 大阪第 48 期的吉本漫才搭檔。",
+        "intro": "over-spec 由カナタ與マヴィ・ザ・ウィッチ組成。兩人就讀吉本綜合藝能學院（NSC）大阪校第 48 期，2025 年結成，曾登上吉本劇場的聯合公演，並在 2026 年 M-1 大賽晉級第二輪。",
+        "type": "duo",
+        "checkedAt": "2026-12-02",
+        "achievements": [
+          {
+            "kind": "比賽",
+            "year": 2026,
+            "title": "M-1 大賽（M-1グランプリ）",
+            "detail": "晉級大阪第二輪。",
+            "url": "https://www.m-1gp.com/combi/35450.html"
+          }
+        ],
+        "sources": [
+          {
+            "label": "M-1 大賽官方組合資料",
+            "url": "https://www.m-1gp.com/combi/35450.html",
+            "covers": "結成時間、所屬、成員與參賽紀錄"
+          },
+          {
+            "label": "吉本官方售票 FANY：NSC 大阪畢業公演",
+            "url": "https://ticket.fany.lol/reception/43525/38146",
+            "covers": "NSC 大阪第 48 期"
+          },
+          {
+            "label": "吉本官方售票 FANY：劇場公演",
+            "url": "https://ticket.fany.lol/reception/65467/52532",
+            "covers": "劇場演出紀錄"
+          },
+          {
+            "label": "圖片來源：M-1 大賽官方組合資料",
+            "url": "https://www.m-1gp.com/combi/35450.html",
+            "covers": "本頁藝人照片；成員位置依來源標註"
+          }
+        ],
+        "styleGroup": "漫才（待分類）",
+        "zh": "over-spec",
+        "glossaryAliases": [
+          "おーばーすぺっく",
+          "オーバースペック"
+        ],
+        "members": [
+          {
+            "jp": "カナタ",
+            "reading": "かなた",
+            "role": "成員",
+            "origin": "未公開",
+            "zh": "カナタ",
+            "glossaryAliases": [
+              "カナタ"
+            ],
+            "match": "exact",
+            "aliasSource": null,
+            "photoPosition": "left"
+          },
+          {
+            "jp": "マヴィ・ザ・ウィッチ",
+            "reading": "まゔぃ・ざ・うぃっち",
+            "role": "成員",
+            "origin": "未公開",
+            "zh": "マヴィ・ザ・ウィッチ",
+            "glossaryAliases": [
+              "マヴィ・ザ・ウィッチ",
+              "マヴィザウィッチ"
+            ],
+            "match": "exact",
+            "aliasSource": null,
+            "photoPosition": "right"
+          }
+        ],
+        "article": null,
+        "cover": "assets/over-spec-m1.jpg",
+        "photo": {
+          "src": "assets/over-spec-m1.jpg",
+          "credit": "M-1 大賽官方組合資料",
+          "url": "https://www.m-1gp.com/combi/35450.html",
+          "imageUrl": "https://www.m-1gp.com/combi/image_cms/35500/35450_combi_.jpg",
+          "permission": "public-source-attributed"
+        },
+        "works": [],
+        "videoResource": null
       }
     ],
     "resources": [
@@ -39891,17 +39985,41 @@
     ]
   },
   "glossary": {
-    "generatedAt": "2026-10-18",
+    "generatedAt": "2026-12-02",
     "source": "JPComedy 共用漫才詞庫公開快照",
-    "sha256": "674edee5f58b1e9284ca0be7cf01a29f39ecf5b38434aea9107be79a20c6229e",
+    "sha256": "26b3bf18b972b410887311a801abf206641889a3d161150f69f834c2b4d2bdcf",
     "counts": {
-      "talents": 271,
-      "activeTalents": 271,
-      "others": 72
+      "talents": 272,
+      "activeTalents": 272,
+      "others": 73
     },
     "permission": "public-glossary-snapshot",
     "data": {
       "talents": [
+        {
+          "group": {
+            "jp": [
+              "おーばーすぺっく",
+              "オーバースペック"
+            ],
+            "zh": "over-spec"
+          },
+          "members": [
+            {
+              "jp": [
+                "カナタ"
+              ],
+              "zh": "カナタ"
+            },
+            {
+              "jp": [
+                "マヴィ・ザ・ウィッチ",
+                "マヴィザウィッチ"
+              ],
+              "zh": "マヴィ・ザ・ウィッチ"
+            }
+          ]
+        },
         {
           "group": {
             "jp": [
@@ -45718,6 +45836,13 @@
         }
       ],
       "others": [
+        {
+          "jp": [
+            "M-1グランプリ",
+            "M-1 Grand Prix"
+          ],
+          "zh": "M-1 大賽"
+        },
         {
           "jp": [
             "おもいで財閥カラーテレビ"

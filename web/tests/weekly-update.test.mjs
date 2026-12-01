@@ -1,6 +1,6 @@
-// 最後更新：2026-11-23 10:10（台北時間）
+// 最後更新：2026-12-02 01:16（台北時間）
 // 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
-// 修改摘要：使用共用工作區的原始貼文驗證十篇授權文章。
+// 修改摘要：驗證新增藝人頁與詞庫快照。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -23,7 +23,7 @@ const originals = [...originalBatch.posts, ...recovered.flat()];
 
 test('glossary snapshot has its update date without relabelling old basic artist data', async () => {
   const snapshot = JSON.parse(await readFile(new URL('../public/glossary-snapshot.json', import.meta.url), 'utf8'));
-  assert.equal(snapshot.generatedAt, '2026-10-18');
+  assert.equal(snapshot.generatedAt, '2026-12-02');
   assert.equal(data.groups.find(g => g.id === 'takuro').checkedAt, '2026-10-02');
 });
 
