@@ -4296,6 +4296,7 @@
     }
   ],
   "coverOrder": {
+    "over-spec": ["カナタ", "マヴィ・ザ・ウィッチ"],
     "reiwa-roman": [
       "髙比良くるま",
       "松井ケムリ"
@@ -4786,6 +4787,7 @@
     "license": ["藤原一裕", "井本貴史"]
   },
   "officialCovers": {
+    "over-spec": {"src": "assets/over-spec-m1.jpg", "credit": "M-1 大賽官方組合資料", "url": "https://www.m-1gp.com/combi/35450.html", "imageUrl": "https://www.m-1gp.com/combi/image_cms/35500/35450_combi_.jpg"},
     "evers": {
       "src": "assets/evers-official.jpg",
       "credit": "吉本興業",
@@ -12015,6 +12017,63 @@
           "label": "GQ Japan 組合介紹",
           "url": "https://www.gqjapan.jp/culture/article/20201219-m1-grand-prix-2020-finalist-1",
           "covers": "漫才特色與表演形式"
+        }
+      ]
+    },
+    {
+      "id": "over-spec",
+      "jp": "おーばーすぺっく",
+      "formed": "2025-09-27",
+      "agency": "吉本興業",
+      "reading": "おーばーすぺっく",
+      "format": "雙人漫才",
+      "aliases": ["over-spec", "オーバースペック"],
+      "tags": [
+        "大阪劇場",
+        "NSC 大阪第 48 期"
+      ],
+      "headline": "出身 NSC 大阪第 48 期的吉本漫才搭檔。",
+      "intro": "over-spec 由カナタ與マヴィ・ザ・ウィッチ組成。兩人就讀吉本綜合藝能學院（NSC）大阪校第 48 期，2025 年結成，曾登上吉本劇場的聯合公演，並在 2026 年 M-1 大賽晉級第二輪。",
+      "type": "duo",
+      "checkedAt": "2026-12-02",
+      "memberDetails": [
+        {
+          "jp": "カナタ",
+          "reading": "かなた",
+          "role": "成員",
+          "origin": "未公開"
+        },
+        {
+          "jp": "マヴィ・ザ・ウィッチ",
+          "reading": "まゔぃ・ざ・うぃっち",
+          "role": "成員",
+          "origin": "未公開"
+        }
+      ],
+      "achievements": [
+        {
+          "kind": "比賽",
+          "year": 2026,
+          "title": "M-1 大賽（M-1グランプリ）",
+          "detail": "晉級大阪第二輪。",
+          "url": "https://www.m-1gp.com/combi/35450.html"
+        }
+      ],
+      "sources": [
+        {
+          "label": "M-1 大賽官方組合資料",
+          "url": "https://www.m-1gp.com/combi/35450.html",
+          "covers": "結成時間、所屬、成員與參賽紀錄"
+        },
+        {
+          "label": "吉本官方售票 FANY：NSC 大阪畢業公演",
+          "url": "https://ticket.fany.lol/reception/43525/38146",
+          "covers": "NSC 大阪第 48 期"
+        },
+        {
+          "label": "吉本官方售票 FANY：劇場公演",
+          "url": "https://ticket.fany.lol/reception/65467/52532",
+          "covers": "劇場演出紀錄"
         }
       ]
     }

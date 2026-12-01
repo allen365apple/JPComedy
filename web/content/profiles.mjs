@@ -1,3 +1,6 @@
+// 最後更新：2026-12-02 01:16（台北時間）
+// 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
+// 修改摘要：標記 over-spec 詞庫快照更新日期。
 // Load the primary JSON database and the source-backed final coverage batch.
 // The build-facing exports stay stable so build-data.mjs needs no special case.
 // Edit profiles.json for the main catalog and profiles-backfill.mjs for the
@@ -27,7 +30,7 @@ for (const entry of seniorEnrichment.profiles) {
 
 export const checkedAt = db.checkedAt;
 // Glossary-only maintenance must not relabel the basic artist research dates.
-export const glossaryUpdatedAt = '2026-10-18';
+export const glossaryUpdatedAt = '2026-12-02';
 export const resultsSource = db.resultsSource;
 export const aliasSource = db.aliasSource;
 export const videoResources = { ...db.videoResources, ...weeklyUpdate.videoResources };

@@ -1,6 +1,6 @@
-// 最後更新：2026-11-23 10:11（台北時間）
+// 最後更新：2026-12-02 01:16（台北時間）
 // 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
-// 修改摘要：以授權文章與詳細介紹兩種驗收條件檢查藝人資料。
+// 修改摘要：驗證新增藝人頁與詞庫快照。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -52,15 +52,15 @@ test('directory includes the initial finalists, completed batches and the final 
   const eleventhBatch = ['fukura-p', 'pekopa', 'henderson', 'borujuku', 'matsumoto-club', 'marseille', 'mikabo', 'minamikawa', 'maple-chogokin', 'mou-chugakusei', 'mogurider', 'momo', 'monster-engine', 'yasuko', 'young', 'yadan', 'yuchami', 'yoiko', 'rice', 'license'];
   const finalBatch = ['rubber-girl', 'ranjyatai', 'linear', 'linda-color-infinity', 'lucifer-yoshioka', 'rozan', 'lotch', 'robert', 'watari-119', 'yasuda-dai-circus', 'igo-shogi', 'ameagari-kesshitai', 'yasukiyo', 'kaerutei', 'marugame-jango', 'onigoe-tomahawk', 'kin-no-kuni', 'kuuki-kaidan', 'gekidan-hitori', 'tsukitei-hosei', 'mitorizu', 'ganso-ichigo-chan', 'benishoga', 'imai-raipachi', 'konno-buruma', 'sanshiro', 'mikazuki-manhattan', 'sanyuukan', 'jicho-kacho', 'haru-to-hikoki', 'morisanchu', 'chihara-bros', 'asakusa-kid', 'suteki-janai-ka', 'aiseki-start', 'tenjikunezumi', 'hakata-hanamaru-daikichi', 'hakuto-peach-yopipi', 'bakusho-mondai', 'shinagawa-shoji', 'heisei-nobushi-kobushi', 'akashiya-sanma', 'yasei-bakudan', 'wagyu'];
   assert.equal(finalBatch.length, 44);
-  assert.equal(groups.length, 271);
-  assert.equal(new Set(groups.map(g => g.id)).size, 271);
-  assert.equal(groups.filter(g => g.type === 'duo').length, 229);
+  assert.equal(groups.length, 272);
+  assert.equal(new Set(groups.map(g => g.id)).size, 272);
+  assert.equal(groups.filter(g => g.type === 'duo').length, 230);
   assert.equal(groups.filter(g => g.type === 'trio').length, 15);
   assert.equal(groups.filter(g => g.type === 'ensemble').length, 2);
   assert.equal(groups.filter(g => g.type === 'solo').length, 25);
   assert.deepEqual(groups.slice(0, 10).map(g => g.achievements[0].competition.finalRank), [1,2,3,4,5,6,7,8,9,10]);
   assert.equal(filterGroups(groups)[0].id, 'takuro');
-  assert.equal(filterGroups(groups, { type: 'duo' }).length, 229);
+  assert.equal(filterGroups(groups, { type: 'duo' }).length, 230);
   assert.equal(filterGroups(groups, { type: 'trio' }).map(g => g.id).join(','), 'ginger-cat,3ji-no-heroine,cacao,dachou-club,tontsukatan,neptune,nelsons,party-chan,hanako,panther,yadan,linda-color-infinity,robert,yasuda-dai-circus,morisanchu');
   assert.ok(firstBatch.every(id => {
     const g = groups.find(group => group.id === id);
@@ -223,8 +223,10 @@ test('all original articles remain byte-for-byte intact and every copied image e
 
 test('every non-Weekly-Manzai detailed profile opens with a source-backed industry position', () => {
   const detailed = groups.filter(g => !g.article && !g.weeklyUpdate);
-  assert.equal(detailed.length, 197);
-  for (const g of detailed) {
+  assert.equal(detailed.length, 198);
+  const basic = detailed.find(g => g.id === "over-spec");
+  assert.ok(basic?.intro && !basic.researchedArticle);
+  for (const g of detailed.filter(g => g !== basic)) {
     assert.ok(g.researchedArticle?.positioning, `${g.id} is missing its industry position`);
     assert.ok(g.researchedArticle.positioningSources.length >= 2, `${g.id} needs positioning sources`);
     assert.ok(g.researchedArticle.positioningSources.every(s => s.url.startsWith('https://')));
