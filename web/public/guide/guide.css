@@ -10,9 +10,9 @@
 /* Hallmark · answered F7 · the round shapes are a drawn centre mic, die-cut step stickers and the dialog close control, not boxes */
 /* Hallmark · dismissed F2 · the three dots are part of the real JPComedy output path .burnin/.../video.cht.blackbox.mp4 */
 /*
- * 最後更新：2026-12-06 18:13（台北時間）
+ * 最後更新：2026-12-07 01:44（台北時間）
  * 誰幫忙的：網站小柏（Claude Code Opus 5.5 協助）
- * 修改摘要：第二輪改版的樣式：首屏字幕成品示意、AI 卡片與註冊／下載按鈕、原生對話框、步驟貼紙軌道、頁尾大字標。
+ * 修改摘要：第三輪：新增 ElevenLabs 區開頭的大說明樣式（.ask），沿用現有 token。
  */
 
 :root {
@@ -248,6 +248,11 @@ html:not(.js) .dlg:not([open]) .dlg__close { display: none; }
 .bullets { display: grid; gap: var(--space-sm); }
 .bullets li { position: relative; padding-inline-start: var(--space-lg); max-width: 65ch; }
 .bullets li::before { content: ""; position: absolute; inset-inline-start: var(--space-2xs); inset-block-start: 0.75em; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-ink); }
+
+/* step 2 opens with the ask: let the AI walk you through it */
+.ask { display: grid; gap: var(--space-xs); }
+.ask__big { font-size: var(--text-fig); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; overflow-wrap: anywhere; }
+.ask__sub { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.6; max-width: 48ch; }
 
 /* the prompt and its copy button */
 .code { display: grid; gap: var(--space-md); padding: var(--space-md); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: var(--shadow-card); min-width: 0; }

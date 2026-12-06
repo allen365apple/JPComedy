@@ -1,7 +1,7 @@
 <!--
-  最後更新：2026-12-06 18:24（台北時間）
+  最後更新：2026-12-07 01:44（台北時間）
   誰幫忙的：網站小柏（Claude Code Opus 5.5 協助）
-  修改摘要：依柏文意見改版教學頁：首屏改寫、三家 AI 改成新台幣精簡卡片加註冊／下載對話框、合併成單一安裝 prompt、ElevenLabs 改新價格並加註冊對話框
+  修改摘要：第三輪：ElevenLabs 區開頭改成「請 AI 帶你申請」大說明加可複製的申請用 prompt（手動步驟留作備用），並精簡三張 AI 卡片與六個註冊／下載對話框
 -->
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -132,7 +132,7 @@
         <div class="step__rail" aria-hidden="true"></div>
         <div class="step__body">
           <h3 class="step__title">選一個 AI 助手</h3>
-          <p>AI 助手會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。三家選一家就好，按「註冊」「下載」看各家的官方步驟。</p>
+          <p>AI 助手會代你操作電腦、安裝 JPComedy 並協助翻譯。三家選一家就好，按「註冊」「下載」看官方步驟。</p>
 
           <div class="picks">
             <article class="pick" aria-labelledby="pick-chatgpt">
@@ -141,11 +141,11 @@
                 <div class="pick__price">
                   <dt>價格</dt>
                   <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$20，Plus）</span></dd>
-                  <dd class="pick__alt num">Go 約 NT$265／月（US$8，美國價；部分市場有在地定價）</dd>
+                  <dd class="pick__alt num">Go 約 NT$265／月（US$8，美國價）</dd>
                 </div>
                 <div>
                   <dt>適合誰</dt>
-                  <dd>想用 ChatGPT 桌面版（含 Codex）的人。</dd>
+                  <dd>要用 ChatGPT 桌面版（含 Codex）的人。</dd>
                 </div>
                 <div>
                   <dt>免費方案</dt>
@@ -163,16 +163,16 @@
               <dl class="pick__facts">
                 <div class="pick__price">
                   <dt>價格</dt>
-                  <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$20，Pro 月繳）</span></dd>
-                  <dd class="pick__alt num">年繳一次約 NT$6,610（US$200，約等於每月 NT$550／US$17）</dd>
+                  <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$20，Pro）</span></dd>
+                  <dd class="pick__alt num">年繳約 NT$6,610（US$200，約每月 NT$550）</dd>
                 </div>
                 <div>
                   <dt>適合誰</dt>
-                  <dd>已經有 Claude Pro 的人。</dd>
+                  <dd>已有 Claude Pro 的人。</dd>
                 </div>
                 <div>
                   <dt>免費方案</dt>
-                  <dd>有，但沒有 Claude Code，要 Pro 以上才有。</dd>
+                  <dd>有，但 Claude Code 要 Pro 以上。</dd>
                 </div>
               </dl>
               <div class="pick__actions">
@@ -191,11 +191,11 @@
                 </div>
                 <div>
                   <dt>適合誰</dt>
-                  <dd>已有 Google AI 訂閱，或想先免費試的人。</dd>
+                  <dd>已有 Google AI 訂閱、或想先免費試的人。</dd>
                 </div>
                 <div>
                   <dt>免費方案</dt>
-                  <dd>有，每週刷新的額度；官方沒有公布具體次數。</dd>
+                  <dd>有，每週刷新額度；官方未公布次數。</dd>
                 </div>
               </dl>
               <div class="pick__actions">
@@ -205,7 +205,7 @@
             </article>
           </div>
 
-          <p class="fine">新台幣是用美國官方價估算：1 美元約 NT$33.07（<a href="https://rate.bot.com.tw/xrt/">臺灣銀行牌告即期賣出</a>，2026-12-06 09:25）。實際售價、信用卡匯率與手續費可能不同，以結帳畫面為準。</p>
+          <p class="fine">新台幣以 1 美元約 NT$33.07 估算（<a href="https://rate.bot.com.tw/xrt/">臺灣銀行牌告即期賣出</a>，2026-12-06 09:25）。實際金額以結帳畫面為準。</p>
 
           <div class="dlgs">
             <dialog class="dlg" id="dlg-chatgpt-signup" aria-labelledby="dlg-chatgpt-signup-h" closedby="any">
@@ -216,15 +216,13 @@
               <div class="dlg__body">
                 <ol class="numbered">
                   <li>到 <a href="https://chatgpt.com/">chatgpt.com</a> 註冊或登入。</li>
-                  <li>點你的大頭貼。</li>
-                  <li>按 Upgrade Plan（升級方案）。</li>
+                  <li>點大頭貼，按 Upgrade Plan（升級方案）。</li>
                   <li>選 Get Plus。</li>
                 </ol>
                 <ul class="bullets">
-                  <li>Plus 約 NT$660／月（US$20），目前不支援年繳。</li>
-                  <li>Go 約 NT$265／月（US$8，美國價；部分市場有在地定價）。</li>
-                  <li>免費方案也含 Codex，但用量有限；Plus 的 Codex 用量比較多。</li>
-                  <li>看不到想要的方案或幣別時，確認頁面下方選的國家。</li>
+                  <li>Plus 目前不支援年繳。</li>
+                  <li>Go 是美國價，部分市場有在地定價。</li>
+                  <li>看不到想要的方案或幣別，檢查頁面下方選的國家。</li>
                 </ul>
                 <div class="dlg__src">
                   <p>官方來源（查證日期 2026-12-06）</p>
@@ -244,12 +242,12 @@
               </div>
               <div class="dlg__body">
                 <ol class="numbered">
-                  <li>到 <a href="https://chatgpt.com/download/">ChatGPT 官方下載頁</a>，下載桌面版。桌面版含 ChatGPT Work 與 Codex。</li>
-                  <li>安裝後，登入你的 ChatGPT 帳號。</li>
-                  <li>打開 Codex，把本頁第 3 步的安裝 prompt 整段貼上送出。</li>
+                  <li>到 <a href="https://chatgpt.com/download/">ChatGPT 官方下載頁</a>下載桌面版（含 ChatGPT Work 與 Codex）。</li>
+                  <li>安裝後登入 ChatGPT 帳號。</li>
+                  <li>打開 Codex，貼上第 3 步的安裝 prompt 送出。</li>
                 </ol>
                 <ul class="bullets">
-                  <li>所有 ChatGPT 方案都含 Codex，包括免費和 Go（用量有限）；Plus 的用量比較多。</li>
+                  <li>每個方案都含 Codex，包括免費和 Go；Plus 用量比較多。</li>
                 </ul>
                 <div class="dlg__src">
                   <p>官方來源（查證日期 2026-12-06）</p>
@@ -269,16 +267,13 @@
               </div>
               <div class="dlg__body">
                 <ol class="numbered">
-                  <li>到 <a href="https://claude.ai/">claude.ai</a>，輸入 email 按「Continue with email」，或按「Continue with Google」。</li>
-                  <li>照指示用 Google 帳號或 email 收到的連結登入。</li>
-                  <li>點左下角你的名字或縮寫，進 Settings，再進 Billing。</li>
+                  <li>到 <a href="https://claude.ai/">claude.ai</a>，按「Continue with email」或「Continue with Google」，照指示登入。</li>
+                  <li>點左下角你的名字，進 Settings 的 Billing。</li>
                   <li>按「Upgrade plan」，再按「Get Pro plan」。</li>
                   <li>選月繳或年繳，填付款資料，按「Subscribe」。</li>
                 </ol>
                 <ul class="bullets">
-                  <li>Pro 月繳約 NT$660／月（US$20）；年繳一次約 NT$6,610（US$200，約等於每月 NT$550／US$17）。</li>
-                  <li>免費方案沒有 Claude Code，要 Pro 以上才有。</li>
-                  <li>付費方案只開放給人在官方支援地區的使用者，註冊需要支援地區的電話號碼；細節以官方頁為準。</li>
+                  <li>付費方案只開放官方支援地區，註冊要支援地區的電話號碼。</li>
                 </ul>
                 <div class="dlg__src">
                   <p>官方來源（查證日期 2026-12-06）</p>
@@ -297,12 +292,11 @@
               </div>
               <div class="dlg__body">
                 <ol class="numbered">
-                  <li>到 <a href="https://claude.com/download">Claude 官方下載頁</a>，下載 macOS 或 Windows 桌面版並安裝。</li>
-                  <li>在桌面版裡使用 Claude Code，把本頁第 3 步的安裝 prompt 整段貼上送出。</li>
+                  <li>到 <a href="https://claude.com/download">Claude 官方下載頁</a>，下載 macOS 或 Windows 版並安裝。</li>
+                  <li>在桌面版打開 Claude Code，貼上第 3 步的安裝 prompt 送出。</li>
                 </ol>
                 <ul class="bullets">
-                  <li>桌面版和手機 App 所有方案都能裝，包括免費方案。</li>
-                  <li>Claude Code 要 Pro 以上方案才有，免費方案沒有。</li>
+                  <li>桌面版和手機 App 每個方案都能裝；Claude Code 要 Pro 以上。</li>
                 </ul>
                 <div class="dlg__src">
                   <p>官方來源（查證日期 2026-12-06）</p>
@@ -321,13 +315,12 @@
               </div>
               <div class="dlg__body">
                 <ol class="numbered">
-                  <li>準備一個個人 Google 帳號：需滿 18 歲、人在支援地區。2026-12-06 查官方 FAQ，台灣在支援名單內。</li>
-                  <li>免費方案就能用 Antigravity，額度每週刷新。</li>
-                  <li>想要更多額度，到 <a href="https://one.google.com/about/google-ai-plans/">Google One 的 AI 方案頁</a>訂閱 Google AI Pro。</li>
+                  <li>準備個人 Google 帳號：滿 18 歲、人在支援地區（2026-12-06 查官方 FAQ，台灣在內）。</li>
+                  <li>免費方案就能用 Antigravity。</li>
+                  <li>要更多額度，到 <a href="https://one.google.com/about/google-ai-plans/">Google One 的 AI 方案頁</a>訂閱 Google AI Pro。</li>
                 </ol>
                 <ul class="bullets">
-                  <li>Google AI Pro 約 NT$660／月（US$19.99），年繳約 NT$6,610（US$199.99）。</li>
-                  <li>免費方案與 Pro、Ultra 可用的模型不同，付費方案可以用到更新、更強的模型，細節看官方方案頁。</li>
+                  <li>付費方案能用更新、更強的模型，細節看官方方案頁。</li>
                   <li>公司或學校的 Workspace 帳號，預設只有有限的入門額度。</li>
                 </ul>
                 <div class="dlg__src">
@@ -351,29 +344,29 @@
               <div class="dlg__body">
                 <h3>裝 App</h3>
                 <ol class="numbered">
-                  <li>到 <a href="https://antigravity.google/download">官方下載頁</a>下載安裝檔。支援 macOS 13 以上、Windows 10（64 位元）以上和 Linux。</li>
-                  <li>macOS 打開 .dmg，拖進 Applications；Windows 執行 .exe，跟著安裝精靈走。</li>
-                  <li>啟動後，用個人 Google 帳號從瀏覽器登入。</li>
-                  <li>在左側按 New Project，按 Add Folder 選資料夾，再按 Create。</li>
-                  <li>模式選 Local（直接在你的資料夾裡工作），把本頁第 3 步的安裝 prompt 貼進輸入框。</li>
+                  <li>到 <a href="https://antigravity.google/download">官方下載頁</a>下載。支援 macOS 13 以上、Windows 10（64 位元）以上和 Linux。</li>
+                  <li>macOS 打開 .dmg 拖進 Applications；Windows 執行 .exe 照精靈安裝。</li>
+                  <li>啟動後，用個人 Google 帳號在瀏覽器登入。</li>
+                  <li>左側按 New Project，按 Add Folder 選資料夾，再按 Create。</li>
+                  <li>模式選 Local（直接在你的資料夾工作），貼上第 3 步的安裝 prompt。</li>
                 </ol>
 
                 <h3>或用 CLI 指令</h3>
                 <ul class="stack">
                   <li>macOS、Linux：<code class="cmd">curl -fsSL https://antigravity.google/cli/install.sh | bash</code></li>
                   <li>Windows PowerShell：<code class="cmd">irm https://antigravity.google/cli/install.ps1 | iex</code></li>
-                  <li>用 <code>agy --version</code> 確認裝好，再進到資料夾執行 <code>agy</code>。第一次啟動會問配色與顯示模式。</li>
-                  <li><code>agy models</code> 會列出你的帳號能用的模型；CLI 用 <code>--model</code> 指定模型。</li>
+                  <li>用 <code>agy --version</code> 確認裝好，再到資料夾執行 <code>agy</code>。第一次會問配色與顯示模式。</li>
+                  <li><code>agy models</code> 列出帳號能用的模型；用 <code>--model</code> 指定。</li>
                 </ul>
 
                 <h3>它會常常問你「要不要允許」</h3>
-                <p>預設模式下，指令在隔離的沙盒裡跑：只能碰工作區和暫存資料夾，也沒有網路。需要連網或超出沙盒時，它會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次；看清楚用途，再按同意。</p>
-                <p>Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。</p>
+                <p>預設在隔離沙盒跑指令：只碰工作區和暫存資料夾，沒有網路。要連網或超出沙盒時，會停下來請你同意。安裝 JPComedy 會問很多次，看清楚用途再同意。</p>
+                <p>Turbo 模式不會問，但官方列為完整檔案系統存取，新手不建議。</p>
 
                 <h3>其他 Google 產品</h3>
                 <ul class="bullets">
-                  <li>Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。</li>
-                  <li>Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，所以不適合拿來裝 JPComedy。</li>
+                  <li>Gemini CLI 個人帳號已在 2026-06-18 停用，請改用 Antigravity。</li>
+                  <li>Gemini 網頁和手機 App 是聊天、傳檔用的；官方沒說它能在你電腦上執行指令，不適合裝 JPComedy。</li>
                 </ul>
                 <div class="dlg__src">
                   <p>官方來源（查證日期 2026-12-06）</p>
@@ -396,6 +389,30 @@
         <div class="step__rail" aria-hidden="true"></div>
         <div class="step__body">
           <h3 class="step__title">申請 ElevenLabs API</h3>
+          <div class="ask">
+            <p class="ask__big">其實不用自己摸索，<mark>直接請你的 AI 助手一步一步帶你申請</mark>就好。</p>
+            <p class="ask__sub">把下面這段 prompt 貼給你在第 1 步選的 AI 助手。</p>
+          </div>
+
+          <div class="code">
+            <div class="code__bar">
+              <p class="code__name" id="elevenlabs-prompt-h">申請用 prompt</p>
+              <span class="copy">
+                <button class="btn btn--primary copy__btn" type="button" data-copy="elevenlabs-prompt" aria-describedby="elevenlabs-prompt-h"><svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>一鍵複製</span></button>
+                <span class="copy__tip" role="status" data-copy-status="elevenlabs-prompt"></span>
+              </span>
+            </div>
+<pre><code id="elevenlabs-prompt">請幫我申請 ElevenLabs，並把 API Key 設進這台電腦上 JPComedy 專案的本機 .env（變數名稱是 ELEVENLABS_API_KEY）。請用繁體中文一步一步帶我。
+
+請先確認你現在是哪一種 AI 與使用模式（ChatGPT／Codex、Claude／Claude Code，或 Gemini／Google Antigravity）。能由你自己做的事，請直接做，不要把工作推回給我。例如：
+- 先查 ElevenLabs 官方網站，確認目前最新的申請流程、方案和價格（不要憑記憶），用簡單中文告訴我重點，費用盡量換算成新台幣。
+- 帶我走到該去的頁面，並檢查設定是否正確。
+- 拿到 Key 之後，請直接把 Key 寫進本機 JPComedy 的 .env，不要叫我把 Key 貼到這個對話裡，也不要把 Key 顯示在對話、寫進 GitHub 或提交到公開檔案。
+
+遇到必須由我本人操作、或涉及登入、授權、驗證信、付款、輸入或貼上 API Key 這類有安全或隱私疑慮的步驟，才停下來請我自己做，並清楚告訴我要點哪裡、做完後怎麼繼續。每次可能產生費用或修改本機設定前，先說明用途並等我確認。</code></pre>
+            <noscript><p class="fine">長按或選取上面的文字，就可以複製。</p></noscript>
+          </div>
+
           <p>ElevenLabs 負責把影片的日文語音轉成「有時間軸的日文字幕」，之後再由 AI 助手翻成繁體中文。建議用 <mark>Pay as you go 按量計費</mark>，不用固定訂閱月方案。</p>
 
           <div class="price torn">
@@ -411,7 +428,7 @@
 
           <div class="step__row">
             <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-elevenlabs"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>怎麼註冊 ElevenLabs</button>
-            <p>拿到 API Key 之後，<mark>不要把 Key 貼到聊天或 GitHub</mark>；讓 AI 引導你在自己的電腦上安全設定。</p>
+            <p>想自己動手時的備用步驟。拿到 Key 後<mark>不要貼到聊天或 GitHub</mark>，讓 AI 幫你存進本機設定。</p>
           </div>
 
           <dialog class="dlg" id="dlg-elevenlabs" aria-labelledby="dlg-elevenlabs-h" closedby="any">
