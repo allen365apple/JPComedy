@@ -1,4 +1,9 @@
+<!-- 最後更新：2026-12-06 17:45（台北時間） -->
+<!-- 誰幫忙的：網站小柏（Claude Code 協助） -->
+<!-- 修改摘要：加上圖文新手教學網頁連結、三家 AI 比較表、Google Antigravity 安裝小節與補充 prompt -->
 # JPComedy｜把日本搞笑影片翻成繁體中文字幕
+
+圖文新手教學網頁：https://allen365apple.github.io/JPComedy/guide/
 
 嗨，我是「看我笑話工作室」的柏文。
 
@@ -23,6 +28,36 @@
 建議先下載並登入 [ChatGPT 桌面版](https://chatgpt.com/download/)，再訂閱目前最便宜的付費方案即可。ChatGPT 會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。
 
 如果想使用 Claude，也可以下載 [Claude Desktop](https://claude.com/download/)；其他資訊請看 [Claude 官方頁面](https://claude.com/pricing)。
+
+Google 的 Antigravity 是第三個選項，但 JPComedy 走 Google 這條路**尚未實測**。三家簡單比較（美國官方價；台灣售價未能確認，以結帳畫面為準。查證日期：2026-12-06）：
+
+| | ChatGPT（Codex） | Claude（Claude Code） | Google（Antigravity） |
+| --- | --- | --- | --- |
+| 適合誰 | 想最穩的人；JPComedy 程式預設就是用 Codex | 已經有 Claude Pro 的人 | 已有 Google AI 訂閱，或想先免費試的人 |
+| 入門價 | Plus US$20／月；Go US$8／月（Codex 用量有限） | Pro 月繳 US$20／月；年繳一次收 US$200（約 US$17／月） | Google AI Pro US$19.99／月，或 US$199.99／年 |
+| 免費方案 | 有，含 Codex，用量有限 | 免費方案沒有 Claude Code | 有，每週刷新的額度（官方未公布具體次數） |
+| 備註 | 預設推薦，最不容易卡關 | 需要 Pro 才有 Claude Code | 尚未實測；Pro 同價附 5 TB 雲端空間與其他 Google 服務 |
+
+三家個人付費入門價差不多，價格上 Google 並沒有比較便宜；差別是 Google 有免費方案可試，且附贈雲端空間。三家都沒有公布可以互相比較的用量數字，所以無法斷言誰「每部影片最便宜」。想最穩選 ChatGPT；已有 Google AI 訂閱或想先免費試選 Google（等實測）；已有 Claude Pro 選 Claude。
+
+來源：[ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)、[ChatGPT Go](https://openai.com/index/introducing-chatgpt-go/)、[Codex 與 ChatGPT 方案](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)、[Codex 方案頁](https://chatgpt.com/codex/pricing)、[Claude 價格](https://claude.com/pricing)、[Google AI 方案](https://one.google.com/about/google-ai-plans/)、[Antigravity 方案](https://antigravity.google/docs/plans)、[Antigravity 價格](https://antigravity.google/pricing)。
+
+#### Google Antigravity 安裝步驟（尚未實測）
+
+官方來源：[下載頁](https://antigravity.google/download)、[開始使用](https://antigravity.google/docs/getting-started)、[權限說明](https://antigravity.google/docs/permissions)、[FAQ](https://antigravity.google/docs/faq)、[Gemini CLI 個人帳號停用公告](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)。查證日期：2026-12-06。
+
+1. 到 [官方下載頁](https://antigravity.google/download) 下載安裝檔（macOS 13 以上、Windows 10 64 位元以上、Linux）。
+2. 安裝：macOS 打開 .dmg，拖進 Applications；Windows 執行 .exe，跟著安裝精靈走。
+3. 啟動後，用個人 Google 帳號從瀏覽器登入（需滿 18 歲、在支援地區；2026-12-06 查官方 FAQ，台灣在名單內）。
+4. 在左側按 New Project，再按 Add Folder 選資料夾，最後按 Create。
+5. 模式選 Local，然後在輸入框下指令。
+
+也可以用 CLI：macOS／Linux 執行 `curl -fsSL https://antigravity.google/cli/install.sh | bash`，Windows PowerShell 執行 `irm https://antigravity.google/cli/install.ps1 | iex`；用 `agy --version` 確認，再進到資料夾執行 `agy`。
+
+- 預設模式下，指令在隔離沙盒裡跑，沒有網路；需要連網或超出沙盒時會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次，看清楚用途再按同意。Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。
+- Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。
+- Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，不適合拿來裝 JPComedy。
+- 誠實提醒：我們還沒有實際用 Antigravity 跑過 JPComedy，不能保證能用。程式裡寫死對應的模型名是 Gemini 3.5 Flash 和 Gemini 3.1 Pro，而官方頁 2026-12-06 列的是 Gemini 4 Hydrogen、Neon、Carbon，模型名可能已過時，可能要先更新程式或設定。
 
 ### 2. ElevenLabs API
 
@@ -52,6 +87,12 @@ https://github.com/allen365apple/JPComedy
 5. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
 
 每次要執行可能付費、下載檔案、修改設定或要求系統權限的操作，請先說明用途並等我確認。不要把我的 API Key、密碼或 cookies 顯示在對話、寫進 GitHub 或提交到公開檔案。
+```
+
+使用 Google Antigravity 時，在上面 prompt 後面再補這一段（作者建議的補充，尚未實測）：
+
+```text
+補充：我使用的是 Google Antigravity。請把 JPComedy 的資料夾當作專案（Local 模式）來操作。需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行。安裝完成後，請用 agy models 確認我的帳號有哪些模型可用，並檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 才能使用 Antigravity（gemini-agy 後端）；如果程式不支援我帳號上的模型名稱，請先告訴我原因和建議做法，不要自己亂改程式碼。
 ```
 
 之後照著 AI 的指示操作即可。第一次建議先用短片測試；ElevenLabs 的語音辨識和其他 AI 翻譯可能會消耗額度。

@@ -1,0 +1,401 @@
+<!--
+  最後更新：2026-12-06 17:45（台北時間）
+  誰幫忙的：網站小柏（Claude Code 協助）
+  修改摘要：新增 JPComedy 圖文新手教學頁（依 README 與 Google 事實表整理，含一鍵複製 prompt）
+-->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPComedy 新手教學｜把日本搞笑影片翻成繁體中文字幕</title>
+<meta name="description" content="不懂程式也能用：選一個 AI 助手、申請 ElevenLabs API、貼上一段 prompt，就能把日本搞笑影片翻成繁體中文字幕。">
+<meta property="og:title" content="JPComedy 新手教學｜把日本搞笑影片翻成繁體中文字幕">
+<meta property="og:description" content="不懂程式也能用：選一個 AI 助手、申請 ElevenLabs API、貼上一段 prompt，就能把日本搞笑影片翻成繁體中文字幕。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://allen365apple.github.io/JPComedy/guide/">
+<meta name="theme-color" content="#14171c">
+<link rel="canonical" href="https://allen365apple.github.io/JPComedy/guide/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+  <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4"/><path d="M15 15h2"/><path d="M7 11h2"/><path d="M13 11h4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="container nav__row">
+    <a class="nav__mark" href="#top" aria-label="JPComedy 新手教學，回到頁首">JPComedy 新手教學</a>
+    <nav class="nav__links" aria-label="本頁導覽">
+      <a href="#steps">步驟</a>
+      <a href="#files">檔案</a>
+      <a href="#glossary">詞庫</a>
+      <a class="nav__extra" href="#fail">失敗怎麼辦</a>
+      <a class="nav__extra" href="#rights">版權提醒</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__in">
+    <h1><span>日本搞笑，</span><span>看得懂</span></h1>
+    <p class="lead">照著四步，交給 AI 翻字幕。</p>
+    <a class="btn btn--primary" href="#steps">看新手步驟</a>
+  </div>
+</section>
+
+<section class="flow torn" aria-labelledby="flow-h">
+  <span class="torn__bg" aria-hidden="true"></span>
+  <div class="container">
+    <h2 class="visually-hidden" id="flow-h">整體流程：從影片到中文字幕</h2>
+    <ol class="flow__list">
+      <li class="flow__node">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>影片</h3>
+        <p>你給影片網址，或自己電腦裡的影片。</p>
+      </li>
+      <li class="flow__node">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg>ElevenLabs 辨識</h3>
+        <p>把日文語音變成有時間軸的日文字幕。</p>
+      </li>
+      <li class="flow__node">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>AI 翻譯</h3>
+        <p>AI 助手把日文字幕翻成繁體中文。</p>
+      </li>
+      <li class="flow__node">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-captions"/></svg>字幕與影片</h3>
+        <p>拿到字幕檔，或字幕已燒進去的影片。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="container does">
+    <div class="head">
+      <h2>這個工具能幫你</h2>
+      <p class="lead">完全不懂程式也沒關係，安裝和操作都交給 AI。</p>
+    </div>
+    <ul class="does__list">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>把日文影片轉成繁體中文字幕。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>把字幕直接燒進影片：白字、實心黑底、正常字重。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>中文字幕固定用實心黑底並置底；不會自動辨識或避開畫面上的日文大字卡。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>使用共用漫才詞庫，統一藝人、組合、節目和術語的譯名。</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>重新執行時沿用已完成的步驟，減少重做和額外消耗。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--roomy" id="steps">
+  <div class="container">
+    <div class="head">
+      <h2>新手四步驟</h2>
+      <p class="lead">前兩步是先準備兩樣東西，後兩步就是跟 AI 講話。</p>
+    </div>
+
+    <ol class="steps">
+
+      <li class="step" id="step-1">
+        <div class="step__body">
+          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>選一個 AI 助手</h3>
+          <p>AI 助手會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。<mark>推薦先用 ChatGPT 桌面版</mark>，訂閱目前最便宜的付費方案即可；Claude 和 Google 是替代選項。</p>
+
+          <div class="choices">
+            <article class="choice">
+              <h4>ChatGPT（Codex）</h4>
+              <dl>
+                <dt>適合誰</dt>
+                <dd>想走最穩的路的人。JPComedy 程式預設就是用 Codex，最不容易卡關。</dd>
+                <dt>入門價</dt>
+                <dd class="num">Plus US$20／月。另有 Go US$8／月（美國價，Codex 用量有限）。</dd>
+                <dt>免費方案</dt>
+                <dd>有，也含 Codex，但用量有限。</dd>
+              </dl>
+              <a class="btn" href="https://chatgpt.com/download/">下載 ChatGPT 桌面版</a>
+            </article>
+            <article class="choice">
+              <h4>Claude（Claude Code）</h4>
+              <dl>
+                <dt>適合誰</dt>
+                <dd>已經有 Claude Pro 的人。</dd>
+                <dt>入門價</dt>
+                <dd class="num">Pro 月繳 US$20／月；年繳一次收 US$200（約 US$17／月）。</dd>
+                <dt>免費方案</dt>
+                <dd>免費方案沒有 Claude Code，要 Pro 才有。</dd>
+              </dl>
+              <a class="btn" href="https://claude.com/download/">下載 Claude Desktop</a>
+            </article>
+            <article class="choice">
+              <h4>Google（Antigravity）</h4>
+              <dl>
+                <dt>適合誰</dt>
+                <dd>已有 Google AI 訂閱，或想先免費試的人。注意：JPComedy 走 Google 這條路尚未實測。</dd>
+                <dt>入門價</dt>
+                <dd class="num">Google AI Pro US$19.99／月，或 US$199.99／年。</dd>
+                <dt>免費方案</dt>
+                <dd>有，每週刷新的額度；官方沒有公布具體次數。</dd>
+              </dl>
+              <a class="btn" href="https://antigravity.google/download">下載 Antigravity</a>
+            </article>
+          </div>
+          <p class="note">以上都是美國官方價；台灣售價未能確認，以結帳畫面為準。查證日期：2026-12-06。Claude 的其他資訊請看 <a href="https://claude.com/pricing">Claude 官方頁面</a>。</p>
+
+          <div class="well">
+            <h4>Google 是不是最划算？</h4>
+            <p>有人猜 Google 可能最划算。查到的事實是：三家個人付費入門價差不多，價格上 Google 並沒有比較便宜；差別是 Google 有免費方案可以先試，Pro 同價還附 5 TB 雲端空間和其他 Google 服務。</p>
+            <p>三家都沒有公布可以互相比較的用量數字，所以沒辦法斷言誰「每部影片最便宜」。</p>
+            <ul class="bullets">
+              <li>想最穩：ChatGPT。</li>
+              <li>已有 Google AI 訂閱，或想先免費試：Google（等實測）。</li>
+              <li>已有 Claude Pro：Claude。</li>
+            </ul>
+          </div>
+
+          <div class="well well--warn">
+            <h4>Google 這條路尚未實測</h4>
+            <p>我們還沒有實際用 Antigravity 跑過 JPComedy，不能保證能用。程式裡寫死對應的模型名是 Gemini 3.5 Flash 和 Gemini 3.1 Pro，而官方頁 2026-12-06 列的是 Gemini 4 Hydrogen、Neon、Carbon，所以模型名可能已過時，可能要先更新程式或設定。</p>
+          </div>
+
+          <details class="more" id="antigravity" open>
+            <summary>用 Google Antigravity 的做法</summary>
+            <div class="more__body">
+              <h4>裝 App</h4>
+              <ol class="numbered">
+                <li>到 <a href="https://antigravity.google/download">官方下載頁</a>下載安裝檔。支援 macOS 13 以上、Windows 10（64 位元）以上和 Linux。</li>
+                <li>安裝：macOS 打開 .dmg，拖進 Applications；Windows 執行 .exe，跟著安裝精靈走。</li>
+                <li>啟動後，用個人 Google 帳號從瀏覽器登入。</li>
+                <li>在左側按 New Project，再按 Add Folder 選資料夾，最後按 Create。</li>
+                <li>模式選 Local（直接在你的資料夾裡工作），然後在輸入框下指令。</li>
+              </ol>
+
+              <h4>或是用 CLI 指令</h4>
+              <ul class="stack">
+                <li>macOS、Linux：<code class="cmd">curl -fsSL https://antigravity.google/cli/install.sh | bash</code></li>
+                <li>Windows PowerShell：<code class="cmd">irm https://antigravity.google/cli/install.ps1 | iex</code></li>
+                <li>用 <code>agy --version</code> 確認裝好，再進到資料夾執行 <code>agy</code>。第一次啟動會問配色與顯示模式。</li>
+              </ul>
+
+              <h4>它會一直問你「要不要允許」</h4>
+              <p>預設模式下，指令在隔離的沙盒裡跑：只能碰工作區和暫存資料夾，也沒有網路。需要連網或超出沙盒時，它會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次；看清楚用途，再按同意就好。</p>
+              <p>Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。</p>
+
+              <h4>帳號與其他 Google 產品</h4>
+              <ul class="bullets">
+                <li>要用個人 Google 帳號（需滿 18 歲、在支援地區；2026-12-06 查官方 FAQ，台灣在名單內）。公司或學校的 Workspace 帳號預設只有有限的入門額度。</li>
+                <li>Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。</li>
+                <li>Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，所以不適合拿來裝 JPComedy。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="more">
+            <summary>資料來源（查證日期：2026-12-06）</summary>
+            <div class="more__body">
+              <ul class="links">
+                <li><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus 價格（OpenAI 說明中心）</a></li>
+                <li><a href="https://openai.com/index/introducing-chatgpt-go/">ChatGPT Go 價格（OpenAI 2026-01-16 文章）</a></li>
+                <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex 含在哪些 ChatGPT 方案（OpenAI 說明中心）</a></li>
+                <li><a href="https://chatgpt.com/codex/pricing">Codex 方案頁</a></li>
+                <li><a href="https://claude.com/pricing">Claude 方案與價格</a></li>
+                <li><a href="https://one.google.com/about/google-ai-plans/">Google AI 方案價格</a></li>
+                <li><a href="https://antigravity.google/docs/plans">Antigravity 方案說明</a></li>
+                <li><a href="https://antigravity.google/pricing">Antigravity 價格頁</a></li>
+                <li><a href="https://antigravity.google/docs/getting-started">Antigravity 安裝與開始使用</a></li>
+                <li><a href="https://antigravity.google/docs/permissions">Antigravity 權限說明</a></li>
+                <li><a href="https://antigravity.google/docs/faq">Antigravity FAQ（帳號與支援地區）</a></li>
+                <li><a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals">Gemini CLI 個人帳號停用公告</a></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </li>
+
+      <li class="step" id="step-2">
+        <div class="step__body">
+          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>申請 ElevenLabs API</h3>
+          <p>ElevenLabs 負責把影片的日文語音轉成「有時間軸的日文字幕」（ASR），之後再由 AI 助手翻成繁體中文。建議用 <mark>Pay as you go 按量計費</mark>，不用固定訂閱月方案。</p>
+
+          <div class="price torn">
+            <span class="torn__bg" aria-hidden="true"></span>
+            <p class="price__lead num">準備 US$10 的額度，大約能處理 45 小時音訊。</p>
+            <dl class="price__figs">
+              <div><dt>一部 1 小時</dt><dd>約 45 <small>部</small></dd></div>
+              <div><dt>一部 1.5 小時</dt><dd>約 30 <small>部</small></dd></div>
+              <div><dt>一部 30 分鐘</dt><dd>約 90 <small>部</small></dd></div>
+            </dl>
+            <p class="note num">目前 Scribe v2 語音辨識約 US$0.22／小時。依作者實際使用經驗，一部常見影片的日文 ASR 約 NT$8，會隨影片長度與當時價格變動。以上依 README，實際以 <a href="https://elevenlabs.io/pricing/api">ElevenLabs 官方價格頁</a>為準。</p>
+          </div>
+
+          <p>申請好 API Key 之後，<mark>不要把 Key 貼到聊天或 GitHub</mark>；請讓 AI 引導你在自己的電腦上安全設定。</p>
+        </div>
+      </li>
+
+      <li class="step" id="step-3">
+        <div class="step__body">
+          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>把這段 prompt 貼給 AI</h3>
+          <p>打開你選的 AI 助手，把下面整段複製貼上、送出。</p>
+
+          <div class="code">
+            <div class="code__bar">
+              <h4 id="install-prompt-h">安裝用 prompt</h4>
+              <button class="btn btn--primary copy" type="button" data-copy="install-prompt" aria-describedby="install-prompt-h"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>一鍵複製</span></button>
+              <span class="visually-hidden" role="status" aria-live="polite" data-copy-status="install-prompt"></span>
+            </div>
+<pre><code id="install-prompt">我想在這台電腦安裝並使用 JPComedy，請使用這個 GitHub repository：
+https://github.com/allen365apple/JPComedy
+
+請完整幫我完成以下事情，並用繁體中文一步一步引導我：
+1. 檢查這台電腦的環境，安裝 JPComedy 及它需要的工具與檔案。
+2. 教我如何申請 ElevenLabs 帳號與 API Key，並說明它的用途、方案和可能的費用。請不要要求我把 API Key 貼在這個對話裡，改為引導我在本機安全設定。
+3. 安裝完成後，簡單教我怎麼翻譯日文節目：我會提供影片網址或本機影片、節目或人物提示；請先檢查輸入，再告訴我可能使用的 AI 額度或費用，等我確認後才開始。
+4. 翻譯時請協助我完成下載或讀取影片、日文語音辨識、繁體中文翻譯、字幕整理，以及輸出字幕或完成影片。
+5. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
+
+每次要執行可能付費、下載檔案、修改設定或要求系統權限的操作，請先說明用途並等我確認。不要把我的 API Key、密碼或 cookies 顯示在對話、寫進 GitHub 或提交到公開檔案。</code></pre>
+            <noscript><p class="note">長按或選取上面的文字，就可以複製。</p></noscript>
+          </div>
+
+          <div class="code">
+            <div class="code__bar">
+              <h4 id="antigravity-prompt-h">Google Antigravity 補充句</h4>
+              <button class="btn copy" type="button" data-copy="antigravity-prompt" aria-describedby="antigravity-prompt-h"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>一鍵複製</span></button>
+              <span class="visually-hidden" role="status" aria-live="polite" data-copy-status="antigravity-prompt"></span>
+            </div>
+            <p class="note">只有用 Google Antigravity 的人需要：貼完上面那段，後面再補這一段。這段是作者建議的補充，尚未實測。</p>
+<pre><code id="antigravity-prompt">補充：我使用的是 Google Antigravity。請把 JPComedy 的資料夾當作專案（Local 模式）來操作。需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行。安裝完成後，請用 agy models 確認我的帳號有哪些模型可用，並檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 才能使用 Antigravity（gemini-agy 後端）；如果程式不支援我帳號上的模型名稱，請先告訴我原因和建議做法，不要自己亂改程式碼。</code></pre>
+          </div>
+
+          <p>之後照著 AI 的指示操作即可。第一次建議先用短片測試；ElevenLabs 的語音辨識和其他 AI 翻譯可能會消耗額度。</p>
+        </div>
+      </li>
+
+      <li class="step" id="step-4">
+        <div class="step__body">
+          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>開始翻譯</h3>
+          <p>安裝完成後，回到同一個對話，直接提供影片網址或本機影片，並補充節目、人物、固定譯名等提示。</p>
+          <p>YouTube、Bilibili、AcFun 等網站能不能下載，取決於影片權限與 <code>yt-dlp</code> 支援。如果下載失敗，可以先用你有權取得的本機影片。</p>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="section section--roomy" id="files">
+  <div class="container split">
+    <div class="head">
+      <h2>完成後，檔案在這裡</h2>
+      <p>中文片名由翻譯前的 AI 分析產生，後面的影片 ID 用來避免同名影片互相覆蓋。AI 無法判斷片名時，才會保留原本的影片 ID 資料夾；已完成的舊專案不會被自動改名。</p>
+    </div>
+    <div class="tree">
+      <p class="tree__root"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>projects/中文片名__影片ID/</p>
+      <dl class="tree__rows">
+        <div><dt>video.mp4</dt><dd>原始影片</dd></div>
+        <div><dt>video.cht.finalized.srt</dt><dd>繁體中文字幕，可拖進 VLC</dd></div>
+        <div><dt>video.cht.ass</dt><dd>帶樣式的字幕</dd></div>
+        <div><dt>.burnin/.../video.cht.blackbox.mp4</dt><dd>字幕已經直接燒進去的影片</dd></div>
+        <div><dt>.glossary/snapshot.json</dt><dd>這部影片實際採用的詞庫版本</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band--ink torn" id="fail">
+  <span class="torn__bg" aria-hidden="true"></span>
+  <div class="container">
+    <div class="head">
+      <h2>中途失敗怎麼辦</h2>
+    </div>
+    <div class="band__grid">
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>回到原本的對話</h3>
+        <p>請 AI 檢查狀態並繼續處理。已完成的階段會沿用；還沒完成的付費請求可能會重新執行，所以不要一直重試不明錯誤。</p>
+      </div>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>這些東西不要貼出去</h3>
+        <p>API Key、密碼、cookies 和私人影片，不要貼進 AI 對話，也不要提交到 GitHub。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--roomy" id="glossary">
+  <div class="container split">
+    <div class="head">
+      <h2>漫才詞庫</h2>
+    </div>
+    <div class="stack-lg">
+      <p class="lead">共用詞庫用來統一藝人、組合、節目和術語的譯名。網頁內已有操作方式；如果要新增或修改資料，請向柏文索取共用編輯密碼。</p>
+      <div class="actions">
+        <a class="btn" href="https://allen365apple.github.io/JPComedy/">開啟漫才詞庫網頁</a>
+        <a class="btn" href="https://github.com/allen365apple/jpcomedy-glossary">詞庫 GitHub repo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--roomy" id="rights">
+  <div class="container split">
+    <div class="head">
+      <h2>版權與分享提醒</h2>
+    </div>
+    <div class="stack-lg">
+      <p class="statement">AI 翻譯結果，請務必人工確認。</p>
+      <ul class="bullets">
+        <li>請尊重影片原作者、演出者與平台的版權。</li>
+        <li>這個工具不代表你取得影片、字幕、翻譯或公開散布的權利；請只處理自己有權使用的內容。</li>
+        <li>不要隨意下載、上傳或分享沒有取得授權的影片、字幕與翻譯成品。</li>
+        <li>分享前，請確認所在地法律、平台規範與權利人的許可。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__thanks">謝謝原作者 elishahung 的 <a href="https://github.com/elishahung/owarai-grillmaster">Owarai GrillMaster</a>。JPComedy 是 fork 之後，再加上翻譯日本綜藝、漫才和 Podcast 時需要的功能。</p>
+    <blockquote>
+      <p>希望透過這個工具，讓台灣漫才圈的大家更容易一起取得、攝取更多日本搞笑資源，在觀看、翻譯與討論中一起進步，也讓更多人認識日本搞笑。</p>
+      <cite>柏文，看我笑話工作室</cite>
+    </blockquote>
+    <div class="foot__cols">
+      <div>
+        <h2>專案</h2>
+        <ul class="links">
+          <li><a href="https://github.com/allen365apple/JPComedy">JPComedy 的 GitHub repo</a></li>
+          <li><a href="https://allen365apple.github.io/JPComedy/">漫才詞庫網頁</a></li>
+          <li><a href="#top">回到頁首</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>進階文件</h2>
+        <ul class="links">
+          <li><a href="https://github.com/allen365apple/JPComedy/blob/main/doc/快速翻譯操作流程.md">收到網址後的快速翻譯流程</a></li>
+          <li><a href="https://github.com/allen365apple/JPComedy/blob/main/doc/使用指南.md">進階翻譯與字幕操作</a></li>
+          <li><a href="https://github.com/allen365apple/JPComedy/blob/main/doc/漫才翻譯工作流與實作筆記.md">翻譯工作流與實作筆記</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot__meta">資料查證日期 2026-12-06。價格與方案會變動，請以各官方頁面為準。</p>
+  </div>
+</footer>
+
+</body>
+</html>

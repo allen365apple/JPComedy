@@ -1,0 +1,8 @@
+<!-- 最後更新：2026-12-06 17:45（台北時間） -->
+<!-- 誰幫忙的：網站小柏（Claude Code 協助） -->
+<!-- 修改摘要：新增教學頁的網站小圖示（梨黃圓角方塊加字幕條） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#f2d43a"/>
+  <rect x="6" y="9" width="20" height="14" rx="3" fill="none" stroke="#14171c" stroke-width="2.5"/>
+  <path d="M10 18h5M18 18h4" stroke="#14171c" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

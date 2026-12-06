@@ -1,4 +1,7 @@
-import { access, mkdir, readFile, copyFile, writeFile } from 'node:fs/promises';
+// 最後更新：2026-12-06 17:46（台北時間）
+// 誰幫忙的：網站小柏
+// 修改摘要：建置公開網站時，把 public/guide 的圖文新手教學一併複製到 /guide/。
+import { access, mkdir, readFile, copyFile, writeFile, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +12,9 @@ const source = JSON.parse(await readFile(path.join(root, 'content/public-data.js
 const staticFiles = ['index.html', 'tutorial.html', 'app.js', 'catalog.mjs', 'glossary-core.mjs', 'glossary.mjs', 'styles.css', 'favicon.svg', 'profile-placeholder.svg'];
 await mkdir(releaseDir, { recursive: true });
 for (const file of staticFiles) await copyFile(path.join(sourceDir, file), path.join(releaseDir, file));
+
+// 圖文新手教學頁（獨立靜態頁，網址 /JPComedy/guide/）
+await cp(path.join(sourceDir, 'guide'), path.join(releaseDir, 'guide'), { recursive: true });
 
 const assetPaths = new Set();
 for (const group of source.data.groups) {
