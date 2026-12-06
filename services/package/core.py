@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 20:05（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：打包時一併複製 QA 報告、本地詞庫候選與譯註／雙語 SRT（存在才複製）。
 """Package orchestration for finalized projects."""
 from __future__ import annotations
 
@@ -9,8 +12,12 @@ from loguru import logger
 from project import (
     ASS_FILE_NAME,
     GLOSSARY_CHECK_CACHE_DIR_NAME,
+    BILINGUAL_SRT_FILE_NAME,
+    GLOSSARY_CANDIDATES_MD_FILE_NAME,
     GLOSSARY_CHECK_REPORT_FILE_NAME,
+    NOTES_SRT_FILE_NAME,
     PROJECT_FILE_NAME,
+    QA_REPORT_FILE_NAME,
     PRE_PASS_CACHE_DIR_NAME,
     PRE_PASS_FILE_NAME,
     REFINE_CACHE_DIR_NAME,
@@ -144,6 +151,13 @@ def copy_auxiliary_artifacts(source_root: Path, target_dir: Path) -> None:
             / GLOSSARY_CHECK_REPORT_FILE_NAME,
             "glossary_check.md",
         ),
+        (source_root / QA_REPORT_FILE_NAME, QA_REPORT_FILE_NAME),
+        (
+            source_root / GLOSSARY_CANDIDATES_MD_FILE_NAME,
+            GLOSSARY_CANDIDATES_MD_FILE_NAME,
+        ),
+        (source_root / NOTES_SRT_FILE_NAME, NOTES_SRT_FILE_NAME),
+        (source_root / BILINGUAL_SRT_FILE_NAME, BILINGUAL_SRT_FILE_NAME),
     ]
     for source, target_name in optional_reports:
         if not source.exists():

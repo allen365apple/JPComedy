@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 19:55（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：新增 --annotate／--bilingual 選項與 restyle 指令（重新套用雙語／譯註版面）。
 """Command-line interface for the video captioning pipeline."""
 
 from pathlib import Path
@@ -15,7 +18,7 @@ from settings import settings
 from workflow import submit_project
 
 
-RESERVED_COMMANDS = {"package", "noise", "process"}
+RESERVED_COMMANDS = {"package", "noise", "process", "restyle"}
 
 legacy_app = typer.Typer(
     help=(
@@ -44,6 +47,8 @@ def _run_process(
     prefix: bool,
     start: str | None = None,
     to: str | None = None,
+    annotate: bool = False,
+    bilingual: bool = False,
 ) -> None:
     logger.info(
         f"CLI invoked with source_str={source_str}, "
@@ -51,7 +56,8 @@ def _run_process(
         f"parent_project={parent_project}, refine={refine}, "
         f"glossary_check={glossary_check}, cover={cover}, "
         f"date_research={date_research}, remix={remix}, "
-        f"prefix={prefix}, start={start}, to={to}"
+        f"prefix={prefix}, start={start}, to={to}, "
+        f"annotate={annotate}, bilingual={bilingual}"
     )
 
     if prefix and remix is None:
@@ -86,6 +92,8 @@ def _run_process(
             remix_prefix=prefix,
             section_start=section_start,
             section_end=section_end,
+            enable_annotations=annotate,
+            bilingual=bilingual,
         )
         logger.success(f"Successfully completed processing for {source_str}")
     except Exception as e:
@@ -223,6 +231,26 @@ def process(
             show_default=False,
         ),
     ] = None,
+    annotate: Annotated[
+        bool,
+        typer.Option(
+            "--annotate",
+            help=(
+                "Force-enable the cultural-notes stage (short notes at the "
+                "top of the screen). Overrides ENABLE_CULTURAL_ANNOTATIONS."
+            ),
+        ),
+    ] = False,
+    bilingual: Annotated[
+        bool,
+        typer.Option(
+            "--bilingual",
+            help=(
+                "Finalize with a small Japanese source line under the "
+                "Chinese subtitle. Overrides SUBTITLE_LAYOUT=mono."
+            ),
+        ),
+    ] = False,
 ) -> None:
     """Submit and process an online video for captioning and translation."""
     _run_process(
@@ -238,7 +266,80 @@ def process(
         prefix=prefix,
         start=start,
         to=to,
+        annotate=annotate,
+        bilingual=bilingual,
     )
+
+
+@tools_app.command("restyle")
+def restyle_command(
+    project_dir: Annotated[
+        Path,
+        typer.Argument(
+            help="Path to an already-finalized project directory.",
+            show_default=False,
+        ),
+    ],
+    bilingual: Annotated[
+        bool | None,
+        typer.Option(
+            "--bilingual/--mono",
+            help="Layout to regenerate (default: SUBTITLE_LAYOUT).",
+            show_default=False,
+        ),
+    ] = None,
+    notes: Annotated[
+        bool,
+        typer.Option(
+            "--notes/--no-notes",
+            help="Include cultural notes from .annotations/ when present.",
+        ),
+    ] = True,
+) -> None:
+    """Regenerate video.cht.ass / SRT outputs with another layout (no model calls)."""
+    from project import PROJECT_FILE_NAME, Project
+    from services.finalize.notes import load_notes
+    from services.fixed_glossary.sync import project_glossary
+    from workflow.stages.postprocess import (
+        final_input_srt,
+        resolve_layout,
+        write_post_finalize_reports,
+    )
+    from services.finalize import finalize_and_export
+
+    project_json = project_dir / PROJECT_FILE_NAME
+    if not project_json.exists():
+        logger.error(f"project.json not found: {project_json}")
+        raise typer.Exit(code=1)
+    project = Project.model_validate_json(project_json.read_text(encoding="utf-8"))
+    if not project.is_finalized:
+        logger.error("Project is not finalized yet; run the pipeline first")
+        raise typer.Exit(code=1)
+    if project.project_path.resolve() != project_dir.resolve():
+        # Project paths are derived from projects/<id>; refuse to write
+        # restyled files into a different (e.g. archived) directory.
+        logger.error(f"restyle only supports {project.project_path}; got {project_dir}")
+        raise typer.Exit(code=1)
+    layout = (
+        resolve_layout()
+        if bilingual is None
+        else ("bilingual" if bilingual else "mono")
+    )
+    with project_glossary(project.project_path):
+        finalize_and_export(
+            final_input_srt(project),
+            project.ass_path,
+            finalized_srt_path=project.finalized_srt_path,
+            pre_pass_path=project.pre_pass_path,
+            layout=layout,
+            source_srt_path=project.srt_path,
+            notes=load_notes(project.annotations_path) if notes else [],
+            annotation_srt_mode=settings.annotation_srt_mode,
+            notes_srt_path=project.notes_srt_path,
+            bilingual_srt_path=project.bilingual_srt_path,
+        )
+        write_post_finalize_reports(project, layout=layout)
+    logger.success(f"Restyled {project.id} ({layout}, notes={'on' if notes else 'off'})")
 
 
 @tools_app.command("package")

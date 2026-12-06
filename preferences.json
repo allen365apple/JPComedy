@@ -3,7 +3,10 @@
     "font_name": "Noto Sans CJK TC",
     "font_size": 110,
     "bottom_margin_v": 52,
-    "above_margin_v": 230
+    "above_margin_v": 230,
+    "ja_font_scale": 0.5,
+    "note_font_scale": 0.45,
+    "note_margin_v": 24
   },
   "podcast": {
     "width": 1920,

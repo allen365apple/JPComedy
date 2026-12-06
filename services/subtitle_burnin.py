@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 19:15（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：黑底大字版面支援中日雙語（日文約 50% 置於下方）、上方文化譯註，以及用 OCR 下方字卡自動決定 Above 時段。
 """Render opaque-background Traditional Chinese subtitles into a video."""
 
 from __future__ import annotations
@@ -27,6 +30,7 @@ class SubtitleEvent:
     start: float
     end: float
     text: str
+    timecode: str = ""
 
 
 BLACK_BOX_ASS_HEADER = """[Script Info]
@@ -65,7 +69,11 @@ def _load_events(subtitle_file: Path) -> list[SubtitleEvent]:
     if not blocks:
         raise ValueError(f"No subtitles found in {subtitle_file}")
     return [
-        SubtitleEvent(*_timecode_seconds(block.timecode), block.text.strip())
+        SubtitleEvent(
+            *_timecode_seconds(block.timecode),
+            block.text.strip(),
+            block.timecode.strip(),
+        )
         for block in blocks
         if block.text.strip()
     ]
@@ -124,6 +132,8 @@ def write_dynamic_black_box_ass(
     font_size: int | None = None,
     above_margin_v: int | None = None,
     bottom_margin_v: int | None = None,
+    ja_by_timecode: dict[str, str] | None = None,
+    notes: Sequence[object] | None = None,
 ) -> Path:
     """Create a larger ASS subtitle track with per-event vertical placement.
 
@@ -131,6 +141,12 @@ def write_dynamic_black_box_ass(
     the programme's large lower-third captions. All other events remain at the
     normal bottom position. Both styles use an opaque black box and regular
     Traditional Chinese font weight.
+
+    ``ja_by_timecode`` (bilingual) appends the Japanese source line inside the
+    same event with ``{\\rJA}`` — a much smaller opaque-box line directly
+    under the Chinese, so Bottom/Above placement still governs the pair.
+    ``notes`` (``CulturalNote``) render top-centre in the ``Note`` style on
+    layer 1; they never move with the Bottom/Above avoidance.
     """
     events = _load_events(subtitle_file)
     preferences = load_preferences("subtitle")
@@ -144,6 +160,9 @@ def write_dynamic_black_box_ass(
         else preferences["bottom_margin_v"]
     )
     font_name = preferences["font_name"]
+    ja_size = max(20, round(font_size * float(preferences.get("ja_font_scale", 0.5))))
+    note_size = max(24, round(font_size * float(preferences.get("note_font_scale", 0.45))))
+    note_margin_v = int(preferences.get("note_margin_v", 24))
     if any(c in font_name for c in ",\r\n"):
         raise ValueError("Invalid ASS font name")
     if font_size < 1:
@@ -153,6 +172,19 @@ def write_dynamic_black_box_ass(
         for start, end in above_ranges
         if float(end) > float(start)
     )
+    extra = []
+    if ja_by_timecode is not None:
+        extra.append(
+            f"Style: JA,{font_name},{ja_size},&H00FFFFFF,&H000000FF,&H00000000,"
+            f"&H00000000,0,0,0,0,100,100,0,0,3,{max(3, round(10 * ja_size / font_size))},"
+            f"0,2,90,90,{bottom_margin_v},1"
+        )
+    if notes:
+        extra.append(
+            f"Style: Note,{font_name},{note_size},&H00A0F0FF,&H000000FF,&H00000000,"
+            f"&H00000000,0,0,0,0,100,100,0,0,3,6,0,8,90,90,{note_margin_v},1"
+        )
+    extra_styles = "".join(line + "\n" for line in extra)
     header = f"""[Script Info]
 ScriptType: v4.00+
 WrapStyle: 0
@@ -165,7 +197,7 @@ PlayResY: 1080
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Bottom,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,10,0,2,90,90,{bottom_margin_v},1
 Style: Above,{font_name},{font_size},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,10,0,2,90,90,{above_margin_v},1
-
+{extra_styles}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
@@ -176,9 +208,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             start < event.end and end > event.start for start, end in normalized_ranges
         ):
             style = "Above"
+        text = _escape_ass_text(event.text)
+        ja_text = (ja_by_timecode or {}).get(event.timecode)
+        if ja_text:
+            text += "\\N{\\rJA}" + _escape_ass_text(ja_text)
         dialogues.append(
             f"Dialogue: 0,{_ass_time(event.start)},{_ass_time(event.end)},"
-            f"{style},,0,0,0,,{_escape_ass_text(event.text)}"
+            f"{style},,0,0,0,,{text}"
+        )
+    for note in notes or []:
+        dialogues.append(
+            f"Dialogue: 1,{_ass_time(note.start)},{_ass_time(note.end)},"
+            f"Note,,0,0,0,,{_escape_ass_text(note.display_text)}"
         )
     content = header + "\n".join(dialogues) + "\n"
     if ass_file.exists():
@@ -466,15 +507,46 @@ def _frame_rate_value(frame_rate: str) -> float:
     return value if value > 0 else 30.0
 
 
+def ocr_bottom_caption_ranges(clues_file: Path) -> list[tuple[float, float]]:
+    """Lower-third telop spans detected by screen-text OCR (Above ranges)."""
+    from services.ocr import load_clues
+
+    return [
+        (clue.start, clue.end)
+        for clue in load_clues(clues_file)
+        if clue.position == "bottom" and not clue.persistent
+    ]
+
+
 def render_project(
     project_dir: Path,
     ranges_file: Path | None = None,
     preview_second: float | None = None,
+    *,
+    bilingual: bool | None = None,
+    with_notes: bool = True,
+    ocr_ranges: bool = False,
 ) -> Path:
-    """Render the saved profile through libass, using optional caption ranges."""
+    """Render the saved profile through libass, using optional caption ranges.
+
+    ``bilingual`` defaults to ``SUBTITLE_LAYOUT``; cultural notes are included
+    when ``.annotations/annotations.json`` exists (disable with
+    ``with_notes=False``); ``ocr_ranges`` adds lower-third telop spans from
+    ``.ocr/ocr_clues.json`` to the Above ranges.
+    """
     from uuid import uuid4
 
+    from project import (
+        ANNOTATIONS_CACHE_DIR_NAME,
+        ANNOTATIONS_FILE_NAME,
+        OCR_CACHE_DIR_NAME,
+        OCR_CLUES_FILE_NAME,
+        SRT_FILE_NAME,
+    )
+    from services.finalize.finalize import load_japanese_by_timecode
+    from services.finalize.notes import load_notes
     from services.media import MediaProcessor
+    from settings import settings
 
     project_dir = project_dir.expanduser().resolve()
     video = project_dir / "video.mp4"
@@ -486,10 +558,30 @@ def render_project(
         (item["start"], item["end"]) if isinstance(item, dict) else tuple(item[:2])
         for item in ranges
     ]
+    if ocr_ranges:
+        ranges += ocr_bottom_caption_ranges(
+            project_dir / OCR_CACHE_DIR_NAME / OCR_CLUES_FILE_NAME
+        )
+    if bilingual is None:
+        bilingual = settings.subtitle_layout == "bilingual"
+    ja_by_timecode = (
+        load_japanese_by_timecode(project_dir / SRT_FILE_NAME) if bilingual else None
+    )
+    notes = (
+        load_notes(project_dir / ANNOTATIONS_CACHE_DIR_NAME / ANNOTATIONS_FILE_NAME)
+        if with_notes
+        else []
+    )
     # A safe basename avoids FFmpeg interpreting '=', ':', or quotes in paths.
     run_dir = project_dir / ".burnin" / uuid4().hex
     run_dir.mkdir(parents=True)
-    ass = write_dynamic_black_box_ass(srt, run_dir / "subtitles.ass", ranges)
+    ass = write_dynamic_black_box_ass(
+        srt,
+        run_dir / "subtitles.ass",
+        ranges,
+        ja_by_timecode=ja_by_timecode,
+        notes=notes,
+    )
     output = run_dir / (
         "preview.png" if preview_second is not None else "video.cht.blackbox.mp4"
     )
@@ -548,8 +640,22 @@ def main() -> None:
         "--ranges", type=Path, help="日文字卡時段 JSON：[[開始秒, 結束秒], ...]"
     )
     parser.add_argument("--preview", type=float, help="只產生指定秒數的截圖")
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--bilingual", dest="bilingual", action="store_true", default=None, help="中日雙語（日文小字在中文下方）")
+    layout.add_argument("--mono", dest="bilingual", action="store_false", help="只有繁中")
+    parser.add_argument("--no-notes", action="store_true", help="不要畫面上方的文化譯註")
+    parser.add_argument("--ocr-ranges", action="store_true", help="用畫面 OCR 偵測到的下方字卡自動抬高字幕")
     args = parser.parse_args()
-    print(render_project(args.project_dir, args.ranges, args.preview))
+    print(
+        render_project(
+            args.project_dir,
+            args.ranges,
+            args.preview,
+            bilingual=args.bilingual,
+            with_notes=not args.no_notes,
+            ocr_ranges=args.ocr_ranges,
+        )
+    )
 
 
 if __name__ == "__main__":

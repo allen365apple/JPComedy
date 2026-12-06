@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 19:05（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：新增中日雙語版面（日文約中文 50% 置於下方）、畫面上方文化譯註樣式與 SRT 譯註呈現方式。
 """Convert translated SRT subtitles to styled ASS format.
 
 Applies Traditional Chinese subtitle punctuation rules aligned with the
@@ -16,6 +19,16 @@ Netflix TC style guide:
   flow — bare ``。`` mid-subtitle reads awkwardly.
 - Preserve mid-sentence ``，``/``、``/``；`` and all other punctuation
   (``？``/``！``/``「」``/``『』``/``（）``/``《》``/``：``).
+
+Optional layers (all off by default, so the mono output is byte-identical):
+
+- ``layout="bilingual"``: each event becomes ``中文\\N{\\rJA}日文``. The
+  Japanese source line comes from ``video.ja.srt`` joined by **timecode** and
+  uses the ``JA`` style (``ja_font_scale`` of the Chinese size, default 50%),
+  so it always sits directly under the Chinese line without collision logic.
+- ``notes``: cultural notes render as separate layer-1 events in the ``Note``
+  style, top-centre (Alignment 8). Bottom/Above placement of dialogue is
+  untouched, so the dynamic-avoidance burn-in profile cannot collide with it.
 """
 
 import json
@@ -26,7 +39,10 @@ from typing import Callable, Iterable
 from loguru import logger
 
 from services.fixed_glossary import load_fixed_glossary
+from services.preferences import load_preferences
 from services.srt import SrtBlock, parse_srt, serialize_srt
+
+from .notes import CulturalNote, inline_notes_into_blocks, notes_to_srt_blocks
 
 ASS_HEADER = """[Script Info]
 ScriptType: v4.00+
@@ -43,6 +59,72 @@ Style: Default,源泉圓體月 M,64,&H00FDFDFD,&H000000FF,&H00000000,&H7D000000,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+
+_BASE_FONT = "源泉圓體月 M"
+_BASE_FONT_SIZE = 64
+SUBTITLE_LAYOUTS = ("mono", "bilingual")
+ANNOTATION_SRT_MODES = ("skip", "inline", "separate")
+
+
+def _scale(name: str, default: float) -> float:
+    try:
+        value = float(load_preferences("subtitle").get(name, default))
+    except (OSError, ValueError, KeyError, TypeError):
+        value = default
+    return value if 0.2 <= value <= 1.0 else default
+
+
+def _extra_style_lines(bilingual: bool, has_notes: bool) -> list[str]:
+    """Styles appended after Default only when the layer is used."""
+    lines = []
+    if bilingual:
+        size = max(24, round(_BASE_FONT_SIZE * _scale("ja_font_scale", 0.5)))
+        lines.append(
+            f"Style: JA,{_BASE_FONT},{size},&H00E6E6E6,&H000000FF,&H00000000,"
+            "&H7D000000,0,0,0,0,100,100,0,0,1,3,1,2,10,10,40,1"
+        )
+    if has_notes:
+        size = max(26, round(_BASE_FONT_SIZE * _scale("note_font_scale", 0.45)))
+        lines.append(
+            f"Style: Note,{_BASE_FONT},{size},&H00A0F0FF,&H000000FF,&H00000000,"
+            "&H7D000000,0,0,0,0,100,100,0,0,1,4,1,8,60,60,24,1"
+        )
+    return lines
+
+
+def build_ass_header(bilingual: bool = False, has_notes: bool = False) -> str:
+    extra = _extra_style_lines(bilingual, has_notes)
+    if not extra:
+        return ASS_HEADER
+    head, sep, tail = ASS_HEADER.partition("\n[Events]")
+    return head.rstrip("\n") + "\n" + "\n".join(extra) + "\n" + sep + tail
+
+
+def escape_ass_text(text: str) -> str:
+    """Escape untrusted text (Japanese source, notes) for an ASS event."""
+    return (
+        text.replace("\\", "＼").replace("{", "｛").replace("}", "｝")
+        .replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\N")
+    )
+
+
+def japanese_subline(text: str) -> str:
+    """One compact line: drop speaker dashes, join physical lines with 　."""
+    parts = [_SPEAKER_DASH.sub("", line).strip() for line in text.splitlines()]
+    return "　".join(p for p in parts if p)
+
+
+def load_japanese_by_timecode(source_srt_path: str | Path | None) -> dict[str, str]:
+    """Map timecode → compact Japanese line from the source SRT (best-effort)."""
+    if source_srt_path is None or not Path(source_srt_path).exists():
+        return {}
+    try:
+        blocks = parse_srt(Path(source_srt_path).read_text(encoding="utf-8-sig"))
+    except ValueError as e:
+        logger.warning(f"Japanese source SRT unreadable; bilingual line skipped: {e}")
+        return {}
+    return {b.timecode.strip(): japanese_subline(b.text) for b in blocks}
+
 
 _LINE_EDGE_PUNCT = re.compile(r"^[\s，、；。]+|[\s，、；。]+$")
 _ELLIPSIS_RUN = re.compile(r"(?:\.{3,}|[…⋯])+")
@@ -251,15 +333,44 @@ def _srt_timecode_to_ass(srt_timecode: str) -> tuple[str, str]:
     return _format_ass_time(sh, sm, ss, sms), _format_ass_time(eh, em, es, ems)
 
 
-def _block_to_dialogue(block: SrtBlock) -> str:
+def _block_to_dialogue(block: SrtBlock, ja_text: str | None = None) -> str:
     start, end = _srt_timecode_to_ass(block.timecode)
     text = _clean_text(block.text).replace("\n", "\\N")
+    if ja_text:
+        text += "\\N{\\rJA}" + escape_ass_text(ja_text)
     return f"Dialogue: 0,{start},{end},Default,,0,0,0,,{text}"
 
 
-def _render(blocks: Iterable[SrtBlock]) -> str:
-    dialogue_lines = [_block_to_dialogue(b) for b in blocks]
-    return ASS_HEADER + "\n".join(dialogue_lines) + "\n"
+def _ass_time(seconds: float) -> str:
+    centiseconds = max(0, int(seconds * 100))
+    hours, centiseconds = divmod(centiseconds, 360000)
+    minutes, centiseconds = divmod(centiseconds, 6000)
+    secs, centiseconds = divmod(centiseconds, 100)
+    return f"{hours}:{minutes:02d}:{secs:02d}.{centiseconds:02d}"
+
+
+def note_dialogue(note: CulturalNote, style: str = "Note") -> str:
+    return (
+        f"Dialogue: 1,{_ass_time(note.start)},{_ass_time(note.end)},{style},,"
+        f"0,0,0,,{escape_ass_text(note.display_text)}"
+    )
+
+
+def _render(
+    blocks: Iterable[SrtBlock],
+    ja_by_timecode: dict[str, str] | None = None,
+    notes: list[CulturalNote] | None = None,
+) -> str:
+    bilingual = ja_by_timecode is not None
+    dialogue_lines = [
+        _block_to_dialogue(
+            b, (ja_by_timecode or {}).get(b.timecode.strip()) if bilingual else None
+        )
+        for b in blocks
+    ]
+    dialogue_lines.extend(note_dialogue(n) for n in notes or [])
+    header = build_ass_header(bilingual=bilingual, has_notes=bool(notes))
+    return header + "\n".join(dialogue_lines) + "\n"
 
 
 def finalize_and_export(
@@ -267,6 +378,13 @@ def finalize_and_export(
     finalized_ass_path: str | Path,
     finalized_srt_path: str | Path | None = None,
     pre_pass_path: str | Path | None = None,
+    *,
+    layout: str = "mono",
+    source_srt_path: str | Path | None = None,
+    notes: list[CulturalNote] | None = None,
+    annotation_srt_mode: str = "skip",
+    notes_srt_path: str | Path | None = None,
+    bilingual_srt_path: str | Path | None = None,
 ) -> None:
     """Read an SRT file, clean Chinese punctuation, and write a styled ASS file.
 
@@ -278,7 +396,18 @@ def finalize_and_export(
     that pre_pass.json get deterministic Netflix-style spacing here — the last
     text stage, after any LLM refinement — so the spacing cannot be undone by
     the chunk translator or the refine pass.
+
+    ``layout="bilingual"`` adds the small Japanese source line (from
+    ``source_srt_path``, joined by timecode) to every ASS event and, when
+    ``bilingual_srt_path`` is given, writes a Chinese+Japanese SRT there.
+    ``notes`` add top-of-screen cultural notes to the ASS; for SRT,
+    ``annotation_srt_mode`` chooses ``skip`` / ``inline`` (extra line in the
+    finalized SRT) / ``separate`` (``notes_srt_path`` sidecar).
     """
+    if layout not in SUBTITLE_LAYOUTS:
+        raise ValueError(f"layout must be one of {SUBTITLE_LAYOUTS}, got {layout!r}")
+    if annotation_srt_mode not in ANNOTATION_SRT_MODES:
+        raise ValueError(f"annotation_srt_mode must be one of {ANNOTATION_SRT_MODES}")
     input_path = Path(input_path)
     finalized_ass_path = Path(finalized_ass_path)
 
@@ -293,7 +422,12 @@ def finalize_and_export(
         block.model_copy(update={"text": space_latin_names(block.text)})
         for block in blocks
     ]
-    ass_text = _render(blocks)
+    ja_by_timecode = (
+        load_japanese_by_timecode(source_srt_path) if layout == "bilingual" else None
+    )
+    if ja_by_timecode is not None and not ja_by_timecode:
+        logger.warning("Bilingual layout requested but no Japanese source lines found")
+    ass_text = _render(blocks, ja_by_timecode, notes)
 
     finalized_ass_path.parent.mkdir(parents=True, exist_ok=True)
     finalized_ass_path.write_text(ass_text, encoding="utf-8")
@@ -304,6 +438,27 @@ def finalize_and_export(
         cleaned_blocks = [
             b.model_copy(update={"text": _clean_text(b.text)}) for b in blocks
         ]
+        main_blocks = (
+            inline_notes_into_blocks(cleaned_blocks, notes)
+            if notes and annotation_srt_mode == "inline"
+            else cleaned_blocks
+        )
         srt_out.parent.mkdir(parents=True, exist_ok=True)
-        srt_out.write_text(serialize_srt(cleaned_blocks), encoding="utf-8")
+        srt_out.write_text(serialize_srt(main_blocks), encoding="utf-8")
         logger.success(f"Wrote finalized SRT: {srt_out}")
+        if ja_by_timecode and bilingual_srt_path is not None:
+            bilingual_blocks = [
+                b.model_copy(update={"text": "\n".join(filter(None, [
+                    b.text, ja_by_timecode.get(b.timecode.strip(), "")
+                ]))})
+                for b in main_blocks
+            ]
+            Path(bilingual_srt_path).write_text(
+                serialize_srt(bilingual_blocks), encoding="utf-8"
+            )
+            logger.success(f"Wrote bilingual SRT: {bilingual_srt_path}")
+    if notes and annotation_srt_mode == "separate" and notes_srt_path is not None:
+        Path(notes_srt_path).write_text(
+            serialize_srt(notes_to_srt_blocks(notes)), encoding="utf-8"
+        )
+        logger.success(f"Wrote cultural-notes SRT: {notes_srt_path}")

@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 19:50（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：新增文化譯註選用階段與 --annotate／--bilingual 每次執行選項。
 """Public workflow orchestration entry points."""
 
 from contextlib import nullcontext
@@ -24,10 +27,16 @@ class WorkflowOptions:
     enable_glossary_check: bool = False
     enable_cover: bool = False
     enable_date_research: bool = False
+    enable_annotations: bool = False
+    bilingual: bool = False
     remix_noise_name: str | None = None
     remix_prefix: bool = False
     section_start: float | None = None
     section_end: float | None = None
+
+    @property
+    def do_annotate(self) -> bool:
+        return self.enable_annotations or settings.enable_cultural_annotations
 
     @property
     def do_refine(self) -> bool:
@@ -73,6 +82,8 @@ def submit_project(
     remix_prefix: bool = False,
     section_start: float | None = None,
     section_end: float | None = None,
+    enable_annotations: bool = False,
+    bilingual: bool = False,
 ) -> None:
     """Submit a new video project for processing."""
     logger.info(f"Submitting new project: {source_str}")
@@ -94,6 +105,8 @@ def submit_project(
         remix_prefix=remix_prefix,
         section_start=section_start,
         section_end=section_end,
+        enable_annotations=enable_annotations,
+        bilingual=bilingual,
     )
 
 
@@ -109,6 +122,8 @@ def process_project(
     section_start: float | None = None,
     section_end: float | None = None,
     progress: NoopProgressReporter | None = None,
+    enable_annotations: bool = False,
+    bilingual: bool = False,
 ) -> None:
     """Process a video project with an auto-enabled CLI progress reporter."""
     progress_context = (
@@ -129,6 +144,8 @@ def process_project(
                 remix_prefix=remix_prefix,
                 section_start=section_start,
                 section_end=section_end,
+                enable_annotations=enable_annotations,
+                bilingual=bilingual,
             ),
             progress=active_progress,
         )
@@ -305,6 +322,19 @@ def _process_project_pinned(
             ):
                 return
 
+            if runner.run_optional(
+                enabled=options.do_annotate,
+                disabled_message="Cultural annotations disabled",
+                spec=StageSpec(
+                    stage=ProgressStage.ANNOTATED,
+                    start_message="Writing cultural notes",
+                    complete_message="Cultural notes written",
+                    skipped_message="Cultural notes already written",
+                ),
+                action=lambda: postprocess.annotate_project_subtitles(project),
+            ):
+                return
+
             if runner.run(
                 StageSpec(
                     stage=ProgressStage.FINALIZED,
@@ -312,7 +342,9 @@ def _process_project_pinned(
                     complete_message="Finalized (ASS + SRT)",
                     skipped_message="Already finalized",
                 ),
-                lambda: postprocess.finalize_project_subtitles(project),
+                lambda: postprocess.finalize_project_subtitles(
+                    project, bilingual=options.bilingual
+                ),
             ):
                 return
 
