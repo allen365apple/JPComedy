@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:35（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：測試用 Project mock 補上畫面 OCR 線索路徑。
 import unittest
 from datetime import date
 from pathlib import Path
@@ -220,6 +223,8 @@ class WorkflowBreakpointTests(unittest.TestCase):
         project.official_subtitle_path = Path(
             "projects/demo/video.official.ja.srt"
         )
+        project.ocr_cache_dir = Path("projects/demo/.ocr")
+        project.ocr_clues_path = Path("projects/demo/.ocr/ocr_clues.json")
         project.source_metadata_context.return_value = None
         project.parent_pre_pass_context.return_value = None
 

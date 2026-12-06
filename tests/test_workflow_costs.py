@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:35（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：測試用 Project mock 補上畫面 OCR 線索路徑。
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -46,6 +49,8 @@ class WorkflowGeminiCostTests(unittest.TestCase):
         project.pre_pass_cache_dir = base / ".pre_pass"
         project.chunks_cache_dir = base / ".chunks"
         project.official_subtitle_path = base / "video.official.ja.srt"
+        project.ocr_cache_dir = base / ".ocr"
+        project.ocr_clues_path = base / ".ocr" / "ocr_clues.json"
         project.source_metadata_context.return_value = None
         project.parent_pre_pass_context.return_value = None
         return project

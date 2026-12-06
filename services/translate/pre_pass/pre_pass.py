@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:05（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：pre-pass 使用者訊息與系統提示加入畫面字卡／名牌 OCR 線索。
 """Pre-pass analysis: scan full SRT once to produce a shared briefing for chunks.
 
 ``run_pre_pass`` builds the system instruction (audio-conditioned on the
@@ -39,6 +42,7 @@ from .prompts import (
     OFFICIAL_SOURCE_METADATA_INSTRUCTION,
     OFFICIAL_SUBTITLE_INSTRUCTION,
     PARENT_PRE_PASS_INSTRUCTION,
+    SCREEN_TEXT_CLUES_INSTRUCTION,
     build_pre_pass_instruction,
 )
 from .schema import Character, Catchphrase, PrePassResult, SegmentSummary
@@ -62,6 +66,7 @@ def _build_user_message(
     srt_text: str,
     chunks: list[list[SrtBlock]],
     frame_timestamps: list[float],
+    screen_text_context: str | None = None,
 ) -> str:
     """Compose the pre-pass user message with hint, chunk ranges, and full SRT."""
     boundaries = [
@@ -87,6 +92,12 @@ def _build_user_message(
             "\n【官方CC字幕（僅涵蓋部分口說台詞，時間軸為參考）】\n---\n"
             f"{official_subtitle_context}"
         )
+    if screen_text_context:
+        parts.append(
+            "\n【畫面字卡／名牌 OCR 線索（本機 OCR 自動辨識，可能有錯字；"
+            "時間為近似值）】\n"
+            f"{screen_text_context}"
+        )
     parts.append(
         "\n【Chunk 邊界】下游會將字幕切成以下 index 區間平行翻譯，請為每段輸出一個 segment_summary："
         f"\n{json.dumps(boundaries, ensure_ascii=False)}"
@@ -111,6 +122,7 @@ def run_pre_pass(
     source_metadata_context: str | None = None,
     parent_pre_pass_context: str | None = None,
     official_subtitle_context: str | None = None,
+    screen_text_context: str | None = None,
 ) -> tuple[PrePassResult, float]:
     """Run the single pre-pass call. Returns (parsed result, cost in USD).
 
@@ -174,12 +186,15 @@ def run_pre_pass(
         srt_text,
         chunks,
         frame_timestamps,
+        screen_text_context=screen_text_context,
     )
     system_instruction = build_pre_pass_instruction(has_audio=has_audio)
     if source_metadata_context:
         system_instruction += f"\n\n{OFFICIAL_SOURCE_METADATA_INSTRUCTION}"
     if official_subtitle_context:
         system_instruction += f"\n\n{OFFICIAL_SUBTITLE_INSTRUCTION}"
+    if screen_text_context:
+        system_instruction += f"\n\n{SCREEN_TEXT_CLUES_INSTRUCTION}"
     if fixed_glossary:
         system_instruction += (
             f"\n\n{FIXED_GLOSSARY_FULL_INSTRUCTION}"
@@ -212,6 +227,8 @@ def run_pre_pass(
         logger.info(f"[pre-pass] Parent pre-pass context injected")
     if official_subtitle_context:
         logger.info("[pre-pass] Official CC subtitle context injected")
+    if screen_text_context:
+        logger.info("[pre-pass] On-screen text (OCR) clues injected")
 
     logger.info(
         f"[pre-pass] Backend: {active_backend} (model={spec.model}, "

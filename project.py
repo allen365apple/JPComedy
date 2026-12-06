@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 17:40（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：新增文化譯註階段（is_annotated）與 OCR／譯註／詞庫候選／QA 報告等檔案路徑。
 """Project management for video captioning workflow.
 
 This module defines the Project model and related enums for tracking the progress
@@ -45,6 +48,16 @@ CHUNKS_CACHE_DIR_NAME = ".chunks"
 PRE_PASS_CACHE_DIR_NAME = ".pre_pass"
 REFINE_CACHE_DIR_NAME = ".refine"
 GLOSSARY_CHECK_CACHE_DIR_NAME = ".glossary_check"
+OCR_CACHE_DIR_NAME = ".ocr"
+OCR_CLUES_FILE_NAME = "ocr_clues.json"
+ANNOTATIONS_CACHE_DIR_NAME = ".annotations"
+ANNOTATIONS_FILE_NAME = "annotations.json"
+ASR_FILTER_LOG_FILE_NAME = "filtered_segments.json"
+NOTES_SRT_FILE_NAME = "video.notes.srt"
+BILINGUAL_SRT_FILE_NAME = "video.cht-ja.srt"
+GLOSSARY_CANDIDATES_JSON_FILE_NAME = "glossary_candidates.json"
+GLOSSARY_CANDIDATES_MD_FILE_NAME = "glossary_candidates.md"
+QA_REPORT_FILE_NAME = "qa_report.md"
 
 
 class ProgressStage(str, Enum):
@@ -64,6 +77,7 @@ class ProgressStage(str, Enum):
     CHUNK_TRANSLATED = "is_chunk_translated"
     SRT_REFINED = "is_srt_refined"
     GLOSSARY_CHECKED = "is_glossary_checked"
+    ANNOTATED = "is_annotated"
     FINALIZED = "is_finalized"
 
 
@@ -138,6 +152,7 @@ class Project(BaseModel):
     is_chunk_translated: bool = False
     is_srt_refined: bool = False
     is_glossary_checked: bool = False
+    is_annotated: bool = False
     is_finalized: bool = False
     is_cover_generated: bool = False
     is_broadcast_date_researched: bool = False
@@ -784,6 +799,56 @@ class Project(BaseModel):
     def date_research_path(self) -> Path:
         """Get the path to the agent-written broadcast-date research result."""
         return self.artifacts_dir / DATE_RESEARCH_FILE_NAME
+
+    @property
+    def ocr_cache_dir(self) -> Path:
+        """Directory for screen-text OCR frames and per-frame results."""
+        return self.project_path / OCR_CACHE_DIR_NAME
+
+    @property
+    def ocr_clues_path(self) -> Path:
+        """Deduplicated on-screen telop/nameplate clues (translation input)."""
+        return self.ocr_cache_dir / OCR_CLUES_FILE_NAME
+
+    @property
+    def annotations_cache_dir(self) -> Path:
+        """Directory for the cultural-annotation agent workspace."""
+        return self.project_path / ANNOTATIONS_CACHE_DIR_NAME
+
+    @property
+    def annotations_path(self) -> Path:
+        """Validated cultural notes with computed display windows."""
+        return self.annotations_cache_dir / ANNOTATIONS_FILE_NAME
+
+    @property
+    def asr_filter_log_path(self) -> Path:
+        """Source-SRT segments removed or rewritten by the ASR cleanup table."""
+        return self.asr_cache_dir / ASR_FILTER_LOG_FILE_NAME
+
+    @property
+    def notes_srt_path(self) -> Path:
+        """Sidecar SRT carrying only the cultural notes ('separate' mode)."""
+        return self.project_path / NOTES_SRT_FILE_NAME
+
+    @property
+    def bilingual_srt_path(self) -> Path:
+        """Chinese + Japanese source SRT written in bilingual layout."""
+        return self.project_path / BILINGUAL_SRT_FILE_NAME
+
+    @property
+    def glossary_candidates_json_path(self) -> Path:
+        """Local glossary candidates (never pushed to the shared glossary)."""
+        return self.project_path / GLOSSARY_CANDIDATES_JSON_FILE_NAME
+
+    @property
+    def glossary_candidates_md_path(self) -> Path:
+        """Human-readable review sheet for the local glossary candidates."""
+        return self.project_path / GLOSSARY_CANDIDATES_MD_FILE_NAME
+
+    @property
+    def qa_report_path(self) -> Path:
+        """Markdown QA review report written after finalize."""
+        return self.project_path / QA_REPORT_FILE_NAME
 
 
 # Runtime check enum values match field names

@@ -1,10 +1,26 @@
+# 最後更新：2026-12-06 18:15（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：pre-pass／chunk 前先產生（或沿用）畫面字卡 OCR 線索並放進翻譯請求。
 """Pre-pass and chunk translation workflow stages."""
 
 from loguru import logger
 
 from project import Project
+from settings import settings
+from services.ocr import ensure_screen_text_clues
 from services.progress import NoopProgressReporter
 from services.translate import Translate, TranslationError, TranslationRequest
+
+
+def ensure_project_screen_text_clues(project: Project) -> None:
+    """Produce (or reuse) `.ocr/ocr_clues.json`; never raises."""
+    ensure_screen_text_clues(
+        project.video_path,
+        project.ocr_cache_dir,
+        mode=settings.screen_ocr,
+        interval_seconds=settings.screen_ocr_interval_seconds,
+        max_frames=settings.screen_ocr_max_frames,
+    )
 
 
 def make_translation_request(project: Project) -> TranslationRequest:
@@ -25,10 +41,14 @@ def make_translation_request(project: Project) -> TranslationRequest:
             if project.official_subtitle_path.exists()
             else None
         ),
+        screen_text_clues_path=(
+            project.ocr_clues_path if project.ocr_clues_path.exists() else None
+        ),
     )
 
 
 def run_pre_pass(project: Project) -> None:
+    ensure_project_screen_text_clues(project)
     translator = Translate()
     try:
         prepass_result = translator.run_pre_pass(
@@ -50,6 +70,7 @@ def run_pre_pass(project: Project) -> None:
 def translate_chunks(
     project: Project, progress: NoopProgressReporter
 ) -> None:
+    ensure_project_screen_text_clues(project)
     translator = Translate()
     try:
         translation_result = translator.translate_chunks(

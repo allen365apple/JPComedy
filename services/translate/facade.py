@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:10（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：把畫面字卡 OCR 線索送進 pre-pass 摘要與各 chunk 的時間切片。
 """Translation orchestrator: pre-pass + concurrent chunked translation."""
 
 import asyncio
@@ -8,6 +11,7 @@ from loguru import logger
 from settings import settings
 from services.srt import SrtBlock, parse_srt, serialize_srt
 from services.progress import NoopProgressReporter
+from services.ocr import format_clues_for_pre_pass, load_clues
 from services.inference import (
     Backend,
     backend_supports_audio,
@@ -83,6 +87,11 @@ class Translate:
             return None
         return request.official_subtitle_path.read_text(encoding="utf-8")
 
+    @staticmethod
+    def _load_screen_text_clues(request: TranslationRequest):
+        """Load OCR clues (best-effort; a missing/corrupt file yields [])."""
+        return load_clues(request.screen_text_clues_path)
+
     def run_pre_pass(self, request: TranslationRequest) -> TranslationResult:
         """Run the pre-pass only and persist pre_pass.json.
 
@@ -107,6 +116,12 @@ class Translate:
                 request.parent_pre_pass_context,
                 official_subtitle_context=self._read_official_subtitle_text(
                     request
+                ),
+                screen_text_context=(
+                    format_clues_for_pre_pass(
+                        self._load_screen_text_clues(request)
+                    )
+                    or None
                 ),
             )
         except PrePassError as e:
@@ -218,6 +233,12 @@ class Translate:
                 f"{len(official_subtitle_blocks)} blocks"
             )
 
+        screen_text_clues = self._load_screen_text_clues(request)
+        if screen_text_clues:
+            logger.info(
+                f"Screen-text OCR clues loaded: {len(screen_text_clues)} clues"
+            )
+
         request.chunks_cache_dir.mkdir(parents=True, exist_ok=True)
         chunk_backend = Backend(settings.agent_chunk_model.backend)
         has_audio = backend_supports_audio(chunk_backend)
@@ -258,6 +279,13 @@ class Translate:
                         len(chunks),
                         pre_pass_result,
                         official_subtitle_blocks=official_subtitle_blocks,
+                        # Only passed when present so the call stays
+                        # backward-compatible with clue-less callers.
+                        **(
+                            {"screen_text_clues": screen_text_clues}
+                            if screen_text_clues
+                            else {}
+                        ),
                     )
                 except Exception as e:
                     if progress is not None:

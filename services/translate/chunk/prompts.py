@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:00（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：載入 chunk 的畫面字卡 OCR 線索提示，並在載入 .md 時略過頂端 HTML 註解。
 """Chunk-worker system-instruction assembly from the prompt `.md` file.
 
 The base instruction lives as ``prompts/chunk.md``. Audio-bearing phrasing is
@@ -6,16 +9,20 @@ swapped out when the backend cannot ingest audio (agent backends).
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 _DIR = Path(__file__).parent / "prompts"
 
 
 def _load(name: str) -> str:
-    return (_DIR / name).read_text(encoding="utf-8")
+    text = (_DIR / name).read_text(encoding="utf-8")
+    # Maintenance headers are HTML comments; never send them to the model.
+    return re.sub(r"\A\s*<!--.*?-->\s*", "", text, flags=re.S)
 
 
 chunk_instruction = _load("chunk.md")
+SCREEN_TEXT_CLUES_INSTRUCTION = _load("screen_text_clues.md")
 
 
 # (find, replace) pairs applied when no audio is available. Each `find` MUST

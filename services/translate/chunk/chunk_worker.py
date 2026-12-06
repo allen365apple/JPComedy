@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:10（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：chunk 使用者訊息加入本段時間範圍內的畫面字卡 OCR 線索與對應系統提示。
 """Translate a single SRT chunk concurrently with timecode-first validation."""
 
 import asyncio
@@ -16,9 +19,10 @@ from services.inference import (
 )
 from services.inference.tools import build_chunk_frame_tool_instruction
 from services.media import MediaProcessor
+from services.ocr import ScreenTextClue, format_clues_for_chunk, slice_clues
 from ..assets import ChunkMediaAssets
 from ..errors import ChunkTranslationError
-from .prompts import build_chunk_instruction
+from .prompts import SCREEN_TEXT_CLUES_INSTRUCTION, build_chunk_instruction
 from .validation import validate_chunk_structure
 from .structural_fix import fix_chunk_structure
 from ..pre_pass.schema import PrePassResult, SegmentSummary
@@ -85,6 +89,7 @@ def _build_user_message(
     pre_pass: PrePassResult,
     media_assets: ChunkMediaAssets,
     official_subtitle_blocks: list[SrtBlock] | None = None,
+    screen_text_clues: list[ScreenTextClue] | None = None,
 ) -> str:
     """Compose chunk-worker user message: briefing (global + local) + SRT slice."""
     from_index = chunk[0].index
@@ -131,6 +136,20 @@ def _build_user_message(
         if official_slice
         else ""
     )
+    clue_slice = slice_clues(
+        screen_text_clues or [],
+        media_assets.time_range.start_seconds,
+        media_assets.time_range.end_seconds,
+    )
+    screen_text_section = (
+        (
+            "【畫面字卡／名牌 OCR 線索（本機 OCR 自動辨識，可能有錯字）】\n"
+            + format_clues_for_chunk(clue_slice)
+            + "\n\n"
+        )
+        if clue_slice
+        else ""
+    )
 
     return (
         f"你是第 {chunk_index + 1}/{total_chunks} 塊翻譯員，負責 SRT index "
@@ -143,6 +162,7 @@ def _build_user_message(
         f"【Pre-pass 簡報】\n"
         f"{json.dumps(briefing, ensure_ascii=False, indent=2)}\n\n"
         f"{official_section}"
+        f"{screen_text_section}"
         f"【SRT 區段（index {from_index}–{to_index}，共 {len(chunk)} block）】\n"
         f"---\n{srt_slice}"
     )
@@ -182,6 +202,7 @@ async def translate_chunk(
     total_chunks: int,
     pre_pass: PrePassResult,
     official_subtitle_blocks: list[SrtBlock] | None = None,
+    screen_text_clues: list[ScreenTextClue] | None = None,
 ) -> ChunkTranslationResult:
     """Translate one chunk with persistent media cache and response caching.
 
@@ -197,6 +218,7 @@ async def translate_chunk(
         pre_pass,
         media_assets,
         official_subtitle_blocks=official_subtitle_blocks,
+        screen_text_clues=screen_text_clues,
     )
 
     prefix = f"[chunk {chunk_index + 1}/{total_chunks}]"
@@ -206,6 +228,8 @@ async def translate_chunk(
     backend = Backend(spec.backend)
     has_audio = backend_supports_audio(backend)
     system_instruction = build_chunk_instruction(has_audio=has_audio)
+    if "【畫面字卡／名牌 OCR 線索" in user_message:
+        system_instruction += "\n\n" + SCREEN_TEXT_CLUES_INSTRUCTION
     if is_agent_backend(backend):
         system_instruction += "\n\n" + build_chunk_frame_tool_instruction(
             media_assets.video_path.parent,

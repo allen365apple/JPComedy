@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:10（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：TranslationRequest 新增 screen_text_clues_path（畫面字卡 OCR 線索）。
 """Inputs required to run the translation pipeline."""
 
 from __future__ import annotations
@@ -21,3 +24,4 @@ class TranslationRequest(BaseModel):
     source_metadata_context: str | None = None
     parent_pre_pass_context: str | None = None
     official_subtitle_path: Path | None = None
+    screen_text_clues_path: Path | None = None

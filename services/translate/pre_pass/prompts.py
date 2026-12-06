@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:00（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：載入畫面字卡 OCR 線索提示，並在載入 .md 時略過頂端 HTML 註解。
 """Pre-pass system-instruction assembly from prompt `.md` files.
 
 The base instruction and conditional blocks live as `.md` under `prompts/`. The
@@ -8,13 +11,16 @@ has an audio track it did not receive.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 _DIR = Path(__file__).parent / "prompts"
 
 
 def _load(name: str) -> str:
-    return (_DIR / name).read_text(encoding="utf-8")
+    text = (_DIR / name).read_text(encoding="utf-8")
+    # Maintenance headers are HTML comments; never send them to the model.
+    return re.sub(r"\A\s*<!--.*?-->\s*", "", text, flags=re.S)
 
 
 pre_pass_instruction = _load("pre_pass.md")
@@ -23,6 +29,7 @@ OFFICIAL_SUBTITLE_INSTRUCTION = _load("official_subtitle.md")
 FIXED_GLOSSARY_INSTRUCTION = _load("fixed_glossary.md")
 FIXED_GLOSSARY_FULL_INSTRUCTION = _load("fixed_glossary_full.md")
 PARENT_PRE_PASS_INSTRUCTION = _load("parent_pre_pass.md")
+SCREEN_TEXT_CLUES_INSTRUCTION = _load("screen_text_clues.md")
 
 
 # (find, replace) pairs applied to the base instruction when no audio is

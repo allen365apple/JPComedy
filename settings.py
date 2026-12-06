@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 17:35（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：新增雙語字幕、文化譯註、畫面 OCR、詞庫候選、QA 報告、ASR 過濾與 Whisper 備援設定。
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -209,6 +212,54 @@ class Settings(BaseSettings):
     enable_broadcast_date_agent_fallback: bool = Field(
         default=False,
         description="Research the original broadcast date with a web-searching agent (agent_common_model) when platform metadata yields none. Runs async after METADATA_FETCHED, joined before archive. Skipped entirely when break_after is set.",
+    )
+
+    # --- Subtitle layout, cultural notes, screen-text OCR -------------------
+    subtitle_layout: Literal["mono", "bilingual"] = Field(
+        default="mono",
+        description="Finalize/burn-in layout. 'mono' = current Traditional Chinese only (default). 'bilingual' = Chinese line plus a much smaller Japanese source line underneath (ja size from preferences.json subtitle.ja_font_scale). CLI --bilingual force-enables per run.",
+    )
+    enable_cultural_annotations: bool = Field(
+        default=False,
+        description="Enable the optional agent stage (agent_postprocess_model) that picks lines with jokes/references Taiwanese viewers may not know and writes ≤25-char notes shown at the top of the ASS. CLI --annotate force-enables per run.",
+    )
+    annotation_srt_mode: Literal["skip", "inline", "separate"] = Field(
+        default="separate",
+        description="How cultural notes reach SRT outputs: 'skip' = ASS only; 'inline' = append （註：…） as an extra line of the finalized SRT block; 'separate' = write video.notes.srt next to it (finalized SRT untouched).",
+    )
+    screen_ocr: Literal["off", "auto", "vision", "tesseract"] = Field(
+        default="auto",
+        description="On-screen telop/nameplate OCR used as translation clues. 'auto' = macOS Vision when available, otherwise skipped with a log line; 'vision' / 'tesseract' = require that engine (tesseract must have the jpn language pack); 'off' = never run.",
+    )
+    screen_ocr_interval_seconds: float = Field(
+        default=4.0,
+        description="Seconds between sampled frames for screen-text OCR (automatically widened so the frame count stays within screen_ocr_max_frames).",
+    )
+    screen_ocr_max_frames: int = Field(
+        default=1200,
+        description="Upper bound on frames sampled for screen-text OCR per project.",
+    )
+    enable_glossary_candidates: bool = Field(
+        default=True,
+        description="After finalize, write projects/<id>/glossary_candidates.{json,md}: terms seen in this episode that the pinned fixed glossary lacks. Local file only; never pushed to the shared glossary.",
+    )
+    enable_qa_report: bool = Field(
+        default=True,
+        description="After finalize, write projects/<id>/qa_report.md (line lengths, durations, notes, OCR clues, glossary candidates, filtered ASR segments).",
+    )
+
+    # --- ASR extras ----------------------------------------------------------
+    asr_backend: Literal["elevenlabs", "mlx-whisper"] = Field(
+        default="elevenlabs",
+        description="ASR engine. 'elevenlabs' = ElevenLabs Scribe (default, best quality). 'mlx-whisper' = optional local Whisper on Apple Silicon (install mlx-whisper yourself; usually less accurate than Scribe).",
+    )
+    whisper_model: str = Field(
+        default="mlx-community/whisper-large-v3-turbo",
+        description="Hugging Face repo used by the mlx-whisper ASR backend.",
+    )
+    enable_asr_hallucination_filter: bool = Field(
+        default=True,
+        description="Clean the source SRT with the maintained table in services/asr_cleanup/rules.py (Whisper outro hallucinations, runaway repeated characters, symbol-only lines). Removed text is logged to .asr/filtered_segments.json.",
     )
 
 
