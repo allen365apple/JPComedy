@@ -11,9 +11,9 @@ description: >-
   model.
 ---
 <!--
-最後更新：2026-12-06 18:12（台北時間）
+最後更新：2026-12-06 18:50（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
-修改摘要：新增 model_catalog（模型目錄、Neon→Hydrogen 退回、模型不存在錯誤）說明，更新 agy effort 對照。
+修改摘要：記錄 Codex 預設 gpt-6.2-sol、Claude 預設 claude-opus-5-5，openai 官方連結改指 Codex 模型頁。
 -->
 
 # Unified inference layer (`services/inference/`)
@@ -69,14 +69,18 @@ Design rules baked into this layer — preserve them:
   yet, so gemini-api clamps `extra` to `HIGH`; gemini-cli exposes no separate
   effort flag, so only the model id is passed to that CLI.
 - **Model ids come from `model_catalog.py`, not backend files.** It holds the
-  per-provider defaults (`DEFAULT_GEMINI_MODEL` = `gemini-4-neon`; Codex /
-  Claude defaults unchanged), agy display names + effort labels
+  per-provider defaults (`DEFAULT_GEMINI_MODEL` = `gemini-4-neon`,
+  `DEFAULT_CODEX_MODEL` = `gpt-6.2-sol` (needs Codex CLI ≥ 0.166.0; the
+  `openai` docs link is the Codex model page), `DEFAULT_CLAUDE_MODEL` =
+  `claude-opus-5-5`), agy display names + effort labels
   (`agy_model_label`), gemini-api prices (`calculate_cost` reads
   `entry.pricing`; no cache price → cached tokens billed at input rate),
   official docs links, `VERIFIED_ON`, and `FALLBACK_CHAINS`. Legacy ids
   (`gemini-3.5-flash`, `gemini-3.1-pro`, …) stay resolvable, marked `legacy`.
-  `settings.py` repeats the Gemini default as a literal (importing this
-  package from settings is circular); a test keeps them equal.
+  `settings.py` repeats the Gemini and Codex defaults as literals (importing
+  this package from settings is circular); a test keeps them equal.
+  `jpcomedy.py --setup` also reads these defaults for its three provider
+  choices.
 - **Model plan + fallback live in `run_inference`** (wrapping `_dispatch`). A
   model the user set in `.env` (`settings.model_fields_set` + same
   backend/model) is *pinned*: run as-is, never swapped. An unpinned model with

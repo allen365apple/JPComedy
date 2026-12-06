@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 18:12（台北時間）
+# 最後更新：2026-12-06 18:31（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：Gemini 預設改為 gemini-4-neon（對應模型目錄），新增 GEMINI_MODEL_FALLBACKS 與 ENABLE_LOCAL_MODEL_PROBE 設定。
+# 修改摘要：後處理與 common 階段的 Codex 預設改為 gpt-6.2-sol/medium（取代退役的 gpt-5.6-sol、gpt-5.5）。
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -15,7 +15,7 @@ class ModelSpec(BaseModel):
 
     Written in env/config as ``"backend/model"`` or ``"backend/model/effort"``
     (effort is one of low/medium/high/extra, default high) — e.g.
-    ``"gemini-api/gemini-4-neon"`` or ``"codex/gpt-5.6-sol/medium"``. The
+    ``"gemini-api/gemini-4-neon"`` or ``"codex/gpt-6.2-sol/medium"``. The
     split happens here so call sites just read ``.backend``, ``.model``, and
     ``.reasoning_effort``.
     """
@@ -124,7 +124,9 @@ class Settings(BaseSettings):
     # here: importing services.inference from settings would be circular;
     # tests/test_model_catalog.py enforces the match). When a stage keeps this
     # default (not set in .env) and the account lacks Neon, run_inference falls
-    # back along GEMINI_MODEL_FALLBACKS (default: gemini-4-hydrogen).
+    # back along GEMINI_MODEL_FALLBACKS (default: gemini-4-hydrogen). The
+    # Codex literals below must equal model_catalog.DEFAULT_CODEX_MODEL (same
+    # test).
     agent_prepass_model: ModelSpecField = Field(
         default="gemini-cli/gemini-4-neon",
         description="Pre-pass spec as 'backend/model[/effort]'. Backend: 'gemini-api', 'gemini-cli', 'gemini-agy', 'claude', or 'codex'.",
@@ -136,12 +138,12 @@ class Settings(BaseSettings):
     )
 
     agent_postprocess_model: ModelSpecField = Field(
-        default="codex/gpt-5.6-sol/medium",
+        default="codex/gpt-6.2-sol/medium",
         description="Post-processing spec (subtitle refine + glossary_check) as 'backend/model[/effort]'. Backend: 'codex', 'claude', 'gemini-cli', or 'gemini-agy'.",
     )
 
     agent_common_model: ModelSpecField = Field(
-        default="codex/gpt-5.5/medium",
+        default="codex/gpt-6.2-sol/medium",
         description="Spec for lightweight utility agents (chunk structural fix + broadcast-date research) as 'backend/model[/effort]'. Backend: 'codex', 'claude', 'gemini-cli', or 'gemini-agy'. Cover generation is always Codex (image generation) but reuses this effort.",
     )
 

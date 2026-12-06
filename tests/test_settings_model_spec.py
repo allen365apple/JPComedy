@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 18:12（台北時間）
+# 最後更新：2026-12-06 18:45（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：Gemini 範例模型改為 gemini-4-hydrogen。
+# 修改摘要：AGENT_COMMON_MODEL 預設改測 codex/gpt-6.2-sol/medium。
 import unittest
 
 from settings import ModelSpec, Settings
@@ -54,7 +54,7 @@ class ModelSpecParseTests(unittest.TestCase):
         # _env_file=None keeps the developer's .env from shadowing the default.
         s = Settings(_env_file=None)
         self.assertEqual(s.agent_common_model.backend, "codex")
-        self.assertEqual(s.agent_common_model.model, "gpt-5.5")
+        self.assertEqual(s.agent_common_model.model, "gpt-6.2-sol")
         self.assertEqual(s.agent_common_model.reasoning_effort, "medium")
 
     def test_str_roundtrip(self):

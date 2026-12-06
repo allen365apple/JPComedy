@@ -13,9 +13,9 @@ description: >-
   postprocess-and-packaging.
 ---
 <!--
-最後更新：2026-12-06 18:12（台北時間）
+最後更新：2026-12-06 18:50（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
-修改摘要：記錄 Gemini 預設改為 gemini-4-neon、模型目錄與 GEMINI_MODEL_FALLBACKS／ENABLE_LOCAL_MODEL_PROBE 設定。
+修改摘要：記錄 jpcomedy.py --setup 三家後端選擇、雙語／譯註開關，以及 doctor 依實際後端檢查。
 -->
 
 # Owarai GrillMaster — Architecture
@@ -170,6 +170,13 @@ Resumes do not update snapshots. Legacy pre-pass projects pin current local
 data with a warning; remote errors use last valid cache or local fallback.
 `jpcomedy.py` is the interactive novice entry point with setup/doctor and an
 explicit service-charge confirmation; `main.py` remains the advanced CLI.
+`--setup` asks ChatGPT (codex) / Claude (claude) / Google (gemini-agy), writes
+all four `AGENT_*_MODEL` lines with the catalog default (pre-pass/chunk high,
+post-process/common medium) plus `SUBTITLE_LAYOUT` and
+`ENABLE_CULTURAL_ANNOTATIONS` (Enter = mono / off); it never overwrites an
+existing `.env` and writes it 0o600. Setup-written models are pinned, so a
+Google user without Neon must edit them to Hydrogen. `doctor()` checks only the
+backends the configured stages use (+ codex when cover generation is on).
 
 - `services/srt/` — SRT primitives: `SrtBlock`, `parse_srt`, `serialize_srt`,
   timecode math. The shared subtitle data model used everywhere.
@@ -236,8 +243,8 @@ Pydantic-settings, loaded from `.env`. Notable patterns:
   JSON-decode the shorthand string — any new spec-shaped field needs the same
   annotation.
 - **Model defaults** come from `services/inference/model_catalog.py`
-  (pre-pass/chunk default `gemini-cli/gemini-4-neon`; post-process/common stay
-  Codex). A value the user sets in `.env` is pinned and never swapped; only
+  (pre-pass/chunk default `gemini-cli/gemini-4-neon`; post-process/common
+  default `codex/gpt-6.2-sol/medium`). A value the user sets in `.env` is pinned and never swapped; only
   defaults fall back (Neon → Hydrogen) — see **inference-layer**.
   `GEMINI_MODEL_FALLBACKS` (comma list; empty disables) and
   `ENABLE_LOCAL_MODEL_PROBE` (local `agy models` only) tune that. Agents must

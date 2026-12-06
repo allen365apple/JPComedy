@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 18:12（台北時間）
+# 最後更新：2026-12-06 18:30（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：新增集中管理各家模型 id、價目、文件連結、fallback 順序與「模型不存在」錯誤訊息的模型目錄。
+# 修改摘要：Claude 預設改 claude-opus-5-5、Codex 預設改 gpt-6.2-sol，補上官方來源、查證日期與價目。
 """Single source of truth for model ids across every inference backend.
 
 Everything that used to be scattered as hardcoded model strings lives here:
@@ -37,13 +37,14 @@ VERIFIED_ON = "2026-12-06"
 GEMINI_MODELS_DOC = "https://ai.google.dev/gemini-api/docs/models"
 GEMINI_LATEST_DOC = "https://ai.google.dev/gemini-api/docs/latest-model"
 OPENAI_MODELS_DOC = "https://developers.openai.com/api/docs/models"
-# Not re-verified on VERIFIED_ON (public search did not return the page); kept
-# as the canonical location for agents to check.
+# Codex-specific model page: lists the ids `codex --model` / `codex exec -m`
+# accept (GPT-6.2 needs Codex CLI >= 0.166.0).
+CODEX_MODELS_DOC = "https://learn.chatgpt.com/docs/models"
 ANTHROPIC_MODELS_DOC = "https://docs.anthropic.com/en/docs/about-claude/models"
 
 OFFICIAL_MODEL_DOCS: dict[str, str] = {
     "gemini": GEMINI_MODELS_DOC,
-    "openai": OPENAI_MODELS_DOC,
+    "openai": CODEX_MODELS_DOC,
     "anthropic": ANTHROPIC_MODELS_DOC,
 }
 
@@ -158,32 +159,46 @@ _ENTRIES: tuple[ModelEntry, ...] = (
         "gemini-2.5-flash", _G, "Gemini 2.5 Flash", LEGACY, GEMINI_MODELS_DOC,
         pricing=Pricing(input=1.00, output=2.50, cache_hit=0.10),
     ),
-    # --- OpenAI / Codex (subscription backend: no prices tracked) -----------
+    # --- OpenAI / Codex (subscription backend; API prices for reference) ----
+    # Verified 2026-12-06 on CODEX_MODELS_DOC + the per-model API pages.
     ModelEntry(
-        "gpt-6.2-astra", "openai", "GPT-6.2 Astra", CURRENT, OPENAI_MODELS_DOC,
-        note="Official flagship; Codex CLI support not confirmed, so not the repo default.",
+        "gpt-6.2-sol", "openai", "GPT-6.2 Sol", RECOMMENDED, CODEX_MODELS_DOC,
+        pricing=Pricing(input=2.00, output=10.00),
+        note="Repo Codex default: everyday / cost-efficient (fewer credits per "
+        "token than Astra). Needs Codex CLI >= 0.166.0. "
+        "API page: https://developers.openai.com/api/docs/models/gpt-6.2-sol",
     ),
     ModelEntry(
-        "gpt-6.2-sol", "openai", "GPT-6.2 Sol", CURRENT, OPENAI_MODELS_DOC,
-        note="Official everyday model; Codex CLI support not confirmed.",
+        "gpt-6.2-astra", "openai", "GPT-6.2 Astra", CURRENT, CODEX_MODELS_DOC,
+        pricing=Pricing(input=8.00, output=40.00),
+        note="Flagship for hard tasks; supported by Codex CLI >= 0.166.0 but "
+        "costs more credits per token than Sol, so not the repo default.",
     ),
     ModelEntry(
         "gpt-6-luna", "openai", "GPT-6 Luna", CURRENT, OPENAI_MODELS_DOC,
         note="Official high-volume model.",
     ),
     ModelEntry(
-        "gpt-5.6-sol", "openai", "GPT-5.6 Sol", CURRENT, OPENAI_MODELS_DOC,
-        note="Repo Codex default; still listed officially but no longer the newest.",
+        "gpt-5.6-sol", "openai", "GPT-5.6 Sol", LEGACY, CODEX_MODELS_DOC,
+        note="Previous repo Codex default; removed from most users' model "
+        "picker on 2026-12-02, conversations auto-move to GPT-6.2 Sol from "
+        "2026-12-23.",
     ),
     ModelEntry(
-        "gpt-5.5", "openai", "GPT-5.5", UNVERIFIED, OPENAI_MODELS_DOC,
-        verified_on=None, note="Repo AGENT_COMMON_MODEL default; not re-verified.",
+        "gpt-5.5", "openai", "GPT-5.5", LEGACY, CODEX_MODELS_DOC,
+        note="Previous AGENT_COMMON_MODEL default; retired for ChatGPT-login "
+        "Codex since 2026-10-14.",
     ),
-    # --- Anthropic / Claude ---------------------------------------------------
+    # --- Anthropic / Claude (verified 2026-12-06) -----------------------------
     ModelEntry(
-        "claude-opus-4-8", "anthropic", "Claude Opus 4.8", UNVERIFIED,
-        ANTHROPIC_MODELS_DOC, verified_on=None,
-        note="Repo Claude default; official list not re-verified on 2026-12-06.",
+        "claude-opus-5-5", "anthropic", "Claude Opus 5.5", RECOMMENDED,
+        ANTHROPIC_MODELS_DOC, pricing=Pricing(input=4.00, output=20.00),
+        note="Repo Claude default; Anthropic's suggested starting model.",
+    ),
+    ModelEntry(
+        "claude-opus-4-8", "anthropic", "Claude Opus 4.8", CURRENT,
+        ANTHROPIC_MODELS_DOC, pricing=Pricing(input=5.00, output=25.00),
+        note="Previous repo Claude default; still listed officially.",
     ),
 )
 
@@ -193,8 +208,8 @@ CATALOG: dict[str, ModelEntry] = {e.id: e for e in _ENTRIES}
 # settings.py repeats DEFAULT_GEMINI_MODEL as a literal (it cannot import this
 # package without a cycle); tests/test_model_catalog.py keeps them in sync.
 DEFAULT_GEMINI_MODEL = "gemini-4-neon"
-DEFAULT_CODEX_MODEL = "gpt-5.6-sol"
-DEFAULT_CLAUDE_MODEL = "claude-opus-4-8"
+DEFAULT_CODEX_MODEL = "gpt-6.2-sol"
+DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
 
 # Ordered fallbacks tried when a model is NOT explicitly configured by the user
 # and turns out to be unavailable (local probe or a model-unavailable error).

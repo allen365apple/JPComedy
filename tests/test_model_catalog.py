@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 18:12（台北時間）
+# 最後更新：2026-12-06 18:45（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：新增模型目錄測試：.env 覆寫、Neon→Hydrogen 退回、未知模型錯誤、agy 清單解析與新價目。
+# 修改摘要：Codex／Claude 預設改測 gpt-6.2-sol、claude-opus-5-5，並檢查 settings 與目錄一致、舊 id 仍可用。
 import os
 import unittest
 from types import SimpleNamespace
@@ -44,11 +44,35 @@ class CatalogDataTests(unittest.TestCase):
         self.assertEqual(s.agent_chunk_model.model, cat.DEFAULT_GEMINI_MODEL)
         self.assertEqual(cat.DEFAULT_GEMINI_MODEL, "gemini-4-neon")
 
-    def test_codex_and_claude_defaults_unchanged(self):
+    def test_codex_and_claude_defaults(self):
         from services.inference import claude_sdk, codex
 
-        self.assertEqual(codex._DEFAULT_MODEL, "gpt-5.6-sol")
-        self.assertEqual(claude_sdk._DEFAULT_MODEL, "claude-opus-4-8")
+        self.assertEqual(cat.DEFAULT_CODEX_MODEL, "gpt-6.2-sol")
+        self.assertEqual(cat.DEFAULT_CLAUDE_MODEL, "claude-opus-5-5")
+        self.assertEqual(codex._DEFAULT_MODEL, cat.DEFAULT_CODEX_MODEL)
+        self.assertEqual(claude_sdk._DEFAULT_MODEL, cat.DEFAULT_CLAUDE_MODEL)
+
+    def test_settings_codex_defaults_match_catalog(self):
+        s = Settings(_env_file=None)
+        for spec in (s.agent_postprocess_model, s.agent_common_model):
+            self.assertEqual(spec.backend, "codex")
+            self.assertEqual(spec.model, cat.DEFAULT_CODEX_MODEL)
+
+    def test_defaults_are_verified_recommendations_with_prices(self):
+        for model in (cat.DEFAULT_CODEX_MODEL, cat.DEFAULT_CLAUDE_MODEL, cat.DEFAULT_GEMINI_MODEL):
+            entry = cat.CATALOG[model]
+            self.assertEqual(entry.status, cat.RECOMMENDED)
+            self.assertEqual(entry.verified_on, cat.VERIFIED_ON)
+            self.assertIsNotNone(entry.pricing)
+        self.assertEqual(cat.CATALOG["claude-opus-5-5"].pricing, cat.Pricing(4.00, 20.00))
+        self.assertEqual(cat.CATALOG["gpt-6.2-sol"].pricing, cat.Pricing(2.00, 10.00))
+        self.assertEqual(cat.CATALOG["gpt-6.2-astra"].pricing, cat.Pricing(8.00, 40.00))
+        self.assertNotIn(cat.UNVERIFIED, {e.status for e in cat.CATALOG.values()})
+
+    def test_old_ids_stay_resolvable(self):
+        for old in ("gpt-5.6-sol", "gpt-5.5", "claude-opus-4-8"):
+            self.assertIsNotNone(cat.get_entry(old))
+        self.assertEqual(cat.CATALOG["gpt-5.6-sol"].status, cat.LEGACY)
 
     def test_neon_falls_back_to_hydrogen(self):
         self.assertEqual(cat.fallback_chain("gemini-4-neon"), ("gemini-4-hydrogen",))
@@ -193,7 +217,7 @@ class RuntimeFallbackTests(unittest.TestCase):
                 run_inference(backend=Backend.CODEX, prompt="p", model="gpt-9-typo")
         msg = str(ctx.exception)
         self.assertIn("AGENT_COMMON_MODEL", msg)
-        self.assertIn(cat.OPENAI_MODELS_DOC, msg)
+        self.assertIn(cat.CODEX_MODELS_DOC, msg)
 
 
 class ProbeTests(unittest.TestCase):

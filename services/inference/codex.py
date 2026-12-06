@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 18:12（台北時間）
+# 最後更新：2026-12-06 18:31（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：Codex 預設模型改由 model_catalog 提供（值不變，仍為 gpt-5.6-sol）。
+# 修改摘要：Codex 預設模型由 model_catalog 提供，現為 gpt-6.2-sol（程式碼未改，只更新註解）。
 """Subprocess wrapper for the Codex CLI."""
 
 from __future__ import annotations
