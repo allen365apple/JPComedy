@@ -4,9 +4,9 @@
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the sloplint render tier needs puppeteer-core which is not installed; layout was checked by hand in headless Chrome screenshots at 390px and 1280px */
 /* Hallmark · waive 1 · the display token is the Traditional Chinese system stack ending in ui-rounded · Chillax has no Chinese glyphs and the brief bars external fonts for this tutorial */
 /*
- * 最後更新：2026-12-06 17:45（台北時間）
+ * 最後更新：2026-12-06 17:50（台北時間）
  * 誰幫忙的：網站小柏（Claude Code 協助）
- * 修改摘要：新增 JPComedy 圖文新手教學頁的樣式（Hum 主題），並修正步驟數字位置。
+ * 修改摘要：新增 JPComedy 圖文新手教學頁的樣式（Hum 主題），並修正步驟數字位置與編號清單排版。
  */
 
 :root {
@@ -173,8 +173,8 @@ details.more[open] > summary::after { transform: rotate(-135deg); }
 .more__body { display: grid; gap: var(--space-lg); padding: 0 var(--space-lg) var(--space-lg); }
 .more__body h4 { margin-block-start: var(--space-md); }
 .numbered { counter-reset: n; display: grid; gap: var(--space-sm); }
-.numbered li { counter-increment: n; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); max-width: 65ch; }
-.numbered li::before { content: counter(n) "."; font-weight: 600; font-variant-numeric: tabular-nums; }
+.numbered li { counter-increment: n; position: relative; padding-inline-start: 2em; max-width: 65ch; }
+.numbered li::before { content: counter(n) "."; position: absolute; inset-inline-start: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bullets { display: grid; gap: var(--space-sm); }
 .bullets li { position: relative; padding-inline-start: var(--space-lg); max-width: 65ch; }
 .bullets li::before { content: ""; position: absolute; inset-inline-start: var(--space-2xs); inset-block-start: 0.7em; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-ink); }
