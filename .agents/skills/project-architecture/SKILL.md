@@ -12,6 +12,11 @@ description: >-
   live in the sibling skills inference-layer, translate-pipeline, and
   postprocess-and-packaging.
 ---
+<!--
+最後更新：2026-12-06 21:20（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：新增 ANNOTATED 階段、ASR 後端／清理、OCR 線索快取、finalize 後報告、restyle 與新設定說明。
+-->
 
 # Owarai GrillMaster — Architecture
 
@@ -59,13 +64,14 @@ under `workflow/stages/` by subsystem; post-finalize archive/package is in
 | 2 | `DOWNLOADED`                     | `download_video` (yt-dlp); also best-effort fetches platform CC subs (`ENABLE_OFFICIAL_SUBTITLES`). **Kicks off async cover gen here** if enabled | `services/ytdlp`, `services/postprocess/cover` |
 | 3 | `VIDEO_PROCESSED`                | `MediaProcessor.combine_videos` (ffmpeg concat) → `video.mp4`; normalizes downloaded CC → `video.official.ja.srt` (section runs rebase/filter timestamps) | `services/media`, `services/ytdlp/subtitles` |
 | 4 | `AUDIO_PROCESSED`                | `MediaProcessor.extract_audio` → `.asr/audio.ogg` (mono 16 kHz libopus)      | `services/media` |
-| 5 | `ASR_COMPLETED`                  | ElevenLabs Scribe → `.asr/asr.json`; adds cost                               | `services/elevenlabs` |
-| 6 | `SRT_COMPLETED`                  | `convert_file` ASR JSON → `video.ja.srt`                                     | `services/elevenlabs/srt_builder` |
-| 7 | `PREPASS_COMPLETED`              | One whole-film analysis call → `.pre_pass/pre_pass.json`                     | `services/translate` (pre_pass) |
+| 5 | `ASR_COMPLETED`                  | ElevenLabs Scribe → `.asr/asr.json`; adds cost. `ASR_BACKEND=mlx-whisper` instead writes a marker JSON (`"engine": "mlx-whisper"`, no cost) | `services/elevenlabs`, `services/whisper` |
+| 6 | `SRT_COMPLETED`                  | ASR JSON → `video.ja.srt` (ElevenLabs builder, or the manzai pause segmenter for Whisper JSON), then the ASR cleanup table rewrites it in place and logs to `.asr/filtered_segments.json` | `services/elevenlabs/srt_builder`, `services/asr_cleanup` |
+| 7 | `PREPASS_COMPLETED`              | Screen-text OCR clues (`.ocr/`, best-effort) then one whole-film analysis call → `.pre_pass/pre_pass.json` | `services/ocr`, `services/translate` (pre_pass) |
 | 8 | `CHUNK_TRANSLATED`               | Concurrent per-chunk translation → `video.cht.srt`                          | `services/translate` (chunk) |
 | 9 | `SRT_REFINED` (optional)         | Agent polishes TC subtitles → `video.cht.refined.srt`                        | `services/postprocess/refine` |
 | 10| `GLOSSARY_CHECKED` (optional)    | Agent checks full-text terminology/facts, may correct `pre_pass.json` → `video.cht.glossary_checked.srt`| `services/postprocess/glossary_check` |
-| 11| `FINALIZED`                      | Punctuation cleanup → styled `video.cht.ass` + `video.cht.finalized.srt`     | `services/finalize` |
+| 11| `ANNOTATED` (optional)           | Agent picks lines needing a cultural note → `.annotations/annotations.json` (Python schedules display windows) | `services/postprocess/annotate` |
+| 12| `FINALIZED`                      | Punctuation cleanup → styled `video.cht.ass` + `video.cht.finalized.srt` (+ optional bilingual line / notes), then best-effort `glossary_candidates.{json,md}` and `qa_report.md` | `services/finalize`, `services/fixed_glossary/candidates` |
 
 After `FINALIZED` (and only if no `--break-after`): join the async cover and
 date-research futures,
@@ -106,8 +112,15 @@ Key control-flow details that are easy to break:
   kick-off even when the fallback is disabled (the result is already paid
   for); only the agent dispatch is gated on the flag.
 - **Optional stages are gated twice**: by a `settings.enable_*` toggle OR a
-  per-run `--refine/--glossary-check/--cover/--date-research` flag (the flag
-  force-enables).
+  per-run `--refine/--glossary-check/--annotate/--cover/--date-research` flag
+  (the flag force-enables). `--bilingual` likewise forces
+  `SUBTITLE_LAYOUT=bilingual` for the finalize stage only; it is not
+  persisted, so a resumed run without the flag finalizes mono.
+- **Finalize side outputs are best-effort**: `write_post_finalize_reports`
+  (glossary candidates + QA report) logs and continues on any error; it never
+  fails the stage. A completed `.annotations/annotations.json` is always
+  applied at finalize. `main.py restyle <projects/id>` re-runs finalize +
+  reports with another layout without touching stage booleans or models.
 - **Cost accounting**: metered stages call `project.add_cost(service, amount)`,
   which accumulates into `project.json`. `TranslationError` carries a partial
   cost summary so a mid-run failure still records what was spent.
@@ -192,6 +205,15 @@ explicit service-charge confirmation; `main.py` remains the advanced CLI.
 - `services/fixed_glossary/` — loads `fixed_glossary.json` / `.md` (canonical
   term translations) consumed by pre-pass, glossary-check, **and finalize** (it
   is a runtime input for name spacing, not just prompt content).
+- `services/asr_cleanup/` — maintained rule table (`rules.py`: engine-scoped
+  drop rules, repeat collapse, manzai segmentation parameters) + functions.
+  It edits `video.ja.srt` once at `SRT_COMPLETED`, before chunk boundaries
+  exist, so chunk determinism is preserved; never re-run it on a translated
+  project.
+- `services/ocr/` — screen-text clue cache (see **translate-pipeline**).
+- `services/fixed_glossary/candidates.py` — local glossary candidates diffed
+  against the **pinned** snapshot; writes only `projects/<id>/glossary_candidates.*`,
+  never `fixed_glossary.json` or the shared repo.
 - `services/progress.py` — Rich progress reporter (`create_progress_reporter`,
   `NoopProgressReporter`) threaded through chunk translation and packaging.
 
@@ -218,6 +240,16 @@ Pydantic-settings, loaded from `.env`. Notable patterns:
   (see **inference-layer** for the env handling).
 - `DOWNLOAD_MAX_HEIGHT` optionally caps yt-dlp video height (for example 720);
   when unset, downloads retain the best available quality.
+- Presentation/feature toggles: `SUBTITLE_LAYOUT` (mono|bilingual),
+  `ENABLE_CULTURAL_ANNOTATIONS`, `ANNOTATION_SRT_MODE`
+  (skip|inline|separate), `SCREEN_OCR` (off|auto|vision|tesseract) with
+  `SCREEN_OCR_INTERVAL_SECONDS` / `SCREEN_OCR_MAX_FRAMES`,
+  `ENABLE_GLOSSARY_CANDIDATES`, `ENABLE_QA_REPORT`, `ASR_BACKEND`
+  (elevenlabs|mlx-whisper), `WHISPER_MODEL`,
+  `ENABLE_ASR_HALLUCINATION_FILTER`. Style ratios (`ja_font_scale`,
+  `note_font_scale`, `note_margin_v`) live in `preferences.json` `subtitle`.
+- `mlx-whisper` is deliberately **not** in `pyproject.toml`/`uv.lock`; users
+  install it manually and `services/whisper` raises a clear error otherwise.
 
 ## Prompts are `.md` files
 

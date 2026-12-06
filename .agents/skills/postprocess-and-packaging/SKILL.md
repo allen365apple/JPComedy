@@ -9,6 +9,11 @@ description: >-
   changing refine, glossary check, cover generation, finalize punctuation or
   ASS styling, or packaging/burn-in behavior.
 ---
+<!--
+最後更新：2026-12-06 21:20（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：新增文化譯註階段、finalize 雙語／譯註、黑底版面雙語與 OCR 抬高、打包新附件、詞庫候選與 QA 報告說明。
+-->
 
 # Post-processing, finalize & packaging
 
@@ -52,6 +57,15 @@ finalize — must read with `utf-8-sig`.
   on the main thread at join time (below-high trust is adopted with a
   warning). Runs async from the workflow like cover.
 
+- `annotate.py` — optional cultural-notes stage (`ANNOTATED`,
+  `AGENT_POSTPROCESS_MODEL`, schema `AnnotationResult`). The model returns
+  block **indices** + ≤25-char notes + glossary suggestions; Python maps
+  indices to timecodes and `services/finalize/notes.schedule_notes` computes
+  windows (start = anchor start, 2.5–6 s, no overlap; colliding notes are
+  dropped with a reason). Cached in `.annotations/annotations.json`; an
+  existing file skips the call. Prompt `annotate.md` (header comment stripped
+  at load).
+
 `__init__.py` uses lazy `__getattr__` imports so importing the package doesn't
 drag in every backend.
 
@@ -67,8 +81,18 @@ SRT → styled ASS + cleaned SRT. Two jobs, not one:
   applies deterministic spacing. So `services/fixed_glossary/` is a runtime
   input here, not just prompt content.
 
-Input precedence (enforced in `workflow.py`, not here): glossary-checked SRT →
-refined SRT → translated SRT — first that exists wins.
+Optional layers keep mono output byte-identical when unused:
+`layout="bilingual"` appends `\N{\rJA}<ja>` to every event (Japanese from
+`video.ja.srt` joined by **timecode**, `JA` style = `ja_font_scale` × 64) and
+can write `video.cht-ja.srt`; `notes` add layer-1 `Note` events top-centre
+(Alignment 8). SRT notes follow `ANNOTATION_SRT_MODE` (`separate` →
+`video.notes.srt`, `inline` → extra line in the finalized SRT, `skip`).
+Japanese text and notes go through `escape_ass_text`. After finalize,
+`qa_report.py` writes `qa_report.md` (Netflix TC thresholds as constants).
+
+Input precedence (`workflow/stages/postprocess.final_input_srt`, shared by
+annotate/finalize/restyle): glossary-checked SRT → refined SRT → translated
+SRT — first that exists wins.
 
 ## Packaging (`services/package/`)
 
@@ -77,6 +101,9 @@ Post-loop deliverable assembly (not a pipeline stage): burn ASS into the video
 `refine.md`/`glossary_check.md` — silently skipped when absent), plus a
 `noise`/`remix` packaging path (`noise.py`, `remix.py`). Burn-in itself lives
 in `services/media.py` (duration-validated; see **project-architecture**).
+`copy_auxiliary_artifacts` also copies `qa_report.md`,
+`glossary_candidates.md`, `video.notes.srt`, and `video.cht-ja.srt` when
+present.
 
 ## Podcast layout output
 
@@ -86,7 +113,13 @@ Portable defaults live in `preferences.json`, with untracked
 uses the 117px regular opaque-black profile at 1920x1080 ASS coordinates.
 It raises subtitles on any temporal overlap (not just the event midpoint),
 wraps long lines, and creates new `.burnin/<uuid>/` outputs. This CLI consumes
-external/manual caption ranges; automatic OCR is not integrated. FFmpeg runs
+external/manual caption ranges; `--ocr-ranges` adds lower-third clue spans
+from `.ocr/ocr_clues.json` (opt-in). `--bilingual/--mono` (default
+`SUBTITLE_LAYOUT`) adds the opaque-box `JA` line; because libass lays out with
+the style active at the end of an event, bilingual events pin an explicit
+event MarginV (Above/Bottom) — keep that when editing. Cultural notes are
+included when `.annotations/annotations.json` exists (`--no-notes` to omit)
+and use a top `Note` style that never moves with Above/Bottom. FFmpeg runs
 with a safe ASS basename and validates video duration before reporting success.
 
 `services/podcast_video.py` provides a post-finalize renderer for audio-first

@@ -10,6 +10,11 @@ description: >-
   renaming a `Backend`, or changing how audio/images/schema/prompts reach a
   model.
 ---
+<!--
+最後更新：2026-12-06 21:20（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：把文化譯註階段加入會開啟 web_search 的 agent 階段清單。
+-->
 
 # Unified inference layer (`services/inference/`)
 
@@ -49,7 +54,7 @@ Design rules baked into this layer — preserve them:
   `google_web_search`/`web_fetch`); claude and gemini-agy already expose them
   under their permission bypass, so their runners treat the flag as a no-op.
   Every agent-instruction stage (pre-pass, chunk, refine, glossary check,
-  date research) passes `web_search=is_agent_backend(backend)` (date research
+  cultural annotations, date research) passes `web_search=is_agent_backend(backend)` (date research
   hardcodes `True` since its backends are always agentic).
 - **Schema enforcement is shared, not per-backend** (`schema_enforce.py`): for
   the prompt-based backends, `run_inference` appends the schema instruction once

@@ -6,6 +6,11 @@ description: >-
   HTTP server, validation, backups, archive semantics, matcher preview, static
   frontend, and macOS double-click launcher.
 ---
+<!--
+最後更新：2026-12-06 21:20（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：說明本地詞庫候選檔與詞庫 UI／共用詞庫的關係。
+-->
 
 # Fixed glossary UI
 
@@ -53,6 +58,15 @@ pre-pass, glossary check, and finalize exactly like hand-edited entries.
   preview cannot drift from actual translation behavior.
 - The server must remain localhost-only by default and must never expose or
   inspect `.env` or API keys.
+
+## Local candidates (input for human review)
+
+Finalize writes `projects/<id>/glossary_candidates.{json,md}`
+(`services/fixed_glossary/candidates.py`). They are suggestions only: the
+pipeline never writes them into `fixed_glossary.json` or the shared repo. The
+JSON's `fixed_glossary_patch` uses this file's schema (with `note`) so a
+reviewer can copy entries into the UI. Do not add an auto-import path that
+bypasses review.
 
 ## Tests
 

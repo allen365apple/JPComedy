@@ -9,6 +9,11 @@ description: >-
   Read this before changing chunk boundaries, cache behavior, PrePassResult
   schema, chunk validation, or any prompt under `services/translate/`.
 ---
+<!--
+最後更新：2026-12-06 21:20（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：新增畫面字卡 OCR 線索如何進 pre-pass 與各 chunk 的說明。
+-->
 
 # Translate package (`services/translate/`)
 
@@ -70,6 +75,29 @@ does not touch chunk cache keys or `pre_pass.json` reuse. Corollary: a
 `pre_pass.json` generated before the CC existed is still reused as-is — delete
 `.pre_pass/` to fold CC evidence in. A corrupt official file is ignored with a
 warning (best-effort), never a stage failure.
+
+## Screen-text OCR clues (optional input to both stages)
+
+`services/ocr/` samples one frame every `SCREEN_OCR_INTERVAL_SECONDS` (one
+ffmpeg pass into a temp dir, widened to ≤ `SCREEN_OCR_MAX_FRAMES`), runs the
+engine (`auto` = macOS Vision helper compiled from `ocr_vision.m` with
+`xcrun clang` into `~/.cache/owarai-grillmaster/`; Tesseract only when
+`SCREEN_OCR=tesseract`), caches per-frame lines in `.ocr/frames.json`, then
+filters (confidence/height/symbol thresholds are module constants) and merges
+identical/similar text across consecutive frames into timed clues in
+`.ocr/ocr_clues.json` (high frame-share texts are flagged `persistent`, not
+dropped). `workflow/stages/translation.py` calls
+`ensure_screen_text_clues` before both stages; it never raises (no engine,
+missing Xcode CLT, ffmpeg failure → logged skip; an all-empty OCR run is not
+cached). The facade passes a ranked digest to the pre-pass
+(`screen_text_clues.md` block) and each chunk gets the non-persistent clues
+overlapping its range ±2 s (chunk `screen_text_clues.md` appended to the
+system prompt only when present). Same contract as the official CC: content
+evidence only, never the scaffold, not part of any cache key — a
+`pre_pass.json` made before OCR existed is reused as-is. `translate_chunk`
+receives `screen_text_clues` only when non-empty (keeps fakes/callers
+compatible). Prompt `.md` loaders strip a leading `<!-- -->` maintenance
+header so it never reaches the model.
 
 ## Chunk translation (stage 8) — `chunk_worker.translate_chunk`
 

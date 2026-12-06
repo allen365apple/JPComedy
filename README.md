@@ -1,6 +1,8 @@
-<!-- 最後更新：2026-12-06 18:24（台北時間） -->
-<!-- 誰幫忙的：網站小柏（Claude Code Opus 5.5 協助） -->
-<!-- 修改摘要：新手準備區改成新台幣價格、補 ElevenLabs 註冊步驟，並把安裝 prompt 合併成一段 -->
+<!--
+最後更新：2026-12-06 18:24（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）；先前：網站小柏（Claude Code Opus 5.5 協助）
+修改摘要：保留網站小柏改版的教學頁／價格／合併安裝 prompt，並加上「新功能與進階選項」段落。
+-->
 # JPComedy｜把日本搞笑影片翻成繁體中文字幕
 
 圖文新手教學網頁：https://allen365apple.github.io/JPComedy/guide/
@@ -142,6 +144,59 @@ YouTube、Bilibili、AcFun 等網站是否能下載，取決於影片權限與 `
 - Podcast 影片左側 1/3 放封面，右側 2/3 放大字幕。
 
 API Key、密碼、cookies 和私人影片不要貼進 AI 對話，也不要提交到 GitHub。
+
+## 新功能與進階選項
+
+以下功能都可以用 `.env` 設定開關；括號內是預設值。要只在某一次執行開啟，也可以加在指令後面（例如 `--bilingual`、`--annotate`）。
+
+### 中日雙語字幕（預設：關，`SUBTITLE_LAYOUT=mono`）
+
+- 設 `SUBTITLE_LAYOUT=bilingual`，或執行時加 `--bilingual`。
+- 中文維持原本的大小與樣式；日文原文用約中文 50% 的小字放在中文正下方。日文字級比例可在 `preferences.json` 的 `ja_font_scale` 調整。
+- 日文來自同一句的 ASR 原文（`video.ja.srt`，用時間碼對齊），不另外花 AI 額度。另外會輸出 `video.cht-ja.srt`（中日對照 SRT）。
+
+### 文化哏譯註（預設：關，`ENABLE_CULTURAL_ANNOTATIONS=false`）
+
+- 設 `ENABLE_CULTURAL_ANNOTATIONS=true`，或執行時加 `--annotate`。
+- AI 會挑出台灣觀眾不一定懂的哏（日本藝人、節目、地名、時事、流行語、雙關等），寫 25 字內的中文註解，顯示在畫面上方（「註：…」）。顯示時段由程式決定：跟著那句台詞出現、不提早破梗、至少停留 2.5 秒、譯註之間不重疊。
+- 單語、雙語都能用，不會影響下方字幕或黑底大字版面的 Above／Bottom 避讓。
+- SRT 怎麼呈現由 `ANNOTATION_SRT_MODE` 決定：`separate`（預設，另存 `video.notes.srt`，主字幕不變）、`inline`（在該句下方加一行「（註：…）」）、`skip`（只放在 ASS）。
+- 預設關閉的原因：會多一次 AI 呼叫、多花時間，而且譯註會直接燒進影片，建議先在短片確認品質再常態開啟。
+
+### 畫面字卡／名牌 OCR 當翻譯線索（預設：自動，`SCREEN_OCR=auto`）
+
+- 翻譯前會每隔幾秒（`SCREEN_OCR_INTERVAL_SECONDS`，預設 4 秒）抽一張畫面，辨識字卡（テロップ）、舞台名牌（めくり）、人名字卡，去掉重複與台標雜訊後，交給事前分析與每一段翻譯當參考，幫助人名漢字和節目用語寫對。
+- `auto`：Mac 上用內建的 Apple Vision（需要 Xcode Command Line Tools，第一次會自動編譯一個小工具）；其他電腦沒有可用引擎時會自動略過並記在紀錄中，翻譯照常進行。
+- 也可以設 `SCREEN_OCR=tesseract`（需自行安裝 Tesseract 和日文語言包，較慢）或 `off`。
+- 本機辨識，不花 AI 額度。結果在 `.ocr/ocr_clues.json`；想重做就刪掉 `.ocr/` 資料夾。
+- 黑底大字燒字幕工具可加 `--ocr-ranges`，用辨識到的下方字卡時段自動把字幕抬高。
+
+### 審校後自動整理本地詞庫候選（預設：開，`ENABLE_GLOSSARY_CANDIDATES=true`）
+
+- 翻譯完成後，把本集用到、但詞庫還沒有的人名／用語，以及譯法和詞庫不同的詞，整理到 `projects/<影片>/glossary_candidates.md`（另有 `.json`）。
+- **只是候選，不會自動寫進共用詞庫 jpcomedy-glossary。** 請人工確認後，再用「開啟漫才詞庫管理」或漫才詞庫網頁的既有流程新增。
+
+### QA 審校報告（預設：開，`ENABLE_QA_REPORT=true`）
+
+- 完成後產生 `projects/<影片>/qa_report.md`：字幕數、過長行、顯示過短／過長、閱讀速度、譯註列表、詞庫候選、OCR 線索摘要、被過濾的 ASR 片段等，方便人工檢查。
+
+### ASR 幻覺／重複字過濾（預設：開，`ENABLE_ASR_HALLUCINATION_FILTER=true`）
+
+- 自動清掉只有音符或「（拍手）」的字幕、收斂「あああああ…」這類失控重複；Whisper 專有的片尾幻覺（例如「ご視聴ありがとうございました」）只在使用 Whisper 時過濾。
+- 規則表在 `services/asr_cleanup/rules.py`，被清掉的內容記在 `.asr/filtered_segments.json` 與 QA 報告。
+
+### 本機 Whisper 語音辨識備援（預設：不用，`ASR_BACKEND=elevenlabs`）
+
+- Apple 晶片 Mac 可設 `ASR_BACKEND=mlx-whisper`，不花 ElevenLabs 額度。需要自己另外安裝：`uv pip install mlx-whisper`（沒有裝會出現清楚的提示）。模型由 `WHISPER_MODEL` 指定。
+- 品質通常不如 ElevenLabs Scribe，建議當作沒有網路或額度時的備案。Whisper 模式會用「漫才停頓防破梗」切句：在停頓和吐槽詞處切開，吐槽字幕不會提早出現。
+
+### 已完成的影片換字幕版面
+
+不用重跑 AI，就能重新產生字幕檔：
+
+```bash
+python main.py restyle projects/<影片資料夾> --bilingual   # 或 --mono、--no-notes
+```
 
 ## 相關連結
 
