@@ -1,6 +1,6 @@
-<!-- 最後更新：2026-12-06 17:45（台北時間） -->
-<!-- 誰幫忙的：網站小柏（Claude Code 協助） -->
-<!-- 修改摘要：加上圖文新手教學網頁連結、三家 AI 比較表、Google Antigravity 安裝小節與補充 prompt -->
+<!-- 最後更新：2026-12-06 18:24（台北時間） -->
+<!-- 誰幫忙的：網站小柏（Claude Code Opus 5.5 協助） -->
+<!-- 修改摘要：新手準備區改成新台幣價格、補 ElevenLabs 註冊步驟，並把安裝 prompt 合併成一段 -->
 # JPComedy｜把日本搞笑影片翻成繁體中文字幕
 
 圖文新手教學網頁：https://allen365apple.github.io/JPComedy/guide/
@@ -19,30 +19,29 @@
 - 使用共用漫才詞庫，統一藝人、組合、節目和術語的譯名。
 - 重新執行時沿用已完成的步驟，減少重做和額外消耗。
 
-如果你完全不懂程式，不需要自己研究安裝指令；照下面的方式，把工作交給 ChatGPT 或 Claude 即可。
+如果你完全不懂程式，不需要自己研究安裝指令；照下面的方式，把工作交給 ChatGPT、Claude 或 Google（Gemini／Antigravity）即可。
 
 ## 新手先準備兩樣東西
 
-### 1. AI 服務：推薦 ChatGPT 桌面版
+### 1. AI 服務：ChatGPT、Claude 或 Google 選一個
 
-建議先下載並登入 [ChatGPT 桌面版](https://chatgpt.com/download/)，再訂閱目前最便宜的付費方案即可。ChatGPT 會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。
+AI 會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。三家選一家即可：
 
-如果想使用 Claude，也可以下載 [Claude Desktop](https://claude.com/download/)；其他資訊請看 [Claude 官方頁面](https://claude.com/pricing)。
-
-Google 的 Antigravity 是第三個選項，但 JPComedy 走 Google 這條路**尚未實測**。三家簡單比較（美國官方價；台灣售價未能確認，以結帳畫面為準。查證日期：2026-12-06）：
+- ChatGPT：下載並登入 [ChatGPT 桌面版](https://chatgpt.com/download/)（含 Codex）。
+- Claude：下載 [Claude Desktop](https://claude.com/download/)；其他資訊請看 [Claude 官方頁面](https://claude.com/pricing)。
+- Google：下載 [Google Antigravity](https://antigravity.google/download)，安裝步驟見下方。
 
 | | ChatGPT（Codex） | Claude（Claude Code） | Google（Antigravity） |
 | --- | --- | --- | --- |
-| 適合誰 | 想最穩的人；JPComedy 程式預設就是用 Codex | 已經有 Claude Pro 的人 | 已有 Google AI 訂閱，或想先免費試的人 |
-| 入門價 | Plus US$20／月；Go US$8／月（Codex 用量有限） | Pro 月繳 US$20／月；年繳一次收 US$200（約 US$17／月） | Google AI Pro US$19.99／月，或 US$199.99／年 |
-| 免費方案 | 有，含 Codex，用量有限 | 免費方案沒有 Claude Code | 有，每週刷新的額度（官方未公布具體次數） |
-| 備註 | 預設推薦，最不容易卡關 | 需要 Pro 才有 Claude Code | 尚未實測；Pro 同價附 5 TB 雲端空間與其他 Google 服務 |
+| 價格 | Plus 約 NT$660／月（US$20）；Go 約 NT$265／月（US$8，美國價；部分市場有在地定價） | Pro 月繳約 NT$660／月（US$20）；年繳一次約 NT$6,610（US$200，約等於每月 NT$550／US$17） | Google AI Pro 約 NT$660／月（US$19.99）；年繳約 NT$6,610（US$199.99） |
+| 適合誰 | 想用 ChatGPT 桌面版（含 Codex）的人 | 已經有 Claude Pro 的人 | 已有 Google AI 訂閱，或想先免費試的人 |
+| 免費方案 | 有，含 Codex，用量有限 | 有，但沒有 Claude Code（要 Pro 以上） | 有，每週刷新的額度（官方未公布具體次數） |
 
-三家個人付費入門價差不多，價格上 Google 並沒有比較便宜；差別是 Google 有免費方案可試，且附贈雲端空間。三家都沒有公布可以互相比較的用量數字，所以無法斷言誰「每部影片最便宜」。想最穩選 ChatGPT；已有 Google AI 訂閱或想先免費試選 Google（等實測）；已有 Claude Pro 選 Claude。
+<sub>新台幣為美國官方價估算，匯率 1 USD ≈ NT$33.07（[臺灣銀行](https://rate.bot.com.tw/xrt/)牌告即期賣出，2026-12-06）。實際售價、信用卡匯率與手續費可能不同，以結帳畫面為準。</sub>
 
-來源：[ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)、[ChatGPT Go](https://openai.com/index/introducing-chatgpt-go/)、[Codex 與 ChatGPT 方案](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)、[Codex 方案頁](https://chatgpt.com/codex/pricing)、[Claude 價格](https://claude.com/pricing)、[Google AI 方案](https://one.google.com/about/google-ai-plans/)、[Antigravity 方案](https://antigravity.google/docs/plans)、[Antigravity 價格](https://antigravity.google/pricing)。
+來源（查證日期 2026-12-06）：[ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)、[ChatGPT Go](https://openai.com/index/introducing-chatgpt-go/)、[Codex 與 ChatGPT 方案](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)、[Codex 方案頁](https://chatgpt.com/codex/pricing)、[Claude 價格](https://claude.com/pricing)、[Google AI 方案](https://one.google.com/about/google-ai-plans/)、[Antigravity 方案](https://antigravity.google/docs/plans)、[Antigravity 價格](https://antigravity.google/pricing)。
 
-#### Google Antigravity 安裝步驟（尚未實測）
+#### Google Antigravity 安裝步驟
 
 官方來源：[下載頁](https://antigravity.google/download)、[開始使用](https://antigravity.google/docs/getting-started)、[權限說明](https://antigravity.google/docs/permissions)、[FAQ](https://antigravity.google/docs/faq)、[Gemini CLI 個人帳號停用公告](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals)。查證日期：2026-12-06。
 
@@ -57,42 +56,53 @@ Google 的 Antigravity 是第三個選項，但 JPComedy 走 Google 這條路**�
 - 預設模式下，指令在隔離沙盒裡跑，沒有網路；需要連網或超出沙盒時會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次，看清楚用途再按同意。Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。
 - Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。
 - Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，不適合拿來裝 JPComedy。
-- 誠實提醒：我們還沒有實際用 Antigravity 跑過 JPComedy，不能保證能用。程式裡寫死對應的模型名是 Gemini 3.5 Flash 和 Gemini 3.1 Pro，而官方頁 2026-12-06 列的是 Gemini 4 Hydrogen、Neon、Carbon，模型名可能已過時，可能要先更新程式或設定。
 
 ### 2. ElevenLabs API
 
-ElevenLabs 主要負責把影片日文語音轉成「有時間軸的日文字幕」（ASR），之後再由 ChatGPT 或 Claude 協助翻成繁體中文。建議使用 **Pay as you go 按量計費**，不用固定訂閱月方案；目前 Scribe v2 的語音辨識約為 **US$0.22／小時**。
+ElevenLabs 主要負責把影片日文語音轉成「有時間軸的日文字幕」（ASR），之後再由你選的 AI 協助翻成繁體中文。建議使用 **Pay as you go 按量計費**，不用固定訂閱月方案；目前 Scribe v2 批次語音辨識約 **NT$6.6／小時（US$0.20）**（[ElevenLabs API 價格](https://elevenlabs.io/pricing/api)，2026-12-06）。
 
-簡單估算：如果一次準備 **US$10** 的使用額度，大約可以處理 **45 小時音訊**。換算成影片大約是：
+簡單估算：如果一次準備 **NT$330（US$10）** 的使用額度，大約可以處理 **50 小時音訊**。換算成影片大約是：
 
-- 1 小時一部：約 45 部。
-- 1.5 小時一部：約 30 部。
-- 30 分鐘一部：約 90 部。
+- 1 小時一部：約 50 部。
+- 1.5 小時一部：約 33 部。
+- 30 分鐘一部：約 100 部。
 
-依目前 JPComedy 的實際使用經驗，一部常見影片的日文 ASR 約 **NT$8**；實際仍會依影片長度與當時價格變化。請看 [ElevenLabs API 價格](https://elevenlabs.io/pricing/api)。
+依目前 JPComedy 的實際使用經驗，一部常見影片的日文 ASR 約 **NT$8**；實際仍會依影片長度與當時價格變化。
+
+註冊與取得 API Key（官方步驟，查證日期 2026-12-06）：
+
+1. 到 [ElevenLabs](https://elevenlabs.io/) 建立帳號並登入。
+2. 左側欄點 Developers，選 API Keys 分頁，建立一把 Key（可以取名）。
+3. Key 預設是受限制的，要勾選開放「語音轉文字」（Speech to Text）；也可以替每把 Key 設定額度上限。
+4. 完整的 Key 只會在剛建立時顯示一次，之後只看得到名稱和最後四碼。
+5. 在 Developers settings 的 Top Up 預付儲值，最低 US$5（約 NT$165）；沒有付款方式會先要求新增。餘額用完（且沒開自動儲值）時服務會立刻暫停。
+
+來源：[API Key 說明](https://elevenlabs.io/docs/help-center/technical/how-do-i-authorize-myself-using-an-api-key)、[預付額度說明](https://elevenlabs.io/docs/overview/administration/pay-as-you-go)。
 
 申請好 API Key 後，不要把 Key 貼到聊天或 GitHub；請讓 AI 引導你在自己的電腦上安全設定。
 
 ## 把這段 prompt 貼給 AI
 
+把下面整段貼給你選的 AI，它會先確認自己是哪一種 AI，再照對應的方式做。
+
 ```text
 我想在這台電腦安裝並使用 JPComedy，請使用這個 GitHub repository：
 https://github.com/allen365apple/JPComedy
 
+請先確認你現在是哪一種 AI 與使用模式，再照對應的方式做事（如果不確定，請先問我）：
+- ChatGPT／Codex：直接在 Codex 裡操作。
+- Claude／Claude Code：直接在 Claude Code 裡操作。
+- Gemini／Google Antigravity：請把 JPComedy 的資料夾當作專案（Local 模式）來操作；需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行；裝好後可用 agy models 確認我的帳號有哪些模型可用。
+
 請完整幫我完成以下事情，並用繁體中文一步一步引導我：
 1. 檢查這台電腦的環境，安裝 JPComedy 及它需要的工具與檔案。
 2. 教我如何申請 ElevenLabs 帳號與 API Key，並說明它的用途、方案和可能的費用。請不要要求我把 API Key 貼在這個對話裡，改為引導我在本機安全設定。
-3. 安裝完成後，簡單教我怎麼翻譯日文節目：我會提供影片網址或本機影片、節目或人物提示；請先檢查輸入，再告訴我可能使用的 AI 額度或費用，等我確認後才開始。
-4. 翻譯時請協助我完成下載或讀取影片、日文語音辨識、繁體中文翻譯、字幕整理，以及輸出字幕或完成影片。
-5. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
+3. 請先上你所屬廠商的官方網站（ChatGPT／Codex 看 OpenAI、Claude／Claude Code 看 Anthropic、Gemini／Antigravity 看 Google），查目前最新的模型清單與價格，不要憑記憶回答。然後推薦一個「夠新、適合翻譯日文節目、而且划算」的模型給我，說明大概費用（盡量換算成新台幣）、額度和取捨。等我同意後，才檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 並完成設定；如果 JPComedy 不支援那個模型或後端，請先告訴我原因和建議做法，不要自己亂改程式碼。
+4. 安裝完成後，簡單教我怎麼翻譯日文節目：我會提供影片網址或本機影片、節目或人物提示；請先檢查輸入，再告訴我可能使用的 AI 額度或費用，等我確認後才開始。
+5. 翻譯時請協助我完成下載或讀取影片、日文語音辨識、繁體中文翻譯、字幕整理，以及輸出字幕或完成影片。
+6. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
 
 每次要執行可能付費、下載檔案、修改設定或要求系統權限的操作，請先說明用途並等我確認。不要把我的 API Key、密碼或 cookies 顯示在對話、寫進 GitHub 或提交到公開檔案。
-```
-
-使用 Google Antigravity 時，在上面 prompt 後面再補這一段（作者建議的補充，尚未實測）：
-
-```text
-補充：我使用的是 Google Antigravity。請把 JPComedy 的資料夾當作專案（Local 模式）來操作。需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行。安裝完成後，請用 agy models 確認我的帳號有哪些模型可用，並檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 才能使用 Antigravity（gemini-agy 後端）；如果程式不支援我帳號上的模型名稱，請先告訴我原因和建議做法，不要自己亂改程式碼。
 ```
 
 之後照著 AI 的指示操作即可。第一次建議先用短片測試；ElevenLabs 的語音辨識和其他 AI 翻譯可能會消耗額度。

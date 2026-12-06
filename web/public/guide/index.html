@@ -1,7 +1,7 @@
 <!--
-  最後更新：2026-12-06 17:45（台北時間）
-  誰幫忙的：網站小柏（Claude Code 協助）
-  修改摘要：新增 JPComedy 圖文新手教學頁（依 README 與 Google 事實表整理，含一鍵複製 prompt）
+  最後更新：2026-12-06 18:24（台北時間）
+  誰幫忙的：網站小柏（Claude Code Opus 5.5 協助）
+  修改摘要：依柏文意見改版教學頁：首屏改寫、三家 AI 改成新台幣精簡卡片加註冊／下載對話框、合併成單一安裝 prompt、ElevenLabs 改新價格並加註冊對話框
 -->
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -9,9 +9,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JPComedy 新手教學｜把日本搞笑影片翻成繁體中文字幕</title>
-<meta name="description" content="不懂程式也能用：選一個 AI 助手、申請 ElevenLabs API、貼上一段 prompt，就能把日本搞笑影片翻成繁體中文字幕。">
-<meta property="og:title" content="JPComedy 新手教學｜把日本搞笑影片翻成繁體中文字幕">
-<meta property="og:description" content="不懂程式也能用：選一個 AI 助手、申請 ElevenLabs API、貼上一段 prompt，就能把日本搞笑影片翻成繁體中文字幕。">
+<meta name="description" content="JPComedy 是柏文根據 elishahung 的 Owarai GrillMaster 修改的日本搞笑翻譯工具。選一個 AI 助手、申請 ElevenLabs、貼上一段 prompt 就能開始。">
+<meta property="og:title" content="JPComedy 新手教學">
+<meta property="og:description" content="JPComedy 是柏文根據 elishahung 的 Owarai GrillMaster 修改的日本搞笑翻譯工具。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://allen365apple.github.io/JPComedy/guide/">
 <meta name="theme-color" content="#14171c">
@@ -25,6 +25,7 @@
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
@@ -35,17 +36,18 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="container nav__row">
-    <a class="nav__mark" href="#top" aria-label="JPComedy 新手教學，回到頁首">JPComedy 新手教學</a>
+    <a class="nav__mark" href="#top" aria-label="JPComedy，回到頁首">JPComedy</a>
     <nav class="nav__links" aria-label="本頁導覽">
       <a href="#steps">步驟</a>
-      <a href="#files">檔案</a>
+      <a href="#prompt">prompt</a>
       <a href="#glossary">詞庫</a>
       <a class="nav__extra" href="#fail">失敗怎麼辦</a>
-      <a class="nav__extra" href="#rights">版權提醒</a>
     </nav>
   </div>
 </header>
@@ -53,33 +55,49 @@
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="container hero__in">
-    <h1><span>日本搞笑，</span><span>看得懂</span></h1>
-    <p class="lead">照著四步，交給 AI 翻字幕。</p>
-    <a class="btn btn--primary" href="#steps">看新手步驟</a>
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>JPComedy</h1>
+      <p class="hero__lead">這是柏文根據 elishahung 的 Owarai GrillMaster 修改的日本搞笑翻譯工具。</p>
+      <a class="btn btn--primary" href="#steps">看新手步驟</a>
+    </div>
+    <figure class="frame">
+      <div class="frame__sheet" aria-hidden="true"></div>
+      <div class="frame__stage" role="img" aria-label="成品示意圖：漫才舞台的中央麥克風，畫面下方是白字、實心黑底的中文字幕「你在講什麼啦！」">
+        <span class="tape tape--l" aria-hidden="true"></span>
+        <span class="tape tape--r" aria-hidden="true"></span>
+        <span class="mic" aria-hidden="true"><i></i></span>
+        <span class="frame__sub" aria-hidden="true">你在講什麼啦！</span>
+      </div>
+      <figcaption>成品示意：白字、實心黑底、置底的中文字幕。</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="flow torn" aria-labelledby="flow-h">
   <span class="torn__bg" aria-hidden="true"></span>
   <div class="container">
-    <h2 class="visually-hidden" id="flow-h">整體流程：從影片到中文字幕</h2>
-    <ol class="flow__list">
+    <h2 class="visually-hidden" id="flow-h">流程圖：影片怎麼變成中文字幕</h2>
+    <ol class="flow__list diagram" aria-label="流程圖：影片、ElevenLabs 辨識、AI 翻譯、字幕與影片">
       <li class="flow__node">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>影片</h3>
-        <p>你給影片網址，或自己電腦裡的影片。</p>
+        <svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>
+        <h3>影片</h3>
+        <p>影片網址，或你電腦裡的影片。</p>
       </li>
       <li class="flow__node">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg>ElevenLabs 辨識</h3>
-        <p>把日文語音變成有時間軸的日文字幕。</p>
+        <svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg>
+        <h3>ElevenLabs 辨識</h3>
+        <p>日文語音變成有時間軸的日文字幕。</p>
       </li>
       <li class="flow__node">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>AI 翻譯</h3>
-        <p>AI 助手把日文字幕翻成繁體中文。</p>
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+        <h3>AI 翻譯</h3>
+        <p>AI 助手翻成繁體中文。</p>
       </li>
       <li class="flow__node">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-captions"/></svg>字幕與影片</h3>
-        <p>拿到字幕檔，或字幕已燒進去的影片。</p>
+        <svg class="icon" aria-hidden="true"><use href="#i-captions"/></svg>
+        <h3>字幕與影片</h3>
+        <p>字幕檔，或字幕已燒進去的影片。</p>
       </li>
     </ol>
   </div>
@@ -101,183 +119,371 @@
   </div>
 </section>
 
-<section class="section section--roomy" id="steps">
+<section class="section section--roomy" id="steps" aria-labelledby="steps-h">
   <div class="container">
-    <div class="head">
-      <h2>新手四步驟</h2>
-      <p class="lead">前兩步是先準備兩樣東西，後兩步就是跟 AI 講話。</p>
+    <div class="head head--split">
+      <h2 id="steps-h">新手四步驟</h2>
+      <p class="lead">前兩步先準備兩樣東西，後兩步就是跟 AI 講話。</p>
     </div>
 
     <ol class="steps">
 
       <li class="step" id="step-1">
+        <div class="step__rail" aria-hidden="true"></div>
         <div class="step__body">
-          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>選一個 AI 助手</h3>
-          <p>AI 助手會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。<mark>推薦先用 ChatGPT 桌面版</mark>，訂閱目前最便宜的付費方案即可；Claude 和 Google 是替代選項。</p>
+          <h3 class="step__title">選一個 AI 助手</h3>
+          <p>AI 助手會代你操作電腦、安裝 JPComedy 需要的工具，並協助你執行翻譯。三家選一家就好，按「註冊」「下載」看各家的官方步驟。</p>
 
-          <div class="choices">
-            <article class="choice">
-              <h4>ChatGPT（Codex）</h4>
-              <dl>
-                <dt>適合誰</dt>
-                <dd>想走最穩的路的人。JPComedy 程式預設就是用 Codex，最不容易卡關。</dd>
-                <dt>入門價</dt>
-                <dd class="num">Plus US$20／月。另有 Go US$8／月（美國價，Codex 用量有限）。</dd>
-                <dt>免費方案</dt>
-                <dd>有，也含 Codex，但用量有限。</dd>
+          <div class="picks">
+            <article class="pick" aria-labelledby="pick-chatgpt">
+              <h4 id="pick-chatgpt">ChatGPT（Codex）</h4>
+              <dl class="pick__facts">
+                <div class="pick__price">
+                  <dt>價格</dt>
+                  <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$20，Plus）</span></dd>
+                  <dd class="pick__alt num">Go 約 NT$265／月（US$8，美國價；部分市場有在地定價）</dd>
+                </div>
+                <div>
+                  <dt>適合誰</dt>
+                  <dd>想用 ChatGPT 桌面版（含 Codex）的人。</dd>
+                </div>
+                <div>
+                  <dt>免費方案</dt>
+                  <dd>有，含 Codex，用量有限。</dd>
+                </div>
               </dl>
-              <a class="btn" href="https://chatgpt.com/download/">下載 ChatGPT 桌面版</a>
+              <div class="pick__actions">
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-chatgpt-signup"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>註冊<span class="visually-hidden">：ChatGPT 的步驟</span></button>
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-chatgpt-download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下載<span class="visually-hidden">：ChatGPT 的步驟</span></button>
+              </div>
             </article>
-            <article class="choice">
-              <h4>Claude（Claude Code）</h4>
-              <dl>
-                <dt>適合誰</dt>
-                <dd>已經有 Claude Pro 的人。</dd>
-                <dt>入門價</dt>
-                <dd class="num">Pro 月繳 US$20／月；年繳一次收 US$200（約 US$17／月）。</dd>
-                <dt>免費方案</dt>
-                <dd>免費方案沒有 Claude Code，要 Pro 才有。</dd>
+
+            <article class="pick" aria-labelledby="pick-claude">
+              <h4 id="pick-claude">Claude（Claude Code）</h4>
+              <dl class="pick__facts">
+                <div class="pick__price">
+                  <dt>價格</dt>
+                  <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$20，Pro 月繳）</span></dd>
+                  <dd class="pick__alt num">年繳一次約 NT$6,610（US$200，約等於每月 NT$550／US$17）</dd>
+                </div>
+                <div>
+                  <dt>適合誰</dt>
+                  <dd>已經有 Claude Pro 的人。</dd>
+                </div>
+                <div>
+                  <dt>免費方案</dt>
+                  <dd>有，但沒有 Claude Code，要 Pro 以上才有。</dd>
+                </div>
               </dl>
-              <a class="btn" href="https://claude.com/download/">下載 Claude Desktop</a>
+              <div class="pick__actions">
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-claude-signup"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>註冊<span class="visually-hidden">：Claude 的步驟</span></button>
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-claude-download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下載<span class="visually-hidden">：Claude 的步驟</span></button>
+              </div>
             </article>
-            <article class="choice">
-              <h4>Google（Antigravity）</h4>
-              <dl>
-                <dt>適合誰</dt>
-                <dd>已有 Google AI 訂閱，或想先免費試的人。注意：JPComedy 走 Google 這條路尚未實測。</dd>
-                <dt>入門價</dt>
-                <dd class="num">Google AI Pro US$19.99／月，或 US$199.99／年。</dd>
-                <dt>免費方案</dt>
-                <dd>有，每週刷新的額度；官方沒有公布具體次數。</dd>
+
+            <article class="pick" aria-labelledby="pick-google">
+              <h4 id="pick-google">Google（Antigravity）</h4>
+              <dl class="pick__facts">
+                <div class="pick__price">
+                  <dt>價格</dt>
+                  <dd><span class="fig num">約 NT$660</span><span class="unit">／月</span> <span class="usd num">（US$19.99，Google AI Pro）</span></dd>
+                  <dd class="pick__alt num">年繳約 NT$6,610（US$199.99）</dd>
+                </div>
+                <div>
+                  <dt>適合誰</dt>
+                  <dd>已有 Google AI 訂閱，或想先免費試的人。</dd>
+                </div>
+                <div>
+                  <dt>免費方案</dt>
+                  <dd>有，每週刷新的額度；官方沒有公布具體次數。</dd>
+                </div>
               </dl>
-              <a class="btn" href="https://antigravity.google/download">下載 Antigravity</a>
+              <div class="pick__actions">
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-google-signup"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>註冊<span class="visually-hidden">：Google 的步驟</span></button>
+                <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-google-download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下載<span class="visually-hidden">：Google 的步驟</span></button>
+              </div>
             </article>
           </div>
-          <p class="note">以上都是美國官方價；台灣售價未能確認，以結帳畫面為準。查證日期：2026-12-06。Claude 的其他資訊請看 <a href="https://claude.com/pricing">Claude 官方頁面</a>。</p>
 
-          <div class="well">
-            <h4>Google 是不是最划算？</h4>
-            <p>有人猜 Google 可能最划算。查到的事實是：三家個人付費入門價差不多，價格上 Google 並沒有比較便宜；差別是 Google 有免費方案可以先試，Pro 同價還附 5 TB 雲端空間和其他 Google 服務。</p>
-            <p>三家都沒有公布可以互相比較的用量數字，所以沒辦法斷言誰「每部影片最便宜」。</p>
-            <ul class="bullets">
-              <li>想最穩：ChatGPT。</li>
-              <li>已有 Google AI 訂閱，或想先免費試：Google（等實測）。</li>
-              <li>已有 Claude Pro：Claude。</li>
-            </ul>
+          <p class="fine">新台幣是用美國官方價估算：1 美元約 NT$33.07（<a href="https://rate.bot.com.tw/xrt/">臺灣銀行牌告即期賣出</a>，2026-12-06 09:25）。實際售價、信用卡匯率與手續費可能不同，以結帳畫面為準。</p>
+
+          <div class="dlgs">
+            <dialog class="dlg" id="dlg-chatgpt-signup" aria-labelledby="dlg-chatgpt-signup-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-chatgpt-signup-h">ChatGPT 註冊與訂閱</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <ol class="numbered">
+                  <li>到 <a href="https://chatgpt.com/">chatgpt.com</a> 註冊或登入。</li>
+                  <li>點你的大頭貼。</li>
+                  <li>按 Upgrade Plan（升級方案）。</li>
+                  <li>選 Get Plus。</li>
+                </ol>
+                <ul class="bullets">
+                  <li>Plus 約 NT$660／月（US$20），目前不支援年繳。</li>
+                  <li>Go 約 NT$265／月（US$8，美國價；部分市場有在地定價）。</li>
+                  <li>免費方案也含 Codex，但用量有限；Plus 的 Codex 用量比較多。</li>
+                  <li>看不到想要的方案或幣別時，確認頁面下方選的國家。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus 說明（OpenAI 說明中心）</a></li>
+                    <li><a href="https://openai.com/index/introducing-chatgpt-go/">ChatGPT Go 介紹（OpenAI）</a></li>
+                    <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">各方案的 Codex（OpenAI 說明中心）</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dlg" id="dlg-chatgpt-download" aria-labelledby="dlg-chatgpt-download-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-chatgpt-download-h">下載 ChatGPT 桌面版</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <ol class="numbered">
+                  <li>到 <a href="https://chatgpt.com/download/">ChatGPT 官方下載頁</a>，下載桌面版。桌面版含 ChatGPT Work 與 Codex。</li>
+                  <li>安裝後，登入你的 ChatGPT 帳號。</li>
+                  <li>打開 Codex，把本頁第 3 步的安裝 prompt 整段貼上送出。</li>
+                </ol>
+                <ul class="bullets">
+                  <li>所有 ChatGPT 方案都含 Codex，包括免費和 Go（用量有限）；Plus 的用量比較多。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://chatgpt.com/download/">ChatGPT 下載頁</a></li>
+                    <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">各方案的 Codex（OpenAI 說明中心）</a></li>
+                    <li><a href="https://chatgpt.com/codex/pricing">Codex 方案頁</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dlg" id="dlg-claude-signup" aria-labelledby="dlg-claude-signup-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-claude-signup-h">Claude 註冊與訂閱</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <ol class="numbered">
+                  <li>到 <a href="https://claude.ai/">claude.ai</a>，輸入 email 按「Continue with email」，或按「Continue with Google」。</li>
+                  <li>照指示用 Google 帳號或 email 收到的連結登入。</li>
+                  <li>點左下角你的名字或縮寫，進 Settings，再進 Billing。</li>
+                  <li>按「Upgrade plan」，再按「Get Pro plan」。</li>
+                  <li>選月繳或年繳，填付款資料，按「Subscribe」。</li>
+                </ol>
+                <ul class="bullets">
+                  <li>Pro 月繳約 NT$660／月（US$20）；年繳一次約 NT$6,610（US$200，約等於每月 NT$550／US$17）。</li>
+                  <li>免費方案沒有 Claude Code，要 Pro 以上才有。</li>
+                  <li>付費方案只開放給人在官方支援地區的使用者，註冊需要支援地區的電話號碼；細節以官方頁為準。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan">怎麼訂閱 Pro（Claude 說明中心）</a></li>
+                    <li><a href="https://claude.com/pricing">Claude 方案與價格</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dlg" id="dlg-claude-download" aria-labelledby="dlg-claude-download-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-claude-download-h">下載 Claude 桌面版</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <ol class="numbered">
+                  <li>到 <a href="https://claude.com/download">Claude 官方下載頁</a>，下載 macOS 或 Windows 桌面版並安裝。</li>
+                  <li>在桌面版裡使用 Claude Code，把本頁第 3 步的安裝 prompt 整段貼上送出。</li>
+                </ol>
+                <ul class="bullets">
+                  <li>桌面版和手機 App 所有方案都能裝，包括免費方案。</li>
+                  <li>Claude Code 要 Pro 以上方案才有，免費方案沒有。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://claude.com/download">Claude 下載頁</a></li>
+                    <li><a href="https://claude.com/pricing">Claude 方案與價格</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dlg" id="dlg-google-signup" aria-labelledby="dlg-google-signup-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-google-signup-h">Google 帳號與訂閱</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <ol class="numbered">
+                  <li>準備一個個人 Google 帳號：需滿 18 歲、人在支援地區。2026-12-06 查官方 FAQ，台灣在支援名單內。</li>
+                  <li>免費方案就能用 Antigravity，額度每週刷新。</li>
+                  <li>想要更多額度，到 <a href="https://one.google.com/about/google-ai-plans/">Google One 的 AI 方案頁</a>訂閱 Google AI Pro。</li>
+                </ol>
+                <ul class="bullets">
+                  <li>Google AI Pro 約 NT$660／月（US$19.99），年繳約 NT$6,610（US$199.99）。</li>
+                  <li>免費方案與 Pro、Ultra 可用的模型不同，付費方案可以用到更新、更強的模型，細節看官方方案頁。</li>
+                  <li>公司或學校的 Workspace 帳號，預設只有有限的入門額度。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://antigravity.google/docs/faq">Antigravity FAQ（帳號與支援地區）</a></li>
+                    <li><a href="https://one.google.com/about/google-ai-plans/">Google AI 方案與價格</a></li>
+                    <li><a href="https://antigravity.google/docs/plans">Antigravity 方案說明</a></li>
+                    <li><a href="https://antigravity.google/pricing">Antigravity 價格頁</a></li>
+                    <li><a href="https://antigravity.google/docs/models">Antigravity 模型清單</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dlg" id="dlg-google-download" aria-labelledby="dlg-google-download-h" closedby="any">
+              <div class="dlg__head">
+                <h2 id="dlg-google-download-h">下載與使用 Antigravity</h2>
+                <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+              </div>
+              <div class="dlg__body">
+                <h3>裝 App</h3>
+                <ol class="numbered">
+                  <li>到 <a href="https://antigravity.google/download">官方下載頁</a>下載安裝檔。支援 macOS 13 以上、Windows 10（64 位元）以上和 Linux。</li>
+                  <li>macOS 打開 .dmg，拖進 Applications；Windows 執行 .exe，跟著安裝精靈走。</li>
+                  <li>啟動後，用個人 Google 帳號從瀏覽器登入。</li>
+                  <li>在左側按 New Project，按 Add Folder 選資料夾，再按 Create。</li>
+                  <li>模式選 Local（直接在你的資料夾裡工作），把本頁第 3 步的安裝 prompt 貼進輸入框。</li>
+                </ol>
+
+                <h3>或用 CLI 指令</h3>
+                <ul class="stack">
+                  <li>macOS、Linux：<code class="cmd">curl -fsSL https://antigravity.google/cli/install.sh | bash</code></li>
+                  <li>Windows PowerShell：<code class="cmd">irm https://antigravity.google/cli/install.ps1 | iex</code></li>
+                  <li>用 <code>agy --version</code> 確認裝好，再進到資料夾執行 <code>agy</code>。第一次啟動會問配色與顯示模式。</li>
+                  <li><code>agy models</code> 會列出你的帳號能用的模型；CLI 用 <code>--model</code> 指定模型。</li>
+                </ul>
+
+                <h3>它會常常問你「要不要允許」</h3>
+                <p>預設模式下，指令在隔離的沙盒裡跑：只能碰工作區和暫存資料夾，也沒有網路。需要連網或超出沙盒時，它會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次；看清楚用途，再按同意。</p>
+                <p>Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。</p>
+
+                <h3>其他 Google 產品</h3>
+                <ul class="bullets">
+                  <li>Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。</li>
+                  <li>Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，所以不適合拿來裝 JPComedy。</li>
+                </ul>
+                <div class="dlg__src">
+                  <p>官方來源（查證日期 2026-12-06）</p>
+                  <ul class="links">
+                    <li><a href="https://antigravity.google/download">Antigravity 下載頁</a></li>
+                    <li><a href="https://antigravity.google/docs/getting-started">Antigravity 安裝與開始使用</a></li>
+                    <li><a href="https://antigravity.google/docs/permissions">Antigravity 權限說明</a></li>
+                    <li><a href="https://antigravity.google/docs/models">Antigravity 模型清單</a></li>
+                    <li><a href="https://antigravity.google/docs/faq">Antigravity FAQ</a></li>
+                    <li><a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals">Gemini CLI 個人帳號停用公告</a></li>
+                  </ul>
+                </div>
+              </div>
+            </dialog>
           </div>
-
-          <div class="well well--warn">
-            <h4>Google 這條路尚未實測</h4>
-            <p>我們還沒有實際用 Antigravity 跑過 JPComedy，不能保證能用。程式裡寫死對應的模型名是 Gemini 3.5 Flash 和 Gemini 3.1 Pro，而官方頁 2026-12-06 列的是 Gemini 4 Hydrogen、Neon、Carbon，所以模型名可能已過時，可能要先更新程式或設定。</p>
-          </div>
-
-          <details class="more" id="antigravity" open>
-            <summary>用 Google Antigravity 的做法</summary>
-            <div class="more__body">
-              <h4>裝 App</h4>
-              <ol class="numbered">
-                <li>到 <a href="https://antigravity.google/download">官方下載頁</a>下載安裝檔。支援 macOS 13 以上、Windows 10（64 位元）以上和 Linux。</li>
-                <li>安裝：macOS 打開 .dmg，拖進 Applications；Windows 執行 .exe，跟著安裝精靈走。</li>
-                <li>啟動後，用個人 Google 帳號從瀏覽器登入。</li>
-                <li>在左側按 New Project，再按 Add Folder 選資料夾，最後按 Create。</li>
-                <li>模式選 Local（直接在你的資料夾裡工作），然後在輸入框下指令。</li>
-              </ol>
-
-              <h4>或是用 CLI 指令</h4>
-              <ul class="stack">
-                <li>macOS、Linux：<code class="cmd">curl -fsSL https://antigravity.google/cli/install.sh | bash</code></li>
-                <li>Windows PowerShell：<code class="cmd">irm https://antigravity.google/cli/install.ps1 | iex</code></li>
-                <li>用 <code>agy --version</code> 確認裝好，再進到資料夾執行 <code>agy</code>。第一次啟動會問配色與顯示模式。</li>
-              </ul>
-
-              <h4>它會一直問你「要不要允許」</h4>
-              <p>預設模式下，指令在隔離的沙盒裡跑：只能碰工作區和暫存資料夾，也沒有網路。需要連網或超出沙盒時，它會停下來請你同意。安裝 JPComedy 要下載、裝工具，所以會跳出很多次；看清楚用途，再按同意就好。</p>
-              <p>Turbo 模式不會問，但官方列為完整檔案系統存取，不建議新手使用。</p>
-
-              <h4>帳號與其他 Google 產品</h4>
-              <ul class="bullets">
-                <li>要用個人 Google 帳號（需滿 18 歲、在支援地區；2026-12-06 查官方 FAQ，台灣在名單內）。公司或學校的 Workspace 帳號預設只有有限的入門額度。</li>
-                <li>Gemini CLI 對個人帳號已在 2026-06-18 停用，個人帳號請改用 Antigravity。</li>
-                <li>Gemini 網頁和手機聊天 App 是聊天與上傳檔案用的；官方頁沒有說它能在你的電腦上安裝並執行指令，所以不適合拿來裝 JPComedy。</li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="more">
-            <summary>資料來源（查證日期：2026-12-06）</summary>
-            <div class="more__body">
-              <ul class="links">
-                <li><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus 價格（OpenAI 說明中心）</a></li>
-                <li><a href="https://openai.com/index/introducing-chatgpt-go/">ChatGPT Go 價格（OpenAI 2026-01-16 文章）</a></li>
-                <li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">Codex 含在哪些 ChatGPT 方案（OpenAI 說明中心）</a></li>
-                <li><a href="https://chatgpt.com/codex/pricing">Codex 方案頁</a></li>
-                <li><a href="https://claude.com/pricing">Claude 方案與價格</a></li>
-                <li><a href="https://one.google.com/about/google-ai-plans/">Google AI 方案價格</a></li>
-                <li><a href="https://antigravity.google/docs/plans">Antigravity 方案說明</a></li>
-                <li><a href="https://antigravity.google/pricing">Antigravity 價格頁</a></li>
-                <li><a href="https://antigravity.google/docs/getting-started">Antigravity 安裝與開始使用</a></li>
-                <li><a href="https://antigravity.google/docs/permissions">Antigravity 權限說明</a></li>
-                <li><a href="https://antigravity.google/docs/faq">Antigravity FAQ（帳號與支援地區）</a></li>
-                <li><a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals">Gemini CLI 個人帳號停用公告</a></li>
-              </ul>
-            </div>
-          </details>
         </div>
       </li>
 
       <li class="step" id="step-2">
+        <div class="step__rail" aria-hidden="true"></div>
         <div class="step__body">
-          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>申請 ElevenLabs API</h3>
-          <p>ElevenLabs 負責把影片的日文語音轉成「有時間軸的日文字幕」（ASR），之後再由 AI 助手翻成繁體中文。建議用 <mark>Pay as you go 按量計費</mark>，不用固定訂閱月方案。</p>
+          <h3 class="step__title">申請 ElevenLabs API</h3>
+          <p>ElevenLabs 負責把影片的日文語音轉成「有時間軸的日文字幕」，之後再由 AI 助手翻成繁體中文。建議用 <mark>Pay as you go 按量計費</mark>，不用固定訂閱月方案。</p>
 
           <div class="price torn">
             <span class="torn__bg" aria-hidden="true"></span>
-            <p class="price__lead num">準備 US$10 的額度，大約能處理 45 小時音訊。</p>
+            <p class="price__lead num">準備 NT$330（US$10）的額度，大約能處理 50 小時音訊。</p>
             <dl class="price__figs">
-              <div><dt>一部 1 小時</dt><dd>約 45 <small>部</small></dd></div>
-              <div><dt>一部 1.5 小時</dt><dd>約 30 <small>部</small></dd></div>
-              <div><dt>一部 30 分鐘</dt><dd>約 90 <small>部</small></dd></div>
+              <div><dt>一部 1 小時</dt><dd>約 50 <small>部</small></dd></div>
+              <div><dt>一部 1.5 小時</dt><dd>約 33 <small>部</small></dd></div>
+              <div><dt>一部 30 分鐘</dt><dd>約 100 <small>部</small></dd></div>
             </dl>
-            <p class="note num">目前 Scribe v2 語音辨識約 US$0.22／小時。依作者實際使用經驗，一部常見影片的日文 ASR 約 NT$8，會隨影片長度與當時價格變動。以上依 README，實際以 <a href="https://elevenlabs.io/pricing/api">ElevenLabs 官方價格頁</a>為準。</p>
+            <p class="price__note num">Scribe v2 批次語音辨識約 NT$6.6／小時（US$0.20，<a href="https://elevenlabs.io/pricing/api">官方價格頁</a>，2026-12-06）。依作者實際經驗，一部常見影片的日文辨識約 NT$8，會隨影片長度與價格變動。</p>
           </div>
 
-          <p>申請好 API Key 之後，<mark>不要把 Key 貼到聊天或 GitHub</mark>；請讓 AI 引導你在自己的電腦上安全設定。</p>
+          <div class="step__row">
+            <button class="btn btn--card" type="button" command="show-modal" commandfor="dlg-elevenlabs"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>怎麼註冊 ElevenLabs</button>
+            <p>拿到 API Key 之後，<mark>不要把 Key 貼到聊天或 GitHub</mark>；讓 AI 引導你在自己的電腦上安全設定。</p>
+          </div>
+
+          <dialog class="dlg" id="dlg-elevenlabs" aria-labelledby="dlg-elevenlabs-h" closedby="any">
+            <div class="dlg__head">
+              <h2 id="dlg-elevenlabs-h">註冊 ElevenLabs 與取得 API Key</h2>
+              <form method="dialog"><button class="dlg__close" type="submit" aria-label="關閉"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+            </div>
+            <div class="dlg__body">
+              <h3>建立 API Key</h3>
+              <ol class="numbered">
+                <li>到 <a href="https://elevenlabs.io/">ElevenLabs 官網</a>建立帳號並登入。</li>
+                <li>在左側欄點 Developers，選 API Keys 分頁，建立一把 Key。每把 Key 可以取名。</li>
+                <li>新的 Key 預設是受限制的，要勾選開放的功能：這個工具要用的是語音轉文字（Speech to Text）。也可以替每把 Key 設定額度上限。</li>
+                <li>完整的 Key 只會在剛建立時顯示一次，之後只看得到名稱和最後四碼。</li>
+              </ol>
+
+              <h3>預付儲值（Top Up）</h3>
+              <ul class="bullets">
+                <li>在 Developers settings 的 Top Up 儲值，最低 US$5（約 NT$165）；不用綁月訂閱，免費方案也能用。</li>
+                <li>還沒有付款方式時，會先要求你新增。可用信用卡、Apple Pay、Google Pay；不直接支援預付卡。</li>
+                <li>預付制沒有超額收費：餘額用完（且沒開自動儲值）時，服務會立刻暫停。預付額度 12 個月內有效。</li>
+                <li>沒開兩步驟驗證（2FA）時，每月購買金額有上限，免費方案是 US$100（約 NT$3,307）。</li>
+                <li>免費方案含 4.5 小時 Scribe 批次辨識；計費以秒為單位、沒有最低，價格不含稅。</li>
+              </ul>
+
+              <p class="dlg__warn"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>不要給任何人看你的 Key，也不要貼進 AI 對話或 GitHub；請 AI 引導你在本機的 .env 設定。</span></p>
+
+              <div class="dlg__src">
+                <p>官方來源（查證日期 2026-12-06）</p>
+                <ul class="links">
+                  <li><a href="https://elevenlabs.io/docs/help-center/technical/how-do-i-authorize-myself-using-an-api-key">怎麼用 API Key 授權（ElevenLabs 說明）</a></li>
+                  <li><a href="https://elevenlabs.io/docs/overview/administration/pay-as-you-go">預付額度 Pay As You Go（ElevenLabs 說明）</a></li>
+                  <li><a href="https://elevenlabs.io/pricing/api">API 價格頁與付款方式 FAQ</a></li>
+                </ul>
+              </div>
+            </div>
+          </dialog>
         </div>
       </li>
 
       <li class="step" id="step-3">
-        <div class="step__body">
-          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>把這段 prompt 貼給 AI</h3>
-          <p>打開你選的 AI 助手，把下面整段複製貼上、送出。</p>
+        <div class="step__rail" aria-hidden="true"></div>
+        <div class="step__body" id="prompt">
+          <h3 class="step__title">把這段 prompt 貼給 AI</h3>
+          <p>打開你選的 AI 助手，把下面整段貼上送出。它會先確認自己是哪一種 AI，再照對應的方式做。</p>
 
           <div class="code">
             <div class="code__bar">
-              <h4 id="install-prompt-h">安裝用 prompt</h4>
-              <button class="btn btn--primary copy" type="button" data-copy="install-prompt" aria-describedby="install-prompt-h"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>一鍵複製</span></button>
-              <span class="visually-hidden" role="status" aria-live="polite" data-copy-status="install-prompt"></span>
+              <p class="code__name" id="install-prompt-h">安裝用 prompt</p>
+              <span class="copy">
+                <button class="btn btn--primary copy__btn" type="button" data-copy="install-prompt" aria-describedby="install-prompt-h"><svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>一鍵複製</span></button>
+                <span class="copy__tip" role="status" data-copy-status="install-prompt"></span>
+              </span>
             </div>
 <pre><code id="install-prompt">我想在這台電腦安裝並使用 JPComedy，請使用這個 GitHub repository：
 https://github.com/allen365apple/JPComedy
 
+請先確認你現在是哪一種 AI 與使用模式，再照對應的方式做事（如果不確定，請先問我）：
+- ChatGPT／Codex：直接在 Codex 裡操作。
+- Claude／Claude Code：直接在 Claude Code 裡操作。
+- Gemini／Google Antigravity：請把 JPComedy 的資料夾當作專案（Local 模式）來操作；需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行；裝好後可用 agy models 確認我的帳號有哪些模型可用。
+
 請完整幫我完成以下事情，並用繁體中文一步一步引導我：
 1. 檢查這台電腦的環境，安裝 JPComedy 及它需要的工具與檔案。
 2. 教我如何申請 ElevenLabs 帳號與 API Key，並說明它的用途、方案和可能的費用。請不要要求我把 API Key 貼在這個對話裡，改為引導我在本機安全設定。
-3. 安裝完成後，簡單教我怎麼翻譯日文節目：我會提供影片網址或本機影片、節目或人物提示；請先檢查輸入，再告訴我可能使用的 AI 額度或費用，等我確認後才開始。
-4. 翻譯時請協助我完成下載或讀取影片、日文語音辨識、繁體中文翻譯、字幕整理，以及輸出字幕或完成影片。
-5. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
+3. 請先上你所屬廠商的官方網站（ChatGPT／Codex 看 OpenAI、Claude／Claude Code 看 Anthropic、Gemini／Antigravity 看 Google），查目前最新的模型清單與價格，不要憑記憶回答。然後推薦一個「夠新、適合翻譯日文節目、而且划算」的模型給我，說明大概費用（盡量換算成新台幣）、額度和取捨。等我同意後，才檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 並完成設定；如果 JPComedy 不支援那個模型或後端，請先告訴我原因和建議做法，不要自己亂改程式碼。
+4. 安裝完成後，簡單教我怎麼翻譯日文節目：我會提供影片網址或本機影片、節目或人物提示；請先檢查輸入，再告訴我可能使用的 AI 額度或費用，等我確認後才開始。
+5. 翻譯時請協助我完成下載或讀取影片、日文語音辨識、繁體中文翻譯、字幕整理，以及輸出字幕或完成影片。
+6. 如果遇到錯誤，請先用簡單中文解釋原因，再協助我繼續處理。
 
 每次要執行可能付費、下載檔案、修改設定或要求系統權限的操作，請先說明用途並等我確認。不要把我的 API Key、密碼或 cookies 顯示在對話、寫進 GitHub 或提交到公開檔案。</code></pre>
-            <noscript><p class="note">長按或選取上面的文字，就可以複製。</p></noscript>
-          </div>
-
-          <div class="code">
-            <div class="code__bar">
-              <h4 id="antigravity-prompt-h">Google Antigravity 補充句</h4>
-              <button class="btn copy" type="button" data-copy="antigravity-prompt" aria-describedby="antigravity-prompt-h"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>一鍵複製</span></button>
-              <span class="visually-hidden" role="status" aria-live="polite" data-copy-status="antigravity-prompt"></span>
-            </div>
-            <p class="note">只有用 Google Antigravity 的人需要：貼完上面那段，後面再補這一段。這段是作者建議的補充，尚未實測。</p>
-<pre><code id="antigravity-prompt">補充：我使用的是 Google Antigravity。請把 JPComedy 的資料夾當作專案（Local 模式）來操作。需要連網、安裝工具或在專案資料夾外執行的指令，請先說明用途，等我同意再執行。安裝完成後，請用 agy models 確認我的帳號有哪些模型可用，並檢查 JPComedy 的 .env 該怎麼設定 AGENT_*_MODEL 才能使用 Antigravity（gemini-agy 後端）；如果程式不支援我帳號上的模型名稱，請先告訴我原因和建議做法，不要自己亂改程式碼。</code></pre>
+            <noscript><p class="fine">長按或選取上面的文字，就可以複製。</p></noscript>
           </div>
 
           <p>之後照著 AI 的指示操作即可。第一次建議先用短片測試；ElevenLabs 的語音辨識和其他 AI 翻譯可能會消耗額度。</p>
@@ -285,8 +491,9 @@ https://github.com/allen365apple/JPComedy
       </li>
 
       <li class="step" id="step-4">
+        <div class="step__rail" aria-hidden="true"></div>
         <div class="step__body">
-          <h3 class="step__title"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg>開始翻譯</h3>
+          <h3 class="step__title">開始翻譯</h3>
           <p>安裝完成後，回到同一個對話，直接提供影片網址或本機影片，並補充節目、人物、固定譯名等提示。</p>
           <p>YouTube、Bilibili、AcFun 等網站能不能下載，取決於影片權限與 <code>yt-dlp</code> 支援。如果下載失敗，可以先用你有權取得的本機影片。</p>
         </div>
@@ -334,27 +541,18 @@ https://github.com/allen365apple/JPComedy
   </div>
 </section>
 
-<section class="section section--roomy" id="glossary">
-  <div class="container split">
-    <div class="head">
+<section class="section section--roomy" aria-label="漫才詞庫與版權提醒">
+  <div class="container pair">
+    <div class="pair__well" id="glossary">
       <h2>漫才詞庫</h2>
-    </div>
-    <div class="stack-lg">
-      <p class="lead">共用詞庫用來統一藝人、組合、節目和術語的譯名。網頁內已有操作方式；如果要新增或修改資料，請向柏文索取共用編輯密碼。</p>
+      <p>共用詞庫用來統一藝人、組合、節目和術語的譯名。網頁內已有操作方式；如果要新增或修改資料，請向柏文索取共用編輯密碼。</p>
       <div class="actions">
-        <a class="btn" href="https://allen365apple.github.io/JPComedy/">開啟漫才詞庫網頁</a>
-        <a class="btn" href="https://github.com/allen365apple/jpcomedy-glossary">詞庫 GitHub repo</a>
+        <a class="btn btn--card" href="https://allen365apple.github.io/JPComedy/">開啟漫才詞庫網頁</a>
+        <a class="btn btn--card" href="https://github.com/allen365apple/jpcomedy-glossary">詞庫 GitHub repo</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section section--roomy" id="rights">
-  <div class="container split">
-    <div class="head">
+    <div id="rights">
       <h2>版權與分享提醒</h2>
-    </div>
-    <div class="stack-lg">
       <p class="statement">AI 翻譯結果，請務必人工確認。</p>
       <ul class="bullets">
         <li>請尊重影片原作者、演出者與平台的版權。</li>
@@ -368,20 +566,21 @@ https://github.com/allen365apple/JPComedy
 
 </main>
 
-<footer class="foot">
+<footer class="foot torn">
+  <span class="torn__bg" aria-hidden="true"></span>
   <div class="container foot__in">
     <p class="foot__thanks">謝謝原作者 elishahung 的 <a href="https://github.com/elishahung/owarai-grillmaster">Owarai GrillMaster</a>。JPComedy 是 fork 之後，再加上翻譯日本綜藝、漫才和 Podcast 時需要的功能。</p>
-    <blockquote>
-      <p>希望透過這個工具，讓台灣漫才圈的大家更容易一起取得、攝取更多日本搞笑資源，在觀看、翻譯與討論中一起進步，也讓更多人認識日本搞笑。</p>
-      <cite>柏文，看我笑話工作室</cite>
-    </blockquote>
-    <div class="foot__cols">
+    <div class="foot__grid">
+      <blockquote>
+        <p>希望透過這個工具，讓台灣漫才圈的大家更容易一起取得、攝取更多日本搞笑資源，在觀看、翻譯與討論中一起進步，也讓更多人認識日本搞笑。</p>
+        <cite>柏文，看我笑話工作室</cite>
+      </blockquote>
       <div>
         <h2>專案</h2>
         <ul class="links">
           <li><a href="https://github.com/allen365apple/JPComedy">JPComedy 的 GitHub repo</a></li>
           <li><a href="https://allen365apple.github.io/JPComedy/">漫才詞庫網頁</a></li>
-          <li><a href="#top">回到頁首</a></li>
+          <li><a href="https://github.com/elishahung/owarai-grillmaster">原作者的 Owarai GrillMaster</a></li>
         </ul>
       </div>
       <div>
@@ -393,7 +592,8 @@ https://github.com/allen365apple/JPComedy
         </ul>
       </div>
     </div>
-    <p class="foot__meta">資料查證日期 2026-12-06。價格與方案會變動，請以各官方頁面為準。</p>
+    <p class="foot__mark" aria-hidden="true">JPComedy</p>
+    <p class="foot__meta">資料查證日期 2026-12-06。價格與方案會變動，請以各官方頁面為準。<a href="#top">回到頁首</a></p>
   </div>
 </footer>
 
