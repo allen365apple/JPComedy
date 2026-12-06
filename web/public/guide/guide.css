@@ -249,7 +249,7 @@ html:not(.js) .dlg:not([open]) .dlg__close { display: none; }
 .bullets li { position: relative; padding-inline-start: var(--space-lg); max-width: 65ch; }
 .bullets li::before { content: ""; position: absolute; inset-inline-start: var(--space-2xs); inset-block-start: 0.75em; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-ink); }
 
-/* step 2 opens with the ask: let the AI walk you through it */
+/* step 2 opens with the ask: let the AI walk you through it (layout only; no new colours) */
 .ask { display: grid; gap: var(--space-xs); }
 .ask__big { font-size: var(--text-fig); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; overflow-wrap: anywhere; }
 .ask__sub { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.6; max-width: 48ch; }
