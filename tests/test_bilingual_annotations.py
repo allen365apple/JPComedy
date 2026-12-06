@@ -207,7 +207,8 @@ class BurnInProfileTests(TempDirCase):
         self.assertEqual(styles["Style: Bottom"][18], "2")
         self.assertEqual(styles["Style: Above"][18], "2")
         dialogue = [l for l in text.splitlines() if l.startswith("Dialogue:")]
-        self.assertIn(",Above,", dialogue[0])
+        self.assertIn(",Above,,0,0,230,,", dialogue[0])  # event MarginV pins Above
+        self.assertIn(",Bottom,,0,0,52,,", dialogue[1])
         self.assertIn("\\N{\\rJA}どうもー、千鳥です", dialogue[0])
         self.assertTrue(dialogue[-1].startswith("Dialogue: 1,") and ",Note," in dialogue[-1])
 

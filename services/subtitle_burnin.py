@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 19:15（台北時間）
+# 最後更新：2026-12-06 21:10（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：黑底大字版面支援中日雙語（日文約 50% 置於下方）、上方文化譯註，以及用 OCR 下方字卡自動決定 Above 時段。
 """Render opaque-background Traditional Chinese subtitles into a video."""
@@ -210,11 +210,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             style = "Above"
         text = _escape_ass_text(event.text)
         ja_text = (ja_by_timecode or {}).get(event.timecode)
+        margin_v = 0
         if ja_text:
             text += "\\N{\\rJA}" + _escape_ass_text(ja_text)
+            # libass lays out with the margins of the style active at the end
+            # of the event (JA after the reset); pin the event-level MarginV
+            # so Above/Bottom placement still applies to the pair.
+            margin_v = above_margin_v if style == "Above" else bottom_margin_v
         dialogues.append(
             f"Dialogue: 0,{_ass_time(event.start)},{_ass_time(event.end)},"
-            f"{style},,0,0,0,,{text}"
+            f"{style},,0,0,{margin_v},,{text}"
         )
     for note in notes or []:
         dialogues.append(
