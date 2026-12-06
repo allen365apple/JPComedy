@@ -11,9 +11,9 @@ description: >-
   model.
 ---
 <!--
-最後更新：2026-12-06 17:54（台北時間）
+最後更新：2026-12-06 18:12（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
-修改摘要：把文化譯註階段加入會開啟 web_search 的 agent 階段清單。
+修改摘要：新增 model_catalog（模型目錄、Neon→Hydrogen 退回、模型不存在錯誤）說明，更新 agy effort 對照。
 -->
 
 # Unified inference layer (`services/inference/`)
@@ -64,9 +64,31 @@ Design rules baked into this layer — preserve them:
 - **Reasoning effort is repo-normalized**: callers pass
   `reasoning_effort` as low/medium/high/extra. Backend wrappers map that to
   their real values: Codex and Claude use `xhigh` for repo-level `extra`;
-  Gemini API and gemini-agy have no extra-high value and clamp `extra` to
-  `HIGH` / `High`; gemini-cli exposes no separate effort flag, so only the
-  model id is passed to that CLI.
+  gemini-agy uses `XHigh` where the catalog lists it (Neon/Hydrogen) and
+  clamps to `High` otherwise (Carbon); the Gemini API SDK enum has no XHIGH
+  yet, so gemini-api clamps `extra` to `HIGH`; gemini-cli exposes no separate
+  effort flag, so only the model id is passed to that CLI.
+- **Model ids come from `model_catalog.py`, not backend files.** It holds the
+  per-provider defaults (`DEFAULT_GEMINI_MODEL` = `gemini-4-neon`; Codex /
+  Claude defaults unchanged), agy display names + effort labels
+  (`agy_model_label`), gemini-api prices (`calculate_cost` reads
+  `entry.pricing`; no cache price → cached tokens billed at input rate),
+  official docs links, `VERIFIED_ON`, and `FALLBACK_CHAINS`. Legacy ids
+  (`gemini-3.5-flash`, `gemini-3.1-pro`, …) stay resolvable, marked `legacy`.
+  `settings.py` repeats the Gemini default as a literal (importing this
+  package from settings is circular); a test keeps them equal.
+- **Model plan + fallback live in `run_inference`** (wrapping `_dispatch`). A
+  model the user set in `.env` (`settings.model_fields_set` + same
+  backend/model) is *pinned*: run as-is, never swapped. An unpinned model with
+  a fallback chain is checked against the local `agy models` listing
+  (gemini-agy only, cached per process, `ENABLE_LOCAL_MODEL_PROBE`); missing
+  → switch with a warning. If a backend error matches the narrow
+  model-unavailable patterns (`is_model_unavailable_error`, e.g. free-tier
+  `limit: 0`, "model … does not exist"), an unpinned call retries the next
+  fallback; otherwise `ModelUnavailableError` names the `AGENT_*_MODEL` key
+  and the official model list. Generic/quota/schema errors are never
+  retried. `GEMINI_MODEL_FALLBACKS` overrides the chain (empty = off). Never
+  add probes that call a cloud model API.
 
 Backend runtime gotchas:
 
@@ -107,5 +129,9 @@ them.
 ## Where to make a change
 
 - New backend → add to `Backend` + capability sets in `base.py`, a `run_*`
-  backend file, dispatch in `run_inference` (`__init__.py`).
+  backend file, dispatch in `_dispatch` (`__init__.py`), and its provider in
+  `model_catalog.BACKEND_PROVIDER`.
+- New/renamed model, price change, or new default → `model_catalog.py` only,
+  after checking official docs **and the user agreeing** (see AGENTS.md
+  "Model selection"); update `tests/test_model_catalog.py`.
 - Test patterns for mocking backends live in `tests/test_inference.py`.

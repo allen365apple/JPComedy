@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：路由測試的範例模型改為 Gemini 4 Neon／Hydrogen。
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -175,10 +178,10 @@ class RunInferenceDispatchTests(unittest.TestCase):
                 prompt="hi",
                 system_prompt="SYS",
                 schema=_Demo,
-                model="gemini-3.1-pro-preview",
+                model="gemini-4-neon",
             )
         self.assertIs(result, sentinel)
-        self.assertEqual(m.call_args.kwargs["model"], "gemini-3.1-pro-preview")
+        self.assertEqual(m.call_args.kwargs["model"], "gemini-4-neon")
         self.assertEqual(m.call_args.kwargs["system_prompt"], "SYS")
         self.assertIs(m.call_args.kwargs["schema"], _Demo)
 
@@ -193,7 +196,7 @@ class RunInferenceDispatchTests(unittest.TestCase):
                 system_prompt="SYS",
                 images=[Path("f.jpg")],
                 audio=[Path("a.ogg")],
-                model="gemini-3-flash-preview",
+                model="gemini-4-hydrogen",
             )
         self.assertEqual(result.text, "raw srt")
         self.assertEqual(result.requests, 3)
@@ -213,7 +216,7 @@ class RunInferenceDispatchTests(unittest.TestCase):
                 prompt="user",
                 system_prompt="SYS",
                 images=[Path("f.jpg")],
-                model="gemini-3.5-flash",
+                model="gemini-4-hydrogen",
                 reasoning_effort="low",
             )
         self.assertEqual(result.text, "agy out")
@@ -222,7 +225,7 @@ class RunInferenceDispatchTests(unittest.TestCase):
         # never passed (the wrapper maps model/effort to agy's --model string).
         self.assertEqual(m.call_args.args[0], "SYS\n\nuser")
         self.assertEqual(m.call_args.kwargs["images"], [Path("f.jpg")])
-        self.assertEqual(m.call_args.kwargs["model"], "gemini-3.5-flash")
+        self.assertEqual(m.call_args.kwargs["model"], "gemini-4-hydrogen")
         self.assertEqual(m.call_args.kwargs["reasoning_effort"], "low")
 
         # Audio to gemini-agy is rejected before any backend call.

@@ -13,9 +13,9 @@ description: >-
   postprocess-and-packaging.
 ---
 <!--
-最後更新：2026-12-06 17:54（台北時間）
+最後更新：2026-12-06 18:12（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
-修改摘要：新增 ANNOTATED 階段、ASR 後端／清理、OCR 線索快取、finalize 後報告、restyle 與新設定說明。
+修改摘要：記錄 Gemini 預設改為 gemini-4-neon、模型目錄與 GEMINI_MODEL_FALLBACKS／ENABLE_LOCAL_MODEL_PROBE 設定。
 -->
 
 # Owarai GrillMaster — Architecture
@@ -235,6 +235,13 @@ Pydantic-settings, loaded from `.env`. Notable patterns:
   `ModelSpecField` annotation uses `NoDecode` so pydantic-settings doesn't
   JSON-decode the shorthand string — any new spec-shaped field needs the same
   annotation.
+- **Model defaults** come from `services/inference/model_catalog.py`
+  (pre-pass/chunk default `gemini-cli/gemini-4-neon`; post-process/common stay
+  Codex). A value the user sets in `.env` is pinned and never swapped; only
+  defaults fall back (Neon → Hydrogen) — see **inference-layer**.
+  `GEMINI_MODEL_FALLBACKS` (comma list; empty disables) and
+  `ENABLE_LOCAL_MODEL_PROBE` (local `agy models` only) tune that. Agents must
+  follow AGENTS.md "Model selection" before suggesting model changes.
 - `AGENT_GEMINI_API_KEY` is required **only** when a stage uses `gemini-api`.
 - `AGENT_GEMINI_GCP_PROJECT` is optional and applies **only** to `gemini-cli`
   (see **inference-layer** for the env handling).

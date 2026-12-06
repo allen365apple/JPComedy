@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：Codex 預設模型改由 model_catalog 提供（值不變，仍為 gpt-5.6-sol）。
 """Subprocess wrapper for the Codex CLI."""
 
 from __future__ import annotations
@@ -10,6 +13,7 @@ from pathlib import Path
 from loguru import logger
 
 from .base import DEFAULT_TIMEOUT_SECS, InferenceError, run_cli
+from .model_catalog import DEFAULT_CODEX_MODEL
 
 
 class CodexInvocationError(InferenceError):
@@ -21,7 +25,7 @@ class CodexNotInstalledError(CodexInvocationError):
 
 
 # Codex model / reasoning effort used when a caller does not pass them.
-_DEFAULT_MODEL = "gpt-5.6-sol"
+_DEFAULT_MODEL = DEFAULT_CODEX_MODEL  # see model_catalog; AGENT_*_MODEL overrides
 _DEFAULT_REASONING_EFFORT = "medium"
 _CODEX_REASONING_EFFORT_BY_EFFORT = {
     "low": "low",

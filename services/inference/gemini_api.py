@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：價目改讀 model_catalog（新增 Gemini 4 Neon／Hydrogen 等官方價），不再在此寫死。
 """Gemini genai-SDK backend: native schema, audio + image input, metered cost.
 
 The genai SDK enforces a response schema natively (``response_json_schema``),
@@ -17,6 +20,7 @@ from pydantic import BaseModel
 
 from settings import settings
 from .base import DEFAULT_TIMEOUT_SECS, InferenceError
+from .model_catalog import get_entry
 from .result import InferenceResult
 
 
@@ -41,52 +45,29 @@ def _api_client() -> genai.Client:
     return _client
 
 
-class _ModelCost(BaseModel):
-    input: float
-    cache_hit: float
-    output: float
-
-
-# Per-1M-token pricing (USD). Maintainer-curated.
-_PRICING: dict[str, _ModelCost] = {
-    # As below, use the higher audio rates for aggregate input/cache tokens.
-    "gemini-3.1-flash-lite": _ModelCost(
-        input=0.50, cache_hit=0.05, output=1.50
-    ),
-    # 2.5 Flash prices audio input above text/image input. The current cost
-    # result only exposes aggregate prompt tokens, so use the higher audio rate
-    # for every input token to keep the local budget ledger conservative.
-    "gemini-2.5-flash": _ModelCost(
-        input=1.00, cache_hit=0.10, output=2.50
-    ),
-    "gemini-3.5-flash": _ModelCost(
-        input=1.50, cache_hit=0.15, output=9.00
-    ),
-    "gemini-3.1-flash-lite-preview": _ModelCost(
-        input=0.25, cache_hit=0.025, output=1.50
-    ),
-    "gemini-3-flash-preview": _ModelCost(
-        input=0.50, cache_hit=0.10, output=3.00
-    ),
-    "gemini-3.1-pro-preview": _ModelCost(
-        input=2.00, cache_hit=0.20, output=12.00
-    ),
-}
-
-
 def calculate_cost(
     usage_metadata: "genai.types.GenerateContentResponseUsageMetadata | None",
     model_name: str,
 ) -> float:
-    """Compute USD cost from a response's token usage."""
+    """Compute USD cost from a response's token usage.
+
+    Per-1M-token prices come from ``model_catalog`` (maintainer-curated from
+    the official pricing pages). Models without a recorded cache price bill
+    cached tokens at the input rate, keeping the budget ledger conservative.
+    """
     if usage_metadata is None:
         logger.warning("Usage metadata is None")
         return 0.0
-    if model_name not in _PRICING:
-        logger.warning(f"Unknown model: {model_name}")
+    entry = get_entry(model_name)
+    if entry is None or entry.pricing is None:
+        logger.warning(
+            f"No price recorded for model {model_name!r} in model_catalog; "
+            "cost logged as 0"
+        )
         return 0.0
 
-    p = _PRICING[model_name]
+    p = entry.pricing
+    cache_rate = p.cache_hit if p.cache_hit is not None else p.input
     total_prompt = usage_metadata.prompt_token_count or 0
     cached_tokens = usage_metadata.cached_content_token_count or 0
     output_tokens = usage_metadata.candidates_token_count or 0
@@ -97,7 +78,7 @@ def calculate_cost(
 
     # Thinking tokens are priced the same as output tokens.
     cost_input = (actual_input_tokens / 1_000_000) * p.input
-    cost_cache = (cached_tokens / 1_000_000) * p.cache_hit
+    cost_cache = (cached_tokens / 1_000_000) * cache_rate
     cost_output = (output_tokens / 1_000_000) * p.output
     cost_thinking = (thinking_tokens / 1_000_000) * p.output
     total_cost = cost_input + cost_cache + cost_output + cost_thinking
@@ -141,8 +122,9 @@ def resolve_gemini_thinking_level(
 ) -> "genai.types.ThinkingLevel":
     """Map the repo effort enum to Gemini's SDK enum.
 
-    The SDK currently exposes LOW/MEDIUM/HIGH/MINIMAL; the repo's "extra" has
-    no Gemini API equivalent, so it intentionally clamps to HIGH.
+    The installed SDK exposes LOW/MEDIUM/HIGH/MINIMAL only. Gemini 4 Neon /
+    Hydrogen document an ``xhigh`` thinking level, but until the SDK enum has
+    it the repo's "extra" intentionally clamps to HIGH.
     """
     effort = reasoning_effort.strip().lower()
     level_name = _THINKING_LEVEL_BY_EFFORT.get(effort)

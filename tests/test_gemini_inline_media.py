@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：範例模型改為 gemini-4-neon。
 import shutil
 import unittest
 import uuid
@@ -85,7 +88,7 @@ class GeminiApiInlineMediaTests(unittest.TestCase):
                 images=[frame_path],
                 audio=[audio_path],
                 schema=PrePassResult,
-                model="gemini-3.1-pro-preview",
+                model="gemini-4-neon",
             )
 
         self.assertEqual(io.cost, 0.0)  # usage_metadata None -> 0

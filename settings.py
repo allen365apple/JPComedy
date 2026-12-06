@@ -1,6 +1,6 @@
-# 最後更新：2026-12-06 17:54（台北時間）
+# 最後更新：2026-12-06 18:12（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
-# 修改摘要：新增雙語字幕、文化譯註、畫面 OCR、詞庫候選、QA 報告、ASR 過濾與 Whisper 備援設定。
+# 修改摘要：Gemini 預設改為 gemini-4-neon（對應模型目錄），新增 GEMINI_MODEL_FALLBACKS 與 ENABLE_LOCAL_MODEL_PROBE 設定。
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -15,7 +15,7 @@ class ModelSpec(BaseModel):
 
     Written in env/config as ``"backend/model"`` or ``"backend/model/effort"``
     (effort is one of low/medium/high/extra, default high) — e.g.
-    ``"gemini-api/gemini-3-flash-preview"`` or ``"codex/gpt-5.5/medium"``. The
+    ``"gemini-api/gemini-4-neon"`` or ``"codex/gpt-5.6-sol/medium"``. The
     split happens here so call sites just read ``.backend``, ``.model``, and
     ``.reasoning_effort``.
     """
@@ -120,13 +120,18 @@ class Settings(BaseSettings):
         description="Optional Google Cloud project ID injected as GOOGLE_CLOUD_PROJECT for the gemini-cli subprocess only.",
     )
 
+    # Gemini defaults must equal model_catalog.DEFAULT_GEMINI_MODEL (a literal
+    # here: importing services.inference from settings would be circular;
+    # tests/test_model_catalog.py enforces the match). When a stage keeps this
+    # default (not set in .env) and the account lacks Neon, run_inference falls
+    # back along GEMINI_MODEL_FALLBACKS (default: gemini-4-hydrogen).
     agent_prepass_model: ModelSpecField = Field(
-        default="gemini-cli/gemini-3.1-pro-preview",
+        default="gemini-cli/gemini-4-neon",
         description="Pre-pass spec as 'backend/model[/effort]'. Backend: 'gemini-api', 'gemini-cli', 'gemini-agy', 'claude', or 'codex'.",
     )
 
     agent_chunk_model: ModelSpecField = Field(
-        default="gemini-cli/gemini-3.1-pro-preview",
+        default="gemini-cli/gemini-4-neon",
         description="Chunk translation spec as 'backend/model[/effort]'. Backend: 'gemini-api', 'gemini-cli', 'gemini-agy', 'claude', or 'codex'.",
     )
 
@@ -138,6 +143,15 @@ class Settings(BaseSettings):
     agent_common_model: ModelSpecField = Field(
         default="codex/gpt-5.5/medium",
         description="Spec for lightweight utility agents (chunk structural fix + broadcast-date research) as 'backend/model[/effort]'. Backend: 'codex', 'claude', 'gemini-cli', or 'gemini-agy'. Cover generation is always Codex (image generation) but reuses this effort.",
+    )
+
+    gemini_model_fallbacks: str | None = Field(
+        default=None,
+        description="Comma-separated fallback order tried when the default Gemini model (gemini-4-neon) is unavailable and the stage did not pin a model in .env. Unset = catalog default (gemini-4-hydrogen); empty string = no fallback.",
+    )
+    enable_local_model_probe: bool = Field(
+        default=True,
+        description="Before using a default (non-pinned) model with a fallback chain, ask the local `agy models` CLI which models the account offers. Never calls a cloud model API.",
     )
 
     video_frame_max_side: int = Field(

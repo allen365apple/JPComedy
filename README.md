@@ -1,7 +1,7 @@
 <!--
-最後更新：2026-12-06 18:24（台北時間）
+最後更新：2026-12-06 18:25（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）；先前：網站小柏（Claude Code Opus 5.5 協助）
-修改摘要：保留網站小柏改版的教學頁／價格／合併安裝 prompt，並加上「新功能與進階選項」段落。
+修改摘要：保留網站小柏改版的教學頁／價格／合併安裝 prompt；加上「新功能與進階選項」，並說明模型目錄與 Neon→Hydrogen 自動退回。
 -->
 # JPComedy｜把日本搞笑影片翻成繁體中文字幕
 
@@ -148,6 +148,8 @@ API Key、密碼、cookies 和私人影片不要貼進 AI 對話，也不要提�
 ## 新功能與進階選項
 
 以下功能都可以用 `.env` 設定開關；括號內是預設值。要只在某一次執行開啟，也可以加在指令後面（例如 `--bilingual`、`--annotate`）。
+
+模型名稱集中在 `services/inference/model_catalog.py`：Gemini 預設是 `gemini-4-neon`，帳號或方案沒有 Neon 時，`.env` 沒指定模型的階段會自動改用 `gemini-4-hydrogen` 並在紀錄說明原因；你在 `.env` 的 `AGENT_*_MODEL` 寫明的模型一律照用，不會被替換。
 
 ### 中日雙語字幕（預設：關，`SUBTITLE_LAYOUT=mono`）
 

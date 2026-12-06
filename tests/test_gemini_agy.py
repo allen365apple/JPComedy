@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：agy 測試改用 Gemini 4 Neon／Hydrogen／Carbon，並保留舊 id 相容測試。
 import os
 import shutil
 import unittest
@@ -22,30 +25,56 @@ from services.inference.gemini_agy import (
 class ResolveAgyModelTests(unittest.TestCase):
     def test_maps_id_and_effort_to_display_name(self):
         self.assertEqual(
-            resolve_agy_model("gemini-3.5-flash", "high"),
-            "Gemini 3.5 Flash (High)",
+            resolve_agy_model("gemini-4-neon", "high"),
+            "Gemini 4 Neon (High)",
         )
         self.assertEqual(
-            resolve_agy_model("gemini-3.1-pro", "low"),
-            "Gemini 3.1 Pro (Low)",
+            resolve_agy_model("gemini-4-hydrogen", "low"),
+            "Gemini 4 Hydrogen (Low)",
+        )
+        self.assertEqual(
+            resolve_agy_model("gemini-4-carbon", "medium"),
+            "Gemini 4 Carbon (Medium)",
+        )
+
+    def test_extra_maps_to_xhigh_and_clamps_where_missing(self):
+        self.assertEqual(
+            resolve_agy_model("gemini-4-neon", "extra"),
+            "Gemini 4 Neon (XHigh)",
+        )
+        self.assertEqual(
+            resolve_agy_model("gemini-4-hydrogen", "extra"),
+            "Gemini 4 Hydrogen (XHigh)",
+        )
+        # agy lists Carbon with Low/Medium/High only.
+        self.assertEqual(
+            resolve_agy_model("gemini-4-carbon", "extra"),
+            "Gemini 4 Carbon (High)",
+        )
+
+    def test_case_insensitive_inputs(self):
+        self.assertEqual(
+            resolve_agy_model("Gemini-4-Neon", "HIGH"),
+            "Gemini 4 Neon (High)",
+        )
+
+    def test_legacy_ids_still_resolve(self):
+        self.assertEqual(
+            resolve_agy_model("gemini-3.5-flash", "high"),
+            "Gemini 3.5 Flash (High)",
         )
         self.assertEqual(
             resolve_agy_model("gemini-3.1-pro", "extra"),
             "Gemini 3.1 Pro (High)",
         )
 
-    def test_case_insensitive_inputs(self):
-        self.assertEqual(
-            resolve_agy_model("Gemini-3.5-Flash", "HIGH"),
-            "Gemini 3.5 Flash (High)",
-        )
-
     def test_unknown_model_raises(self):
-        with self.assertRaises(GeminiAgyError):
+        with self.assertRaises(GeminiAgyError) as ctx:
             resolve_agy_model("gpt-5.5", "high")
+        self.assertIn("gemini-4-neon", str(ctx.exception))
 
     def test_effort_not_offered_for_model_raises(self):
-        # agy exposes only Low/High for Gemini 3.1 Pro, not Medium.
+        # agy exposes only Low/High for legacy Gemini 3.1 Pro, not Medium.
         with self.assertRaises(GeminiAgyError):
             resolve_agy_model("gemini-3.1-pro", "medium")
 
@@ -94,7 +123,7 @@ class RunGeminiAgyTests(unittest.TestCase):
     def test_not_installed(self):
         with patch.object(agy_mod.shutil, "which", return_value=None):
             with self.assertRaises(GeminiAgyNotInstalledError):
-                run_gemini_agy("hi", model="gemini-3.5-flash")
+                run_gemini_agy("hi", model="gemini-4-neon")
 
     def test_success_builds_argv_and_stages_prompt(self):
         self._patch_which()
@@ -113,7 +142,7 @@ class RunGeminiAgyTests(unittest.TestCase):
         with patch.object(agy_mod, "_run_under_pty", side_effect=fake_pty):
             out = run_gemini_agy(
                 "the full prompt",
-                model="gemini-3.5-flash",
+                model="gemini-4-neon",
                 reasoning_effort="high",
             )
 
@@ -124,8 +153,8 @@ class RunGeminiAgyTests(unittest.TestCase):
         self.assertIn("--print", argv)
         self.assertIn("--model", argv)
         # The id form is mapped to agy's exact display string.
-        self.assertIn("Gemini 3.5 Flash (High)", argv)
-        self.assertNotIn("gemini-3.5-flash", argv)
+        self.assertIn("Gemini 4 Neon (High)", argv)
+        self.assertNotIn("gemini-4-neon", argv)
         self.assertIn("--dangerously-skip-permissions", argv)
         # Workspace + repo root are added as accessible roots.
         add_dir_count = sum(1 for a in argv if a == "--add-dir")
@@ -152,7 +181,7 @@ class RunGeminiAgyTests(unittest.TestCase):
             return "<<<AGY_BEGIN>>>ok<<<AGY_END>>>"
 
         with patch.object(agy_mod, "_run_under_pty", side_effect=fake_pty):
-            run_gemini_agy("p", model="gemini-3.5-flash", images=[frame])
+            run_gemini_agy("p", model="gemini-4-neon", images=[frame])
 
         bootstrap = captured["argv"][2]
         # Image staged as NN_<name> and attached via @<abs path>, not "open this".
@@ -172,7 +201,7 @@ class RunGeminiAgyTests(unittest.TestCase):
             patch.dict(os.environ, {"GEMINI_API_KEY": "paid"}, clear=False),
             patch.object(agy_mod, "_run_under_pty", side_effect=fake_pty),
         ):
-            run_gemini_agy("p", model="gemini-3.5-flash")
+            run_gemini_agy("p", model="gemini-4-neon")
         self.assertNotIn("GEMINI_API_KEY", captured["env"])
 
     def test_image_size_guard(self):
@@ -182,12 +211,12 @@ class RunGeminiAgyTests(unittest.TestCase):
         big.write_bytes(b"x" * 16)
         with patch.object(agy_mod, "_MAX_MEDIA_FILE_MB", 0):
             with self.assertRaises(GeminiAgyError):
-                run_gemini_agy("p", model="gemini-3.5-flash", images=[big])
+                run_gemini_agy("p", model="gemini-4-neon", images=[big])
 
     def test_missing_image_raises(self):
         self._patch_which()
         with self.assertRaises(GeminiAgyError):
-            run_gemini_agy("p", model="gemini-3.5-flash", images=[Path("does_not_exist.jpg")])
+            run_gemini_agy("p", model="gemini-4-neon", images=[Path("does_not_exist.jpg")])
 
     def test_quota_text_classified(self):
         self._patch_which()
@@ -197,7 +226,7 @@ class RunGeminiAgyTests(unittest.TestCase):
 
         with patch.object(agy_mod, "_run_under_pty", side_effect=fake_pty):
             with self.assertRaises(GeminiAgyQuotaError):
-                run_gemini_agy("p", model="gemini-3.5-flash")
+                run_gemini_agy("p", model="gemini-4-neon")
 
     def test_empty_output_raises(self):
         self._patch_which()
@@ -207,7 +236,7 @@ class RunGeminiAgyTests(unittest.TestCase):
 
         with patch.object(agy_mod, "_run_under_pty", side_effect=fake_pty):
             with self.assertRaises(GeminiAgyError):
-                run_gemini_agy("p", model="gemini-3.5-flash")
+                run_gemini_agy("p", model="gemini-4-neon")
 
 
 if __name__ == "__main__":

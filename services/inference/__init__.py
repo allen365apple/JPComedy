@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：run_inference 依模型目錄處理預設模型的 Neon→Hydrogen 自動退回與「模型不存在」清楚錯誤。
 """Unified model-inference layer.
 
 `run_inference` is the single entry point; it dispatches to a concrete backend
@@ -55,6 +58,7 @@ from .gemini_agy import (
     GeminiAgyQuotaError,
     run_gemini_agy,
 )
+from . import model_catalog
 
 __all__ = [
     "Backend",
@@ -84,7 +88,61 @@ __all__ = [
     "GeminiAgyError",
     "GeminiAgyNotInstalledError",
     "GeminiAgyQuotaError",
+    "ModelUnavailableError",
 ]
+
+
+class ModelUnavailableError(InferenceError):
+    """The configured model id cannot be used on this backend/account.
+
+    The message names the ``AGENT_*_MODEL`` key(s) to edit and links the
+    provider's official model list.
+    """
+
+
+_STAGE_SPEC_ENV_KEYS = {
+    "agent_prepass_model": "AGENT_PREPASS_MODEL",
+    "agent_chunk_model": "AGENT_CHUNK_MODEL",
+    "agent_postprocess_model": "AGENT_POSTPROCESS_MODEL",
+    "agent_common_model": "AGENT_COMMON_MODEL",
+}
+
+
+def _stage_specs() -> dict[str, object]:
+    from settings import settings
+
+    return {
+        env: getattr(settings, name) for name, env in _STAGE_SPEC_ENV_KEYS.items()
+    }
+
+
+def _is_user_pinned(backend: Backend, model: str | None) -> bool:
+    """True when the user explicitly configured this backend/model in .env
+    (or Settings kwargs). Explicit choices are never swapped by fallback."""
+    from settings import settings
+
+    explicit = settings.model_fields_set
+    for name in _STAGE_SPEC_ENV_KEYS:
+        spec = getattr(settings, name)
+        if (
+            name in explicit
+            and spec.backend == backend.value
+            and spec.model == model
+        ):
+            return True
+    return False
+
+
+def _plan_model(backend: Backend, model: str | None) -> model_catalog.ModelPlan:
+    from settings import settings
+
+    return model_catalog.plan_model(
+        backend.value,
+        model,
+        pinned=_is_user_pinned(backend, model),
+        fallback_override=settings.gemini_model_fallbacks,
+        probe=settings.enable_local_model_probe,
+    )
 
 
 @contextmanager
@@ -97,7 +155,7 @@ def _working_dir(cwd: Path | None):
             yield Path(tmp)
 
 
-def run_inference(
+def _dispatch(
     *,
     backend: Backend,
     prompt: str,
@@ -112,12 +170,7 @@ def run_inference(
     timeout: int | None = None,
     web_search: bool = False,
 ) -> InferenceResult:
-    """Run `prompt` through `backend`, returning an `InferenceResult`.
-
-    ``web_search=True`` ensures the backend's built-in web tools are enabled
-    for this call (agent backends only): codex gets ``tools.web_search=true``,
-    gemini-cli gets the web tools allow-listed in its policy, and
-    claude/gemini-agy already expose them under their permission bypass.
+    """One backend call with an already-resolved model (see `run_inference`).
 
     Two shapes only:
 
@@ -132,7 +185,6 @@ def run_inference(
     See `services.inference.base` for the full contract. When `schema` is given
     the result `.text` is guaranteed-parseable JSON for that model.
     """
-    backend = Backend(backend)
 
     if audio and not backend_supports_audio(backend):
         raise UnsupportedMediaError(
@@ -224,6 +276,80 @@ def run_inference(
                     base_prompt=full_prompt + schema_instruction(schema),
                 )
         result = InferenceResult(text=text, cost=0.0, requests=requests)
+
+    return result
+
+
+def run_inference(
+    *,
+    backend: Backend,
+    prompt: str,
+    system_prompt: str | None = None,
+    cwd: Path | None = None,
+    images: list[Path] | None = None,
+    audio: list[Path] | None = None,
+    schema: type[BaseModel] | None = None,
+    model: str | None = None,
+    reasoning_effort: str = "high",
+    output_last_message_path: Path | None = None,
+    timeout: int | None = None,
+    web_search: bool = False,
+) -> InferenceResult:
+    """Run `prompt` through `backend`, returning an `InferenceResult`.
+
+    ``web_search=True`` ensures the backend's built-in web tools are enabled
+    for this call (agent backends only): codex gets ``tools.web_search=true``,
+    gemini-cli gets the web tools allow-listed in its policy, and
+    claude/gemini-agy already expose them under their permission bypass.
+
+    Model selection goes through ``model_catalog``: a model the user pinned
+    in ``.env`` runs as-is; a repo default with a fallback chain (Neon ->
+    Hydrogen) is switched when the local ``agy models`` probe lacks it, or
+    retried on the next fallback when the backend reports the model as
+    unavailable. A model-unavailable failure with no fallback left raises
+    ``ModelUnavailableError`` naming the ``AGENT_*_MODEL`` key to edit.
+    """
+    backend = Backend(backend)
+    plan = _plan_model(backend, model)
+    current = plan.model
+    remaining = list(plan.fallbacks)
+    while True:
+        try:
+            result = _dispatch(
+                backend=backend,
+                prompt=prompt,
+                system_prompt=system_prompt,
+                cwd=cwd,
+                images=images,
+                audio=audio,
+                schema=schema,
+                model=current,
+                reasoning_effort=reasoning_effort,
+                output_last_message_path=output_last_message_path,
+                timeout=timeout,
+                web_search=web_search,
+            )
+            break
+        except (UnsupportedMediaError, SchemaValidationError):
+            raise
+        except Exception as exc:
+            if current is None or not model_catalog.is_model_unavailable_error(exc):
+                raise
+            if remaining and not plan.pinned:
+                nxt = remaining.pop(0)
+                logger.warning(
+                    model_catalog.fallback_notice(
+                        backend.value, current, nxt, f"後端回報模型不可用（{str(exc)[-200:]}）"
+                    )
+                )
+                current = nxt
+                continue
+            keys = model_catalog.env_keys_for(backend.value, model, _stage_specs())
+            raise ModelUnavailableError(
+                model_catalog.model_unavailable_message(
+                    backend.value, current, keys, str(exc)
+                )
+            ) from exc
 
     # ONE final-message log site for every backend. Each backend's only job is
     # `prompt -> text`; logging (with middle-truncation so large SRT/JSON output

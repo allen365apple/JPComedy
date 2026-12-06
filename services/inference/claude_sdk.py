@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：Claude 預設模型改由 model_catalog 提供（值不變，仍為 claude-opus-4-8）。
 """Claude Agent SDK backend — a drop-in peer of `run_codex_exec`.
 
 Maps the Codex CLI contract onto `claude_agent_sdk.query`:
@@ -26,6 +29,7 @@ from .base import (
     InferenceError,
     InferenceNotInstalledError,
 )
+from .model_catalog import DEFAULT_CLAUDE_MODEL
 
 
 class ClaudeSDKExecError(InferenceError):
@@ -56,7 +60,7 @@ _IMAGE_MEDIA_TYPES = {
 }
 
 # Claude model / reasoning effort used when a caller does not pass them.
-_DEFAULT_MODEL = "claude-opus-4-8"
+_DEFAULT_MODEL = DEFAULT_CLAUDE_MODEL  # see model_catalog; AGENT_*_MODEL overrides
 _DEFAULT_REASONING_EFFORT = "high"
 _CLAUDE_REASONING_EFFORT_BY_EFFORT = {
     "low": "low",

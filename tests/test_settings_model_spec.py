@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：Gemini 範例模型改為 gemini-4-hydrogen。
 import unittest
 
 from settings import ModelSpec, Settings
@@ -13,9 +16,9 @@ class ModelSpecParseTests(unittest.TestCase):
         self.assertEqual(s.agent_chunk_model.reasoning_effort, "low")
 
     def test_missing_effort_defaults_to_high(self):
-        s = Settings(agent_chunk_model="gemini-api/gemini-3-flash-preview")
+        s = Settings(agent_chunk_model="gemini-api/gemini-4-hydrogen")
         self.assertEqual(s.agent_chunk_model.backend, "gemini-api")
-        self.assertEqual(s.agent_chunk_model.model, "gemini-3-flash-preview")
+        self.assertEqual(s.agent_chunk_model.model, "gemini-4-hydrogen")
         self.assertEqual(s.agent_chunk_model.reasoning_effort, "high")
 
     def test_trailing_slash_defaults_to_high(self):

@@ -1,3 +1,6 @@
+# 最後更新：2026-12-06 18:12（台北時間）
+# 誰幫忙的：看笑小柏（Claude Code Opus）
+# 修改摘要：agy 模型對照改由 model_catalog 提供（支援 Gemini 4 Neon／Hydrogen／Carbon 與 XHigh），不再寫死兩個舊模型。
 """Subprocess wrapper for the Antigravity CLI (``agy``).
 
 A pure ``text + 0..N images -> text`` wrapper, sibling to ``gemini_cli``. Auth
@@ -39,6 +42,7 @@ from .base import (
     InferenceError,
     InferenceNotInstalledError,
 )
+from .model_catalog import UnknownAgyModelError, agy_model_label
 
 # Hardcoded per-file size guard for staged images, mirroring gemini_cli.
 _MAX_MEDIA_FILE_MB = 20
@@ -63,26 +67,11 @@ _BEGIN_MARKER = "<<<AGY_BEGIN>>>"
 _END_MARKER = "<<<AGY_END>>>"
 
 # agy bakes the reasoning effort into the model name (it has no separate effort
-# flag), and its --model value is the exact display string `agy models` prints.
-# To keep this backend's config consistent with gemini-api / gemini-cli (which
-# take ID-form models like "gemini-3.1-pro" plus a low/medium/high/extra
-# effort), we map (model id, effort) -> agy display name here. Only the Gemini
-# models agy exposes are wired; each maps to the efforts agy actually offers
-# for it.
-_AGY_MODEL_BASES = {
-    "gemini-3.5-flash": "Gemini 3.5 Flash",
-    "gemini-3.1-pro": "Gemini 3.1 Pro",
-}
-_AGY_EFFORTS = {
-    "low": "Low",
-    "medium": "Medium",
-    "high": "High",
-    "extra": "High",
-}
-_AGY_VALID_EFFORTS = {
-    "Gemini 3.5 Flash": {"Low", "Medium", "High"},
-    "Gemini 3.1 Pro": {"Low", "High"},
-}
+# flag), and its --model value is the exact display string `agy models` prints
+# (e.g. "Gemini 4 Neon (XHigh)"). To keep config consistent with gemini-api /
+# gemini-cli (ID-form models like "gemini-4-neon" plus a low/medium/high/extra
+# effort), the (model id, effort) -> display-name mapping lives in the shared
+# model catalog (services/inference/model_catalog.py), not here.
 
 # ANSI CSI/OSC escape sequences and the spinner/box-drawing glyphs agy paints
 # while "thinking". Stripped from the raw terminal capture.
@@ -151,27 +140,16 @@ def slice_marked_answer(text: str) -> str:
 def resolve_agy_model(model: str, reasoning_effort: str) -> str:
     """Map an ID-form model + effort to agy's exact ``--model`` display string.
 
-    e.g. ``("gemini-3.5-flash", "high") -> "Gemini 3.5 Flash (High)"``. Raises
+    e.g. ``("gemini-4-neon", "extra") -> "Gemini 4 Neon (XHigh)"``. Raises
     ``GeminiAgyError`` for an unknown model or an effort that model does not
-    expose, listing the valid combinations so config typos fail loudly. agy has
-    no extra-high option, so repo-level ``extra`` clamps to ``High``.
+    expose, listing the valid combinations so config typos fail loudly.
+    Repo-level ``extra`` maps to ``XHigh`` and clamps to ``High`` for models
+    without it. The table itself is ``model_catalog.CATALOG``.
     """
-    base = _AGY_MODEL_BASES.get(model.strip().lower())
-    effort = _AGY_EFFORTS.get(reasoning_effort.strip().lower())
-    valid = base is not None and effort in _AGY_VALID_EFFORTS.get(base, set())
-    if not valid:
-        supported = ", ".join(
-            f"{b} ({e})"
-            for b, efforts in _AGY_VALID_EFFORTS.items()
-            for e in ("Low", "Medium", "High")
-            if e in efforts
-        )
-        raise GeminiAgyError(
-            f"unsupported gemini-agy model/effort: {model!r}/{reasoning_effort!r}. "
-            f"Use an id form like 'gemini-3.1-pro' or 'gemini-3.5-flash/high'. "
-            f"Resolvable agy models: {supported}."
-        )
-    return f"{base} ({effort})"
+    try:
+        return agy_model_label(model, reasoning_effort)
+    except UnknownAgyModelError as exc:
+        raise GeminiAgyError(str(exc)) from exc
 
 
 def _classify_error(message: str) -> GeminiAgyError:
@@ -322,7 +300,7 @@ def run_gemini_agy(
     """Invoke the Antigravity CLI once and return the parsed result.
 
     ``model`` + ``reasoning_effort`` use the same id form as gemini-api /
-    gemini-cli (e.g. ``"gemini-3.1-pro"`` + ``"high"``) and are mapped here to
+    gemini-cli (e.g. ``"gemini-4-neon"`` + ``"high"``) and are mapped here to
     agy's ``--model`` display string via :func:`resolve_agy_model` (agy has no
     separate effort flag — the effort lives in the model name).
 

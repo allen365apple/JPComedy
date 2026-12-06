@@ -1,4 +1,9 @@
 # AGENTS.md
+<!--
+最後更新：2026-12-06 18:12（台北時間）
+誰幫忙的：看笑小柏（Claude Code Opus）
+修改摘要：新增「選模型前先查官方最新清單、經使用者同意才改 catalog」的 agent 指引。
+-->
 
 This file is the first-glance handoff for any agent working in this repository.
 It is intentionally short — the detailed architecture lives in the domain
@@ -55,6 +60,32 @@ Entry point: `main.py` (Typer CLI) → `workflow.submit_project`. Run with
 - Config via a `.env` file (see `README.md` for the full key list). Model
   backends are selectable per stage (`gemini-api` / `gemini-cli` / `gemini-agy`
   / `claude` / `codex`); only `gemini-api` is metered.
+
+### Model selection (keep model ids current)
+
+Model ids, agy display names, prices, docs links, verification date and the
+fallback order live in **`services/inference/model_catalog.py`** — the one
+place every backend reads. `.env` `AGENT_*_MODEL` always overrides it, and an
+explicitly configured model is never swapped (only repo defaults fall back,
+e.g. `gemini-4-neon` → `gemini-4-hydrogen`).
+
+Before installing/running for a user, or recommending a model change:
+
+1. Check each provider's **official** model list first — at least
+   https://ai.google.dev/gemini-api/docs/models (+ `/latest-model`),
+   https://developers.openai.com/api/docs/models, and Anthropic's Claude
+   models page (https://docs.anthropic.com/en/docs/about-claude/models).
+   Do not invent ids or `-latest` aliases the official page does not list.
+2. To see what the user's account can actually use, only run **local** CLIs
+   (`agy models`, `codex`/`gemini` help). Never call a paid/cloud model API
+   just to list or test models.
+3. Recommend the newest model that fits each stage with good cost/performance,
+   and state price/plan limits (e.g. Neon is not on the Gemini free tier;
+   Antigravity Free/Plus may lack it).
+4. Change `.env` or the catalog **only after the user agrees**; never bump
+   code defaults on your own to chase a new release. When the catalog is
+   updated, refresh `VERIFIED_ON`, prices, and the tests in
+   `tests/test_model_catalog.py`.
 
 ### Running tests
 
