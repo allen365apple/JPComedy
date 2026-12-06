@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 21:10（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：黑底大字版面支援中日雙語（日文約 50% 置於下方）、上方文化譯註，以及用 OCR 下方字卡自動決定 Above 時段。
 """Render opaque-background Traditional Chinese subtitles into a video."""

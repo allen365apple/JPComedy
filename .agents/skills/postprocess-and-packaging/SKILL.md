@@ -10,7 +10,7 @@ description: >-
   ASS styling, or packaging/burn-in behavior.
 ---
 <!--
-最後更新：2026-12-06 21:20（台北時間）
+最後更新：2026-12-06 17:54（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
 修改摘要：新增文化譯註階段、finalize 雙語／譯註、黑底版面雙語與 OCR 抬高、打包新附件、詞庫候選與 QA 報告說明。
 -->

@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 19:50（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增文化譯註選用階段與 --annotate／--bilingual 每次執行選項。
 """Public workflow orchestration entry points."""

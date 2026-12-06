@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:10（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：TranslationRequest 新增 screen_text_clues_path（畫面字卡 OCR 線索）。
 """Inputs required to run the translation pipeline."""

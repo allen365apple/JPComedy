@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:45（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增審校後「本地詞庫候選」產生器（只寫本專案檔案，絕不推到共用詞庫）。
 """Local glossary candidates collected after review (finalize time).

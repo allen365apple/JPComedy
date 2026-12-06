@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:10（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：chunk 使用者訊息加入本段時間範圍內的畫面字卡 OCR 線索與對應系統提示。
 """Translate a single SRT chunk concurrently with timecode-first validation."""

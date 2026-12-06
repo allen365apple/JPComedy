@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:45（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增漫才停頓防破梗切句：在「間」與吐槽詞處切開，字幕不早於自己第一個字出現。
 """Pause-aware ("間") segmentation of word-timestamped ASR into SRT blocks.

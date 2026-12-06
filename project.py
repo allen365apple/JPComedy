@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 17:40（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增文化譯註階段（is_annotated）與 OCR／譯註／詞庫候選／QA 報告等檔案路徑。
 """Project management for video captioning workflow.

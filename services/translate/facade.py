@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:10（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：把畫面字卡 OCR 線索送進 pre-pass 摘要與各 chunk 的時間切片。
 """Translation orchestrator: pre-pass + concurrent chunked translation."""

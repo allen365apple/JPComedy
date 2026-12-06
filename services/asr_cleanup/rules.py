@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:35（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增可維護的 ASR 幻覺／錯字過濾資料表與漫才停頓切句參數表。
 """Maintained data tables for source-SRT cleanup and manzai segmentation.

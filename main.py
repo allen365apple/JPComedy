@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 19:55（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增 --annotate／--bilingual 選項與 restyle 指令（重新套用雙語／譯註版面）。
 """Command-line interface for the video captioning pipeline."""

@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:45（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增 ASR 清理套件（幻覺過濾表、漫才停頓切句）的公開介面。
 """Source-SRT cleanup: hallucination table + manzai pause segmentation."""

@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 17:50（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增畫面字卡 OCR 引擎（macOS Vision 輔助程式、Tesseract）與自動偵測。
 """Local OCR engines for on-screen telops and nameplates.

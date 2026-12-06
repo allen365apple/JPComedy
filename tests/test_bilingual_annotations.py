@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:15（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增中日雙語版面、文化譯註排程／ASS／SRT、譯註階段與工作流程開關的測試。
 """Bilingual layout, cultural notes, the annotation stage, and its wiring."""

@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:05（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：pre-pass 使用者訊息與系統提示加入畫面字卡／名牌 OCR 線索。
 """Pre-pass analysis: scan full SRT once to produce a shared briefing for chunks.

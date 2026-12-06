@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 21:00（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增 ASR 幻覺過濾表、漫才停頓切句、mlx-whisper 備援（mock）與轉檔階段的測試。
 """ASR cleanup table, manzai pause segmentation, optional Whisper backend."""

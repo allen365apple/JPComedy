@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 19:40（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增 finalize 後的 QA 審校報告 Markdown（字幕數、過長行、時長、譯註、詞庫候選、OCR、ASR 過濾）。
 """Markdown QA review report written next to the finalized subtitles.

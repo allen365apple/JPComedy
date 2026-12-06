@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:50（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增選用的本機 mlx-whisper ASR 備援（未安裝時給清楚錯誤訊息）。
 """Optional local Whisper ASR on Apple Silicon (``mlx-whisper``).

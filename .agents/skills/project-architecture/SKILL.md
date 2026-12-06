@@ -13,7 +13,7 @@ description: >-
   postprocess-and-packaging.
 ---
 <!--
-最後更新：2026-12-06 21:20（台北時間）
+最後更新：2026-12-06 17:54（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
 修改摘要：新增 ANNOTATED 階段、ASR 後端／清理、OCR 線索快取、finalize 後報告、restyle 與新設定說明。
 -->

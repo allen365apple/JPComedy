@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 19:05（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增中日雙語版面（日文約中文 50% 置於下方）、畫面上方文化譯註樣式與 SRT 譯註呈現方式。
 """Convert translated SRT subtitles to styled ASS format.

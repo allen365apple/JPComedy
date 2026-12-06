@@ -7,7 +7,7 @@ description: >-
   frontend, and macOS double-click launcher.
 ---
 <!--
-最後更新：2026-12-06 21:20（台北時間）
+最後更新：2026-12-06 17:54（台北時間）
 誰幫忙的：看笑小柏（Claude Code Opus）
 修改摘要：說明本地詞庫候選檔與詞庫 UI／共用詞庫的關係。
 -->

@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:00（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：載入 chunk 的畫面字卡 OCR 線索提示，並在載入 .md 時略過頂端 HTML 註解。
 """Chunk-worker system-instruction assembly from the prompt `.md` file.

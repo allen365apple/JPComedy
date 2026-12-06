@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:40（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：新增 ASR 幻覺過濾函式：依資料表移除／收斂來源字幕並記錄被過濾片段。
 """Apply the cleanup table in ``rules.py`` to a source (Japanese) SRT.

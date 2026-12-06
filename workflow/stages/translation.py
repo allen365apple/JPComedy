@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 18:15（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：pre-pass／chunk 前先產生（或沿用）畫面字卡 OCR 線索並放進翻譯請求。
 """Pre-pass and chunk translation workflow stages."""

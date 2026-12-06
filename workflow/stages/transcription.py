@@ -1,4 +1,4 @@
-# 最後更新：2026-12-06 20:55（台北時間）
+# 最後更新：2026-12-06 17:54（台北時間）
 # 誰幫忙的：看笑小柏（Claude Code Opus）
 # 修改摘要：ASR 可選本機 mlx-whisper 備援；轉 SRT 後套用 ASR 幻覺／重複字過濾表。
 """ASR and source-SRT workflow stages."""
