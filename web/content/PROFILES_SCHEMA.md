@@ -133,3 +133,20 @@ profiles 陣列最前面 10 筆（M-1 決賽名單）另有 `m1Id`、`rank`、`s
 - 日本藝術文化振興會／國立劇場：<https://www2.ntj.go.jp/dglib/contents/learn/edc20/rekishi/manzai/index3.html>
 - 大阪教育大學研究：<https://www.osaka-kyoiku.ac.jp/~kokugo/nonami/2020soturon/futiwaki.pdf>
 - Kotobank「漫才」：<https://kotobank.jp/word/%E6%BC%AB%E6%89%8D-137921>
+
+## 新增藝人欄位與 ID 規則（2026-12-15 補充）
+
+<!--
+最後更新：2026-12-15 19:05（台北時間）
+誰幫忙的：Meta Muse（Muse Spark；GitHub 連接器、npm）
+修改摘要：補充新增藝人必填欄位、ID 規則與授權文章結構。
+-->
+
+- 一般新增藝人編輯 `profiles.json`，不要直接把物件塞進 `profiles.mjs`（它負責合併資料來源）。
+- 工程上必要：唯一 `id`、能唯一命中詞庫的 `jp`、能對應詞庫成員的 `memberDetails`、實際存在且可讀取的主照片；雙人組合必須有 `coverOrder[id]`，成員名稱與 `memberDetails[].jp` 相符。
+- 編輯上應提供：`reading`、`formed`、`agency`、`type`、`checkedAt`、`format`、`styleGroup`、`tags`、`headline`、`intro` 及查核來源 `sources`。新資料務必設定自己的 `checkedAt`，不要誤用全站舊日期。
+- `aliases`、`works`、`achievements` 可為空陣列；沒有可查證的獎項不要硬填，不確定的資料不猜測、註明待確認。`postSeq`、`archiveNames`、`glossaryJp`、`realName`、`note` 按需要提供。
+- 中文團名及成員譯名由詞庫帶入，不另存一份 `zh`。
+- ID 使用小寫英文字母、數字與連字號（例 `shinmi`、`nakagawa-family`），用穩定、可辨識的羅馬字或既有通用名稱，不要求同一套轉寫。改名通常保留原 ID、更新名稱及別名，避免破壞網址；同名不同藝人使用不同 ID 並加有來源的識別詞，仍須核對成員及官方資料，不能只看名稱判斷。
+- 官方主照片放 `web/public/assets/{artist-id}-{來源簡稱}.{副檔名}`（例 `shinmi-m1.jpg`），並在 `profiles.json` 的 `officialCovers[id]` 設定 `src`、`credit`、`url`、`imageUrl`；`imageUrl` 只記來源，程式不會自動下載。`coverOrder` 與 `officialCovers` 是在既有物件內追加對應鍵，不是取代整個物件。
+- 完整範例：しんみ的基本資料在 `profiles.json`（id `shinmi`），授權文章在 `weekly-authorized-2026-10-14.json` 的 `weeklyUpdates.shinmi`。授權文章沿用結構：`id`（貼文 ID）、`title`、`text`、`publishedAt`、`url`、`isSummary:false`、`contentKind`、`permission`、`textSha256`；外層鍵才是藝人 ID，不要混用。授權正文不得 trim、改換行、校字或摘要，`textSha256` 以原文 UTF-8 字串計算；有《每週漫才》原文的頁面不另外加 `researchedArticle`／人物專訪。
