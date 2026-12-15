@@ -151,3 +151,18 @@
 - [ ] `npm run build` 與 `npm test` 通過，頁面來源連結可開啟。
 
 完成後更新 `ARTIST_BACKLOG.md` 的狀態、查核日期與尚待確認項目。只新增或修改資料，不刪除使用者既有檔案。
+
+## 每週新文章的資料流程（2026-12-15 補充）
+
+<!--
+最後更新：2026-12-15 19:05（台北時間）
+誰幫忙的：Meta Muse（Muse Spark；GitHub 連接器、npm）
+修改摘要：補充新文章不進 posts_all 的現行流程、圖片與 CREDITS 規則。
+-->
+
+- 新文章不一定要加入 `posts_all.json`，也不必新增 seq。現行流程（しんみ即採此法，無 `postSeq`）：原始抓取存 `manzaiweek-archive/actor-posts-YYYY-MM-DD.json` 保持原貌；授權原文進 `web/content/weekly-authorized-2026-10-14.json` 的 `weeklyUpdates[artistId]`；基本資料進 `web/content/profiles.json`；官方主照片放 `web/public/assets/` 並設定 `officialCovers[artistId]`。不必為官方主照片修改存檔的 `CREDITS.json`。
+- 觀看資源照實標示：文章提到的個人頻道不是組合頻道時，要標明是成員個人頻道。
+- 若確實要追加到舊 `posts_all.json`：目前 92 筆、最大 seq 92，下一號 `max(seq)+1`；無保留號或跳號規則，不重新編排舊號，修改已有貼文保留原 seq；先按 `post_id`（字串）去重，一篇合輯仍是一篇貼文。舊匯入器需要 `seq`、`post_id`、`title`（包含藝人 `jp` 或 `archiveNames` 之一）、`time`（ISO 8601）、`text`（完整原文）、`images`（存檔相對路徑陣列，可為空）、`youtube`（合法網址，程式直接 `new URL(post.youtube)`，不能給 null 或省略）、`permalink` 或 `url`。`likes`、`shares` 等歷史欄位拿不到不要捏造。
+- 《每週漫才》原始附圖命名 `manzaiweek-archive/media/post{seq至少兩位數}_{圖片序號兩位數}.{副檔名}`，舊匯入器只接受直接位於 `media/` 下的 `.jpg`、`.png`、`.webp`。下載後實際看圖確認是圖片、完整團體及人物左右；HTTP 200 不等於完成驗收。
+- `CREDITS.json` 逐張紀錄在 `images` 陣列，保留原有聲明與其他紀錄；每筆含 `file`、`post_seq`、`post_id`、`post_title`、`post_time`、`image_index`、`credit`、`source`。程式核對 `file` 與 `post_id` 同時相符才讀 `credit`；沒有下載的圖片不要建立假紀錄。
+- `fixed_glossary.json` 落後正式詞庫不是刻意固定版本，是同步缺口，修復時逐項比對團名、成員、別名與術語、保留正式端人工譯名，不能只比總筆數。真正要固定的是已開始翻譯影片的 `影片專案/.glossary/snapshot.json`，主詞庫更新不覆寫舊影片快照。
