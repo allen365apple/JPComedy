@@ -13,7 +13,7 @@
 - Codex 舊排程 `automation-3` 已停用（PAUSED），確認時間為 **2026-12-15 15:25:29，Asia/Taipei**。
 - Muse 接手驗收已於 2026-12-15 完成並實際驗證：交接包 261 個檔案雜湊全數核對、完整來源工作區整合、`npm run build`／`build:public`／`npm test` 29/29／`verify:public` 通過（273 藝人頁、64 篇授權原文）、正式詞庫 GET 讀回一致（273 talents／73 others）、Apify 已連接並唯讀驗證帳號與 12/15 run（SUCCEEDED，US$0.022），未重複啟動本週付費抓取。
 - Muse 每週排程已建立、啟用並讀回確認：每週一台灣時間 10:00，下一次執行 2026-12-21 10:00，抓取起點 2026-12-12。
-- 尚待補充（不影響排程運作）：posts_all.json 新增流程、profiles.mjs 必填欄位與 id 規則、fixed_glossary 落後是否刻意、state 檔每週必改欄位，已請使用者轉問原維護代理，答案回來後補進流程文件。翻譯工具內建詞庫已先備份並在本機同步為正式詞庫 273 組，尚未提交，待確認後隨下次更新走 PR。
+- 原待補充的 4 個流程問題已於 2026-12-15 由原維護代理補充並寫入 `PROFILES_SCHEMA.md`、`ARTIST_ENRICHMENT_WORKFLOW.md` 與本文件：新文章不進 `posts_all.json` 的現行流程、新增藝人欄位與 ID 規則、`fixed_glossary` 落後為同步缺口可修復提交、state 檔每週更新規則。翻譯工具內建詞庫已備份並同步為正式詞庫 273 組，隨本次 PR 提交修復。
 - 不將「已指定接手／已交付資料」視為「新排程已運作」。確認後才更新此項狀態與下次執行時間。
 - 其他代理未獲使用者重新指示，不自行恢復舊排程或新增同樣的付費抓取。手動協助先核對既有 run，避免雙重執行。
 - 本交接不包含 LINE 每日整理或翻譯 pipeline 的維護責任移轉。
@@ -64,3 +64,14 @@
 - 完成後提供文件／PR 連結及驗證結果。遇到問題主動通知使用者，不能默默停止，也不能把待處理狀態寫成完成。
 - 本授權僅限 JPComedy 與 jpcomedy-glossary 的既有維護及相關協作紀錄，不擴大付費、刪除資料、變更權限或其他專案的授權。
 
+
+## 監控狀態每週更新規則（2026-12-15 補充）
+
+- 每次執行：`runs` 啟動後立即新增本次紀錄、完成後更新同一筆，輪詢不重複新增；`pending` 記錄新待決定／待發布事項，解決後保留歷史並更新狀態、補 `resolvedAt` 與上線證據，已問未答不重問；重新驗證連線時更新 `runtimeConnection`；實際稽核時更新 `glossarySyncAudit`，不能拿舊數字當本次結果；同目錄 README 依檔案修改規則記錄三行標記。
+- 只有完整成功查核才更新 `lastSuccessfulCheckAt`、`lastSuccessfulCheckDate`、`lastSuccessfulRunId`；`lastSeenPublishedAt` 取有效貼文最新原發表時間，沒有更晚文章保持不變。
+- 不是每週重寫的欄位：`version`（格式真正變更才改）、`pageUrl`、`timezone`、`baselineFile`、`baselineProcessedPostIds`、`budgetAuthorization`（新明確授權才改）、`firstScheduledCheck`、歷史診斷欄位（不拿舊日期當現行起點）。保留 `automation-3` 歷史與停用狀態，不因保留舊 `automationId` 重新啟動 Codex 排程；現行排程識別、時區、驗證時間與下次執行時間記在 `handoff` 或現行排程紀錄。
+- 格式：`checkedAt` 用 `2026-12-15T14:35:31+08:00` 形式；`dateTaipei` 用 `2026-12-15`；`publishedAt` 保留來源 UTC；run／dataset／post ID 為字串；美元費用為數字（如 `0.022`），未結算為 `null` 並標示未結算、不能當 0；`returnedPosts` 只算有效貼文，no_items 錯誤物件不算一篇。發布時另加實際 `sitePR`、`glossaryPR`、`deploymentRun` 及各端驗證結果。
+- 失敗／no_items 未完成對照／截斷／碰到上限：本次 run 記 `coverageComplete:false`，記錄錯誤、範圍、費用、run ID 與原始檔；最後成功時間、日期、run ID 及最新貼文時間全部不變，不得當成正常沒有新文。
+- 成功取回已知對照文、範圍完整、無新文或修訂：`coverageComplete:true`、`knownPostVerified:true`、`newPosts:0`、`revisedPosts:0`，更新最後成功時間、日期與 run ID，`lastSeenPublishedAt` 無更晚貼文就不變；正常無更新保持安靜。
+- 抓取完整但網站／詞庫未完成：分開記來源查核成功與發布／同步待辦，不得宣稱整批完成；下次即使貼文 ID 已看過也要繼續處理待辦，不能只靠日期與去重略過。
+- 下週起點取「最後完整成功查核時間減 3 天」與「最近已知有效貼文時間減 1 天」較早者，再向前取完整日期；失敗時不能改用失敗當天計算。成功但無新文時仍涵蓋最近已知貼文作對照，日期可能長時間不往後移，屬正常。
