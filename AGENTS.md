@@ -1,8 +1,8 @@
 # AGENTS.md
 <!--
-最後更新：2026-12-06 18:12（台北時間）
-誰幫忙的：看笑小柏（Claude Code Opus）
-修改摘要：新增「選模型前先查官方最新清單、經使用者同意才改 catalog」的 agent 指引。
+最後更新：2026-12-15 18:43（台北時間）
+誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
+修改摘要：加入 Meta Muse 每週維護交接入口及避免重複付費的責任說明。
 -->
 
 This file is the first-glance handoff for any agent working in this repository.
@@ -23,6 +23,16 @@ with **project-architecture** — it holds the orchestration contract and the
 repo-wide invariants.
 
 ## What this project is
+
+### Weekly website maintenance ownership
+
+The user assigned the Weekly Manzai monitoring, eligible article updates and
+glossary sync to **Meta Muse** on 2026-12-15. The previous Codex automation
+is paused; Muse's scheduler activation is still unverified. Before running
+this recurring work, read [the handoff status](web/content/WEEKLY_MAINTENANCE_HANDOFF.md)
+and check the latest monitoring state and existing runs. Do not restart the
+old scheduler or duplicate paid scraping without the user's instruction.
+This transfer does not include the separate daily LINE-resource task.
 
 ### Website artist updates must include the live glossary
 
