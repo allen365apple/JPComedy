@@ -3394,15 +3394,130 @@
       "sources":[{"label":"GRAPE COMPANY：TCクラクション官方藝人資料","url":"https://grapecom.jp/talent_writer/tc-klaxon/","covers":"成員、照片左右、所屬與賽事紀錄"},{"label":"めざましmedia：TCクラクション訪談","url":"https://mezamashi.media/articles/-/19136","covers":"雙形式創作和表演特色"}]
     },
     {
-      "id":"einstein","jp":"アインシュタイン","formed":"2010-11","agency":"吉本興業","reading":"アインシュタイン","format":"角色反差與談話型漫才","tags":["角色反差","快速對話","關西劇場實力派"],
-      "headline":"從關西劇場的競賽實力派，走到全國綜藝熟面孔。","intro":"稻田直樹與河井讓於 2010 年組成愛因斯坦，2016 年獲上方漫才協會大獎，2018 年拿下 NHK 上方漫才大賽最優秀獎。兩人以強烈的角色外型反差和自然流暢的對話建立舞台辨識度，從關西劇場與漫才競賽逐漸拓展到全國綜藝、主持和個人節目。",
-      "memberDetails":[{"jp":"稲田直樹","reading":"いなだなおき","role":"裝傻、奇特角色與聲音模仿","origin":"大阪府","photoPosition":"left"},{"jp":"河井ゆずる","reading":"かわいゆずる","role":"吐槽、談話推進與主持","origin":"大阪府","photoPosition":"right"}],
-      "aliases":["愛因斯坦","Einstein"],"bilibiliSearchTerms":["アインシュタイン 漫才","アインシュタイン 稲田 河井 ネタ","アインシュタインのYouTubeシュタイン"],
-      "achievements":[{"kind":"比賽","year":2016,"title":"上方漫才協會大獎（上方漫才協会大賞）","detail":"大獎","url":"https://profile.yoshimoto.co.jp/talent/detail?id=3262"},{"kind":"比賽","year":2018,"title":"NHK 上方漫才大賽（NHK上方漫才コンテスト）","detail":"最優秀獎","url":"https://profile.yoshimoto.co.jp/talent/detail?id=3262"}],
-      "works":[{"kind":"官方 YouTube","title":"《愛因斯坦的 YouTube Stein》（アインシュタインのYouTubeシュタイン）","detail":"兩人官方頻道，公開漫才、企劃和組合日常；吉本官方介紹為每週更新。","url":"https://www.youtube.com/channel/UCOQbu_y-fT-_ZvzCsz1r-kw"},{"kind":"特別節目","title":"《愛因斯坦與見取圖的極上Q》（アインシュタイン・見取り図の旅はQ）","detail":"兩組藝人走訪街區並以問答探索當地內容的節目。","url":"https://www.ytv.co.jp/gokusemaq/"}],
-      "researchedArticle":{"positioning":"愛因斯坦是由關西劇場養成、再走向全國電視舞台的代表性漫才組合。2016 年獲上方漫才協會大獎，2018 年拿下 NHK 上方漫才大賽最優秀獎；2020 年移至東京後，河井與稻田各自的主持、綜藝工作增加，組合則持續以漫才和官方影音維持核心創作。","positioningSources":[{"label":"吉本興業：成員、獎項與作品資料","url":"https://profile.yoshimoto.co.jp/talent/detail?id=3262"},{"label":"國家法律扶助機構：河井ゆずる訪談及組合經歷","url":"https://www.houterasu.or.jp/uploaded/attachment/5465.pdf"}],"title":"外型反差只是入口，對話才是段子的推進器","text":"愛因斯坦常被先從稻田直樹的外型和角色談起，但漫才的笑點並不止於外表梗。稻田能把奇特設定演成一本正經的角色，河井則以穩定、俐落的語言回應，讓觀眾同時聽見兩人對同一件事的不同理解。當對話偏離常理，河井的反應把偏差拉回觀眾熟悉的尺度；稻田再從新的角度補上一個角色化的理由，形成反覆轉向。\n\n在《白黑安德魯傑》（白黒アンジャッシュ）訪談中，兩人談到結成經過：當時單獨活動的河井起初拒絕稻田邀約，後來才組成搭檔；節目也讓兩人從漫才延伸到成長經歷和生活故事。官方頻道《愛因斯坦的 YouTube Stein》（アインシュタインのYouTubeシュタイン）則把段子與企劃並列，讓觀眾看到河井的主持節奏和稻田的奇想如何在非舞台情境中互補。","sources":[{"label":"千葉電視台：《白黑安德魯傑》愛因斯坦專集","url":"https://www.chiba-tv.com/program/detail/1011/54549"},{"label":"吉本興業官方資料：獎項與節目經歷","url":"https://profile.yoshimoto.co.jp/talent/detail?id=3262"},{"label":"愛因斯坦官方 YouTube 頻道","url":"https://www.youtube.com/@einstein-youtube"}]},
-      "sources":[{"label":"吉本興業：愛因斯坦官方藝人資料","url":"https://profile.yoshimoto.co.jp/talent/detail?id=3262","covers":"成員左右、結成、獎項與節目"},{"label":"千葉電視台：《白黑安德魯傑》來賓內容","url":"https://www.chiba-tv.com/program/detail/1011/54549","covers":"組合由來、成員互動與談話"}]
+  "id": "einstein",
+  "jp": "アインシュタイン",
+  "formed": "2010-11",
+  "agency": "吉本興業",
+  "reading": "アインシュタイン",
+  "format": "角色反差與談話型漫才",
+  "tags": [
+    "角色反差",
+    "快速對話",
+    "關西劇場實力派"
+  ],
+  "headline": "從關西劇場的競賽實力派，走到全國綜藝熟面孔。",
+  "intro": "稻田直樹與河井讓於 2010 年組成愛因斯坦，2016 年獲上方漫才協會大獎，2018 年拿下 NHK 上方漫才大賽最優秀獎。兩人以強烈的角色外型反差和自然流暢的對話建立舞台辨識度，從關西劇場與漫才競賽逐漸拓展到全國綜藝、主持和個人節目。",
+  "memberDetails": [
+    {
+      "jp": "稲田直樹",
+      "reading": "いなだなおき",
+      "role": "裝傻、奇特角色與聲音模仿",
+      "origin": "大阪府",
+      "photoPosition": "left"
     },
+    {
+      "jp": "河井ゆずる",
+      "reading": "かわいゆずる",
+      "role": "吐槽、談話推進與主持",
+      "origin": "大阪府",
+      "photoPosition": "right"
+    }
+  ],
+  "aliases": [
+    "愛因斯坦",
+    "Einstein"
+  ],
+  "bilibiliSearchTerms": [
+    "アインシュタイン 漫才",
+    "アインシュタイン 稲田 河井 ネタ",
+    "アインシュタインのYouTubeシュタイン"
+  ],
+  "achievements": [
+    {
+      "kind": "比賽",
+      "year": 2026,
+      "title": "M-1 大賽（M-1グランプリ）",
+      "detail": "首度晉級決賽，賽事尚未結束。",
+      "url": "https://www.m-1gp.com/combi/68.html"
+    },
+    {
+      "kind": "比賽",
+      "year": 2016,
+      "title": "上方漫才協會大獎（上方漫才協会大賞）",
+      "detail": "大獎",
+      "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262"
+    },
+    {
+      "kind": "比賽",
+      "year": 2018,
+      "title": "NHK 上方漫才大賽（NHK上方漫才コンテスト）",
+      "detail": "最優秀獎",
+      "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262"
+    }
+  ],
+  "works": [
+    {
+      "kind": "官方 YouTube",
+      "title": "《愛因斯坦的 YouTube Stein》（アインシュタインのYouTubeシュタイン）",
+      "detail": "兩人官方頻道，公開漫才、企劃和組合日常；吉本官方介紹為每週更新。",
+      "url": "https://www.youtube.com/channel/UCOQbu_y-fT-_ZvzCsz1r-kw"
+    },
+    {
+      "kind": "特別節目",
+      "title": "《愛因斯坦與見取圖的極上Q》（アインシュタイン・見取り図の旅はQ）",
+      "detail": "兩組藝人走訪街區並以問答探索當地內容的節目。",
+      "url": "https://www.ytv.co.jp/gokusemaq/"
+    }
+  ],
+  "researchedArticle": {
+    "positioning": "愛因斯坦是由關西劇場養成、再走向全國電視舞台的代表性漫才組合。2016 年獲上方漫才協會大獎，2018 年拿下 NHK 上方漫才大賽最優秀獎；2020 年移至東京後，河井與稻田各自的主持、綜藝工作增加，組合則持續以漫才和官方影音維持核心創作。",
+    "positioningSources": [
+      {
+        "label": "吉本興業：成員、獎項與作品資料",
+        "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262"
+      },
+      {
+        "label": "國家法律扶助機構：河井ゆずる訪談及組合經歷",
+        "url": "https://www.houterasu.or.jp/uploaded/attachment/5465.pdf"
+      }
+    ],
+    "title": "外型反差只是入口，對話才是段子的推進器",
+    "text": "愛因斯坦常被先從稻田直樹的外型和角色談起，但漫才的笑點並不止於外表梗。稻田能把奇特設定演成一本正經的角色，河井則以穩定、俐落的語言回應，讓觀眾同時聽見兩人對同一件事的不同理解。當對話偏離常理，河井的反應把偏差拉回觀眾熟悉的尺度；稻田再從新的角度補上一個角色化的理由，形成反覆轉向。\n\n在《白黑安德魯傑》（白黒アンジャッシュ）訪談中，兩人談到結成經過：當時單獨活動的河井起初拒絕稻田邀約，後來才組成搭檔；節目也讓兩人從漫才延伸到成長經歷和生活故事。官方頻道《愛因斯坦的 YouTube Stein》（アインシュタインのYouTubeシュタイン）則把段子與企劃並列，讓觀眾看到河井的主持節奏和稻田的奇想如何在非舞台情境中互補。",
+    "sources": [
+      {
+        "label": "千葉電視台：《白黑安德魯傑》愛因斯坦專集",
+        "url": "https://www.chiba-tv.com/program/detail/1011/54549"
+      },
+      {
+        "label": "吉本興業官方資料：獎項與節目經歷",
+        "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262"
+      },
+      {
+        "label": "愛因斯坦官方 YouTube 頻道",
+        "url": "https://www.youtube.com/@einstein-youtube"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "吉本興業：愛因斯坦官方藝人資料",
+      "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262",
+      "covers": "成員左右、結成、獎項與節目"
+    },
+    {
+      "label": "千葉電視台：《白黑安德魯傑》來賓內容",
+      "url": "https://www.chiba-tv.com/program/detail/1011/54549",
+      "covers": "組合由來、成員互動與談話"
+    },
+    {
+      "label": "M-1 官方：愛因斯坦2026成績",
+      "url": "https://www.m-1gp.com/combi/68.html",
+      "covers": "成員與決賽入選"
+    }
+  ],
+  "checkedAt": "2026-12-15",
+  "note": "結成年份依吉本及本人履歷為2010年11月；M-1登錄日為2011年4月1日。"
+},
     {
       "id":"impulse","jp":"インパルス","formed":"1998-12","agency":"吉本興業","reading":"インパルス","format":"角色心理與長篇情境短劇","tags":["劇本短劇","角色心理","資深組合"],
       "headline":"板倉寫下角色的內在邏輯，堤下把失控的情境接成舞台對話。","intro":"板倉俊之與堤下敦於 1998 年結成，曾是 2000 年代電視短劇與綜藝的重要組合之一。板倉負責大部分段子創作，常以人物性格和背景推動長篇情境；堤下則以反應與吐槽讓角色關係變得清楚。兩人亦曾登上《短劇之王》決賽，板倉另有小說與劇本創作。",
@@ -4784,8 +4899,9 @@
     "young": ["嶋仲拓巳", "寺田晃弘"],
     "yoiko": ["有野晋哉", "濱口優"],
     "rice": ["田所仁", "関町知弘"],
-    "license": ["藤原一裕", "井本貴史"]
-  },
+    "license": ["藤原一裕", "井本貴史"],
+"shinmi": ["永田敬介", "森本しんたろう"]
+},
   "officialCovers": {
     "over-spec": {"src": "assets/over-spec-m1.jpg", "credit": "M-1 大賽官方組合資料", "url": "https://www.m-1gp.com/combi/35450.html", "imageUrl": "https://www.m-1gp.com/combi/image_cms/35500/35450_combi_.jpg"},
     "evers": {
@@ -5241,8 +5357,9 @@
     "yuchami": {"src":"assets/yuchami-official.jpg","credit":"Sony Music 官方藝人資料照","url":"https://www.sonymusic.co.jp/artist/yuchami/profile/","imageUrl":"https://www.sonymusic.co.jp/adm_image/common/artist_image/77712000/77712286/artist_photo/65824.jpg"},
     "yoiko": {"src":"assets/yoiko-official.png","credit":"松竹藝能官方藝人資料照","url":"https://www.shochikugeino.co.jp/talents/yoiko/","imageUrl":"https://www.shochikugeino.co.jp/wp-content/uploads/2017/01/main-2.png"},
     "rice": {"src":"assets/rice-official.jpg","credit":"吉本興業官方藝人資料照","url":"https://profile.yoshimoto.co.jp/talent/detail?id=528","imageUrl":"https://profile.yoshimoto.co.jp/assets/data/profile/528/bda611062703c99794f09645a2238fd577926f81.jpg"},
-    "license": {"src":"assets/license-official.jpg","credit":"《搞笑Natalie》藝人照片","url":"https://natalie.mu/owarai/artist/7344","imageUrl":"https://ogre.natalie.mu/artist/7344/20210304/licence_art2017.jpg?imdensity=1&imwidth=640"}
-  },
+    "license": {"src":"assets/license-official.jpg","credit":"《搞笑Natalie》藝人照片","url":"https://natalie.mu/owarai/artist/7344","imageUrl":"https://ogre.natalie.mu/artist/7344/20210304/licence_art2017.jpg?imdensity=1&imwidth=640"},
+"shinmi": {"src": "assets/shinmi-m1.jpg", "credit": "M-1 大賽官方組合資料", "url": "https://www.m-1gp.com/combi/42928.html", "imageUrl": "https://www.m-1gp.com/combi/image_cms/43000/42928_combi_.jpg"}
+},
   "profiles": [
     {
       "id": "takuro",
@@ -12076,8 +12193,78 @@
           "covers": "劇場演出紀錄"
         }
       ]
+    },
+{
+  "id": "shinmi",
+  "jp": "しんみ",
+  "reading": "しんみ",
+  "formed": "2026",
+  "agency": "Production 人力舍（プロダクション人力舎）",
+  "type": "duo",
+  "checkedAt": "2026-12-15",
+  "format": "漫談式漫才",
+  "styleGroup": "漫談式漫才",
+  "tags": [
+    "角色反差",
+    "談話漫才"
+  ],
+  "aliases": [
+    "Shinmi",
+    "シンミ"
+  ],
+  "headline": "永田敬介與森本晉太郎組成的 M-1 漫才搭檔。",
+  "intro": "Shinmi 是永田敬介與森本晉太郎在 2026 年組成的漫才搭檔，兩人各自以單人藝人身分活動，組合登錄所屬為 Production 人力舍。永田帶著陰鬱、自嘲的漫談語氣，森本以明亮而俐落的吐槽接話，兩人的溫度差構成表演特色。2026 年首度參加 M-1 大賽便晉級決賽。",
+  "memberDetails": [
+    {
+      "jp": "永田敬介",
+      "reading": "ながたけいすけ",
+      "role": "裝傻",
+      "origin": "東京都"
+    },
+    {
+      "jp": "森本しんたろう",
+      "reading": "もりもとしんたろう",
+      "role": "吐槽",
+      "origin": "東京都"
     }
   ],
+  "achievements": [
+    {
+      "kind": "比賽",
+      "year": 2026,
+      "title": "M-1 大賽（M-1グランプリ）",
+      "detail": "決賽入選，賽事尚未結束。",
+      "url": "https://www.m-1gp.com/combi/42928.html"
+    }
+  ],
+  "works": [
+    {
+      "kind": "官方 YouTube",
+      "title": "《單挑森本》（タイマン森本）",
+      "detail": "森本挑戰來賓的企劃頻道，包含被吐槽一百次才能離開房間的系列。",
+      "url": "https://www.youtube.com/@taiman_morimoto"
+    },
+    {
+      "kind": "官方 YouTube",
+      "title": "永田敬介官方頻道",
+      "detail": "永田的個人影音作品。",
+      "url": "https://www.youtube.com/channel/UCs4EwTDZ6rUDFE-sl3wBxwA"
+    }
+  ],
+  "sources": [
+    {
+      "label": "M-1 官方組合資料",
+      "url": "https://www.m-1gp.com/combi/42928.html",
+      "covers": "成員、讀音、結成年、事務所及2026決賽入選"
+    },
+    {
+      "label": "人力舍：森本官方履歷與頻道",
+      "url": "https://www.p-jinriki.com/talent/morimotoshintaro/",
+      "covers": "個人活動、讀音與官方頻道"
+    }
+  ]
+}
+],
   "resources": [
     {
       "id": "m1",

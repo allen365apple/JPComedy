@@ -1,6 +1,6 @@
-// 最後更新：2026-12-02 01:16（台北時間）
-// 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
-// 修改摘要：驗證新增藝人頁與詞庫快照。
+// 最後更新：2026-12-15 14:38（台北時間）
+// 誰幫忙的：ChatGPT Codex（gpt-6.1-sol；Codex 桌面版）
+// 修改摘要：驗證新藝人、授權全文與詞庫日期。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -10,7 +10,7 @@ const batch = JSON.parse(await readFile(new URL('../content/senior-enrichment-20
 
 test('eight senior profiles receive detailed, dated, source-backed introductions', () => {
   assert.equal(batch.profiles.length, 8);
-  assert.equal(profiles.length, 272);
+  assert.equal(profiles.length, 273);
   for (const entry of batch.profiles) {
     const profile = profiles.find(item => item.id === entry.id);
     assert.ok(profile);
