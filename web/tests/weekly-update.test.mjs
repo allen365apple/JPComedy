@@ -1,6 +1,6 @@
-// 最後更新：2026-12-02 01:16（台北時間）
-// 誰幫忙的：ChatGPT Codex（GPT-6；Codex 桌面版）
-// 修改摘要：驗證新增藝人頁與詞庫快照。
+// 最後更新：2026-12-15 14:38（台北時間）
+// 誰幫忙的：ChatGPT Codex（gpt-6.1-sol；Codex 桌面版）
+// 修改摘要：驗證新藝人、授權全文與詞庫日期。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -19,11 +19,12 @@ const originalBatch = JSON.parse(await readFile(path.join(archive, 'apify-check-
 const recovered = await Promise.all(['2026-10-26', '2026-11-02'].map(async date => (
   JSON.parse(await readFile(path.join(archive, `actor-posts-${date}-recovered-2026-11-16.json`), 'utf8'))
 )));
-const originals = [...originalBatch.posts, ...recovered.flat()];
+const current = JSON.parse(await readFile(path.join(archive, 'actor-posts-2026-12-15.json'), 'utf8'));
+const originals = [...originalBatch.posts, ...recovered.flat(), ...current];
 
 test('glossary snapshot has its update date without relabelling old basic artist data', async () => {
   const snapshot = JSON.parse(await readFile(new URL('../public/glossary-snapshot.json', import.meta.url), 'utf8'));
-  assert.equal(snapshot.generatedAt, '2026-12-02');
+  assert.equal(snapshot.generatedAt, '2026-12-15');
   assert.equal(data.groups.find(g => g.id === 'takuro').checkedAt, '2026-10-02');
 });
 
@@ -46,9 +47,9 @@ test('six source-checked duos are added once with whole-group photos and glossar
   }
 });
 
-test('ten authorized Weekly texts retain exact full posts or complete original sections', () => {
+test('twelve authorized Weekly texts retain exact full posts or complete original sections', () => {
   assert.equal(Object.keys(batch.weeklyUpdates).length, 8);
-  assert.equal(Object.keys(authorized.weeklyUpdates).length, 10);
+  assert.equal(Object.keys(authorized.weeklyUpdates).length, 12);
   for (const [id, article] of Object.entries(authorized.weeklyUpdates)) {
     const group = data.groups.find(g => g.id === id);
     assert.deepEqual(group.weeklyUpdate, article);
