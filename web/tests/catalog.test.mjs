@@ -1,6 +1,6 @@
-// 最後更新：2026-12-15 14:38（台北時間）
-// 誰幫忙的：ChatGPT Codex（gpt-6.1-sol；Codex 桌面版）
-// 修改摘要：驗證新藝人、授權全文與詞庫日期。
+// 最後更新：2026-12-21 10:10（台北時間）
+// 誰幫忙的：Meta Muse（Muse Spark；Apify API、npm）
+// 修改摘要：2025 M-1 名次改以年份查找，容許 2026 成績排在前面。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
@@ -58,7 +58,7 @@ test('directory includes the initial finalists, completed batches and the final 
   assert.equal(groups.filter(g => g.type === 'trio').length, 15);
   assert.equal(groups.filter(g => g.type === 'ensemble').length, 2);
   assert.equal(groups.filter(g => g.type === 'solo').length, 25);
-  assert.deepEqual(groups.slice(0, 10).map(g => g.achievements[0].competition.finalRank), [1,2,3,4,5,6,7,8,9,10]);
+  assert.deepEqual(groups.slice(0, 10).map(g => g.achievements.find(a => a.year === 2025).competition.finalRank), [1,2,3,4,5,6,7,8,9,10]);
   assert.equal(filterGroups(groups)[0].id, 'takuro');
   assert.equal(filterGroups(groups, { type: 'duo' }).length, 231);
   assert.equal(filterGroups(groups, { type: 'trio' }).map(g => g.id).join(','), 'ginger-cat,3ji-no-heroine,cacao,dachou-club,tontsukatan,neptune,nelsons,party-chan,hanako,panther,yadan,linda-color-infinity,robert,yasuda-dai-circus,morisanchu');

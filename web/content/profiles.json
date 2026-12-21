@@ -3437,8 +3437,8 @@
       "kind": "比賽",
       "year": 2026,
       "title": "M-1 大賽（M-1グランプリ）",
-      "detail": "首度晉級決賽，賽事尚未結束。",
-      "url": "https://www.m-1gp.com/combi/68.html"
+      "detail": "決賽第4名（第一輪849分）",
+      "url": "https://mdpr.jp/news/detail/4897046"
     },
     {
       "kind": "比賽",
@@ -3499,6 +3499,7 @@
     ]
   },
   "sources": [
+    {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
     {
       "label": "吉本興業：愛因斯坦官方藝人資料",
       "url": "https://profile.yoshimoto.co.jp/talent/detail?id=3262",
@@ -3515,7 +3516,7 @@
       "covers": "成員與決賽入選"
     }
   ],
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-21",
   "note": "結成年份依吉本及本人履歷為2010年11月；M-1登錄日為2011年4月1日。"
 },
     {
@@ -5570,6 +5571,12 @@
           "url": "https://www.p-jinriki.com/sp/talent/shinkujessica/"
         }
       ],
+      "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "亞軍（第一輪862分第2名，最終決戰3票）", "url": "https://mdpr.jp/news/detail/4897046"}
+      ],
+      "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"}
+      ],
       "accent": "#56636b"
     },
     {
@@ -5635,6 +5642,12 @@
           "url": "https://www.kdash.jp/profile/archives/34"
         }
       ],
+      "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "決賽第5名（第一輪841分）", "url": "https://mdpr.jp/news/detail/4897046"}
+      ],
+      "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"}
+      ],
       "accent": "#83674c"
     },
     {
@@ -5682,6 +5695,12 @@
           "detail": "MBS Radio 每週一晚間播出，由組合主持。",
           "url": "https://www.mbs1179.com/yg/"
         }
+      ],
+      "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "冠軍（第22代王者；第一輪858分第3名，最終決戰6票）", "url": "https://mdpr.jp/news/detail/4897046"}
+      ],
+      "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"}
       ],
       "accent": "#8b523e"
     },
@@ -6063,6 +6082,7 @@
         "Jock Rock"
       ],
       "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "決賽第9名（第一輪822分）", "url": "https://mdpr.jp/news/detail/4897046"},
         {
           "kind": "比賽",
           "year": 2024,
@@ -6094,6 +6114,7 @@
         }
       ],
       "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
         {
           "label": "吉本興業官方資料",
           "url": "https://profile.yoshimoto.co.jp/talent/detail?id=9272",
@@ -6690,6 +6711,7 @@
         "Miki 漫才"
       ],
       "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "決賽第6名（第一輪840分）", "url": "https://mdpr.jp/news/detail/4897046"},
         {
           "kind": "比賽",
           "year": 2017,
@@ -6721,6 +6743,7 @@
         }
       ],
       "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
         {
           "label": "吉本興業官方資料",
           "url": "https://profile.yoshimoto.co.jp/talent/detail?id=5104",
@@ -6926,6 +6949,7 @@
         "Danbira Mucho 漫才"
       ],
       "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "決賽第8名（第一輪827分）", "url": "https://mdpr.jp/news/detail/4897046"},
         {
           "kind": "比賽",
           "year": 2023,
@@ -6950,6 +6974,7 @@
         }
       ],
       "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
         {
           "label": "M-1 官方組合資料",
           "url": "https://www.m-1gp.com/combi/1511.html",
@@ -7835,6 +7860,7 @@
         "Kumae Meteor"
       ],
       "achievements": [
+        {"kind": "比賽", "year": 2026, "title": "M-1 大賽（M-1グランプリ）", "detail": "決賽第7名（第一輪833分）", "url": "https://mdpr.jp/news/detail/4897046"},
         {
           "kind": "比賽",
           "year": 2024,
@@ -7844,6 +7870,7 @@
         }
       ],
       "sources": [
+        {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
         {
           "label": "吉本興業官方資料",
           "url": "https://profile.yoshimoto.co.jp/talent/detail?id=8101",
@@ -12201,7 +12228,7 @@
   "formed": "2026",
   "agency": "Production 人力舍（プロダクション人力舎）",
   "type": "duo",
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-21",
   "format": "漫談式漫才",
   "styleGroup": "漫談式漫才",
   "tags": [
@@ -12233,8 +12260,8 @@
       "kind": "比賽",
       "year": 2026,
       "title": "M-1 大賽（M-1グランプリ）",
-      "detail": "決賽入選，賽事尚未結束。",
-      "url": "https://www.m-1gp.com/combi/42928.html"
+      "detail": "決賽第10名（第一輪813分）",
+      "url": "https://mdpr.jp/news/detail/4897046"
     }
   ],
   "works": [
@@ -12252,6 +12279,7 @@
     }
   ],
   "sources": [
+    {"label": "モデルプレス：M-1グランプリ2026最終順位・得点一覧", "url": "https://mdpr.jp/news/detail/4897046", "covers": "2026決賽最終名次與第一輪得分"},
     {
       "label": "M-1 官方組合資料",
       "url": "https://www.m-1gp.com/combi/42928.html",
