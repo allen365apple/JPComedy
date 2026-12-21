@@ -1,3 +1,6 @@
+// 最後更新：2026-12-21 10:10（台北時間）
+// 誰幫忙的：Meta Muse（Muse Spark；Apify API、npm）
+// 修改摘要：明示 achievements 與自動產生的 2025 M-1 成績合併，避免新成績覆蓋舊成績。
 import { readFile, writeFile, mkdir, copyFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -84,9 +87,11 @@ async function buildProfile(p) {
   }
   const canonical = entry.group || entry.members.find(m => m.jp.includes(p.jp));
   const { memberDetails, watch, forYou, rank, score, m1Id, repechage, ...rest } = p;
-  const achievements = p.achievements || (m1Id ? [{ kind: '比賽', year: 2025, title: 'M-1 Grand Prix',
+  // Explicit achievements (e.g. 2026 M-1) supplement, not replace, the
+  // auto-generated 2025 M-1 entry for the original finalist profiles.
+  const achievements = [...(p.achievements || []), ...(m1Id ? [{ kind: '比賽', year: 2025, title: 'M-1 Grand Prix',
     detail: rank === 1 ? '冠軍' : `決賽第 ${rank} 名${repechage ? '（敗者復活）' : ''}`, url: resultsSource,
-    competition: { finalRank: rank, firstRoundScore: score, repechage: !!repechage } }] : []);
+    competition: { finalRank: rank, firstRoundScore: score, repechage: !!repechage } }] : [])];
   return { ...rest, type, styleGroup: styleGroup(p), zh: canonical.zh, glossaryAliases: canonical.jp,
     members, article, cover: photo.src, photo: { ...photo, permission: 'local-preview-only' }, checkedAt: p.checkedAt || checkedAt,
     achievements, works: p.works || [], videoUrl: p.videoUrl || article?.videoUrl,
